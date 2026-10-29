@@ -411,6 +411,10 @@ if (!function_exists('cbia_openai_responses_call')) {
 		$system = sanitize_key((string)($context['phase'] ?? '')) === 'configuration_test'
 			? ''
 			: "Eres un redactor editorial. Devuelve HTML simple con <h2>, <h3>, <p>, <ul>, <li>. NO uses <h1> ni envolturas <html>/<head>/<body>. No uses <table>, <iframe> ni <blockquote>.";
+		// Callers that need structured output (for example JSON) may replace the default system prompt.
+		if (isset($context['system_prompt']) && is_string($context['system_prompt']) && trim($context['system_prompt']) !== '') {
+			$system = trim($context['system_prompt']);
+		}
 		$global_last_error = __('Could not get a streaming response.', 'cbiastudio-blogflow-ai');
 		$last_err = __('Could not get a response.', 'cbiastudio-blogflow-ai');
 		$input = array();
@@ -430,6 +434,8 @@ if (!function_exists('cbia_openai_responses_call')) {
 				return $deepseek_result;
 			}
 			if (!$allow_fallback) return $deepseek_result;
+			// The cross-provider fallback keeps its historical default (enabled); the filter lets a site opt out explicitly.
+			if (!apply_filters('cbia_text_provider_fallback_enabled', true, 'deepseek', $context)) return $deepseek_result;
 
 			$last_err = (string)($deepseek_result[4] ?? __('Could not get a response.', 'cbiastudio-blogflow-ai'));
 			$deepseek_raw = is_array($deepseek_result[5] ?? null) ? $deepseek_result[5] : array();

@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CBIAStudio BlogFlow AI 2.3.1\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-28 13:55+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
+"issues\n"
+"POT-Creation-Date: 2026-10-29 11:42+0100\n"
 "PO-Revision-Date: 2026-08-24 11:15+0200\n"
 "Last-Translator: CBIAStudio\n"
 "Language-Team: Spanish\n"
@@ -24,35 +25,37 @@ msgstr "Esta pestaña no se pudo cargar."
 msgid "No tabs are registered."
 msgstr "No hay pestañas registradas."
 
-#: includes/admin/admin-router.php:178 includes/admin/oldposts-admin.php:37
+#: includes/admin/admin-router.php:179
+#: includes/admin/editorial-upsell-admin.php:36
+#: includes/admin/oldposts-admin.php:37 includes/core/hooks.php:3475
 msgid "PRO"
 msgstr "PRO"
 
-#: includes/admin/admin-router.php:186
+#: includes/admin/admin-router.php:187
 msgid "Titles"
 msgstr "Títulos"
 
-#: includes/admin/admin-router.php:187 includes/admin/views/costs.php:335
+#: includes/admin/admin-router.php:188 includes/admin/views/costs.php:339
 msgid "Configuration"
 msgstr "Configuración"
 
-#: includes/admin/admin-router.php:188 includes/admin/views/blog.php:638
+#: includes/admin/admin-router.php:189 includes/admin/views/blog.php:638
 msgid "Queue and status"
 msgstr "Cola y estado"
 
-#: includes/admin/admin-router.php:189
+#: includes/admin/admin-router.php:190
 msgid "Actions"
 msgstr "Acciones"
 
-#: includes/admin/admin-router.php:190 includes/admin/views/oldposts.php:740
+#: includes/admin/admin-router.php:191 includes/admin/views/oldposts.php:740
 msgid "Log"
 msgstr "Registro"
 
-#: includes/admin/admin-router.php:192
+#: includes/admin/admin-router.php:193
 msgid "Blog sections"
 msgstr "Secciones del blog"
 
-#: includes/admin/admin-router.php:212
+#: includes/admin/admin-router.php:213
 msgid "Could not load this tab."
 msgstr "No se pudo cargar esta pestaña."
 
@@ -77,7 +80,7 @@ msgstr "La URL del proveedor %s no se guardó. Usa el endpoint HTTPS oficial."
 msgid "Costs"
 msgstr "Costos"
 
-#: includes/admin/costs-admin.php:40 includes/domain/costs.php:1676
+#: includes/admin/costs-admin.php:40 includes/domain/costs.php:1701
 msgid "Could not load Costs."
 msgstr "No se pudieron cargar los costos."
 
@@ -90,15 +93,64 @@ msgstr "Diagnóstico"
 msgid "Could not load Diagnostics."
 msgstr "No se pudo cargar Diagnóstico."
 
+#: includes/admin/editorial-upsell-admin.php:18
+msgid "Editorial"
+msgstr "Editorial"
+
+#: includes/admin/editorial-upsell-admin.php:35
+msgid "Editorial planning"
+msgstr "Planificación editorial"
+
+#: includes/admin/editorial-upsell-admin.php:36
+#: includes/admin/editorial-upsell-admin.php:52
+#: includes/admin/oldposts-admin.php:37 includes/admin/oldposts-admin.php:53
+#: includes/admin/views/config.php:527 includes/admin/views/usage.php:281
+#: includes/core/hooks.php:3483
+msgid "Upgrade to Pro"
+msgstr "Actualízate a Pro"
+
+#: includes/admin/editorial-upsell-admin.php:39
+msgid ""
+"Pro adds an editorial assistant that knows your business, checks what is "
+"already published and proposes drafts and changes for you to review."
+msgstr ""
+"Pro añade un asistente editorial que conoce tu negocio, comprueba lo que ya "
+"está publicado y propone borradores y cambios para que los revises."
+
+#: includes/admin/editorial-upsell-admin.php:41
+msgid "Article generation in this plugin keeps working exactly as it does now."
+msgstr ""
+"La generación de artículos de este plugin sigue funcionando exactamente "
+"igual que ahora."
+
+#: includes/admin/editorial-upsell-admin.php:44
+msgid "Site memory with approved facts"
+msgstr "Memoria de la web con hechos aprobados"
+
+#: includes/admin/editorial-upsell-admin.php:45
+msgid "Content inventory and overlap checks"
+msgstr "Inventario de contenido y detección de solapamientos"
+
+#: includes/admin/editorial-upsell-admin.php:46
+msgid "Explainable quality review before applying"
+msgstr "Control de calidad explicable antes de aplicar"
+
+#: includes/admin/editorial-upsell-admin.php:47
+msgid "Persistent editorial plan without repeated titles"
+msgstr "Plan editorial persistente sin títulos repetidos"
+
+#: includes/admin/editorial-upsell-admin.php:48
+msgid "Reviewable internal links and partial updates"
+msgstr "Enlaces internos y actualizaciones parciales revisables"
+
+#: includes/admin/editorial-upsell-admin.php:49
+msgid "Budget control per job and per month"
+msgstr "Control de presupuesto por trabajo y por mes"
+
 #: includes/admin/oldposts-admin.php:21 includes/admin/oldposts-admin.php:36
 #: includes/admin/views/oldposts.php:442
 msgid "Update older posts"
 msgstr "Actualizar antiguos"
-
-#: includes/admin/oldposts-admin.php:37 includes/admin/oldposts-admin.php:53
-#: includes/admin/views/usage.php:281
-msgid "Upgrade to Pro"
-msgstr "Actualízate a Pro"
 
 #: includes/admin/oldposts-admin.php:40
 msgid ""
@@ -149,21 +201,21 @@ msgid "Could not load Usage."
 msgstr "No se pudo cargar Uso."
 
 #: includes/admin/views/blog.php:152 includes/admin/views/blog.php:169
-#: includes/core/hooks.php:5386 includes/core/hooks.php:5431
+#: includes/core/hooks.php:5408 includes/core/hooks.php:5453
 #: includes/services/blog-service.php:348
 #: includes/services/blog-service.php:381
 msgid "idle"
 msgstr "inactivo"
 
 #: includes/admin/views/blog.php:153 includes/admin/views/blog.php:171
-#: includes/admin/views/blog.php:172 includes/core/hooks.php:5387
-#: includes/core/hooks.php:5434 includes/core/hooks.php:5435
+#: includes/admin/views/blog.php:172 includes/core/hooks.php:5409
+#: includes/core/hooks.php:5456 includes/core/hooks.php:5457
 #: includes/services/blog-service.php:349
 #: includes/services/blog-service.php:384
 msgid "(no records)"
 msgstr "(sin registros)"
 
-#: includes/admin/views/blog.php:165 includes/core/hooks.php:5427
+#: includes/admin/views/blog.php:165 includes/core/hooks.php:5449
 #: includes/services/blog-service.php:377
 #, php-format
 msgid "RUNNING | idx %1$d of %2$d"
@@ -205,7 +257,7 @@ msgstr "Relleno pendiente ejecutado. Consulta el registro."
 msgid "Checkpoint cleared and schedule reset."
 msgstr "Punto de control borrado y reinicio del horario."
 
-#: includes/admin/views/blog.php:204 includes/admin/views/costs.php:200
+#: includes/admin/views/blog.php:204 includes/admin/views/costs.php:204
 #: includes/engine/oldposts.php:2069 includes/integrations/yoast-legacy.php:560
 #: includes/services/oldposts-service.php:323
 msgid "Log cleared."
@@ -500,7 +552,7 @@ msgstr ""
 msgid "Save prompt settings"
 msgstr "Guardar ajustes del prompt"
 
-#: includes/admin/views/blog.php:441 includes/admin/views/config.php:457
+#: includes/admin/views/blog.php:441 includes/admin/views/config.php:471
 msgid "Close"
 msgstr "Cerca"
 
@@ -847,7 +899,7 @@ msgstr "Llenar pendiente"
 msgid "Clear checkpoint"
 msgstr "Limpiar punto de control"
 
-#: includes/admin/views/blog.php:729 includes/admin/views/costs.php:556
+#: includes/admin/views/blog.php:729 includes/admin/views/costs.php:560
 #: includes/admin/views/oldposts.php:635
 msgid "Clear log"
 msgstr "Limpiar registro"
@@ -917,23 +969,23 @@ msgstr "Texto e imágenes"
 msgid "Text"
 msgstr "Texto"
 
-#: includes/admin/views/config.php:142 includes/core/hooks.php:3951
+#: includes/admin/views/config.php:142 includes/core/hooks.php:3953
 msgid "Not configured"
 msgstr "No configurado"
 
-#: includes/admin/views/config.php:143 includes/core/hooks.php:3952
+#: includes/admin/views/config.php:143 includes/core/hooks.php:3954
 msgid "Connection not checked"
 msgstr "Conexión no comprobada"
 
-#: includes/admin/views/config.php:144 includes/core/hooks.php:3953
+#: includes/admin/views/config.php:144 includes/core/hooks.php:3955
 msgid "Connection verified"
 msgstr "Conexión verificada"
 
-#: includes/admin/views/config.php:145 includes/core/hooks.php:3954
+#: includes/admin/views/config.php:145 includes/core/hooks.php:3956
 msgid "Key rejected"
 msgstr "Clave rechazada"
 
-#: includes/admin/views/config.php:146 includes/core/hooks.php:3955
+#: includes/admin/views/config.php:146 includes/core/hooks.php:3957
 msgid "Provider URL must be corrected"
 msgstr "La URL del proveedor debe corregirse"
 
@@ -965,11 +1017,11 @@ msgstr "En uso para texto"
 msgid "In use for images"
 msgstr "En uso para imágenes"
 
-#: includes/admin/views/config.php:168 includes/core/hooks.php:3972
+#: includes/admin/views/config.php:168 includes/core/hooks.php:3974
 msgid "Enter a new key to replace the current one"
 msgstr "Introduce una nueva clave para sustituir la actual"
 
-#: includes/admin/views/config.php:168 includes/core/hooks.php:3972
+#: includes/admin/views/config.php:168 includes/core/hooks.php:3974
 #, php-format
 msgid "Enter your %s API key"
 msgstr "Introduce tu clave API de %s"
@@ -983,12 +1035,12 @@ msgstr ""
 "¿Quieres desconectar %s? La clave guardada se eliminará, pero el resto de "
 "ajustes se conservará."
 
-#: includes/admin/views/config.php:178 includes/core/hooks.php:3970
+#: includes/admin/views/config.php:178 includes/core/hooks.php:3972
 msgid "Update key"
 msgstr "Actualizar clave"
 
 #: includes/admin/views/config.php:178 includes/admin/views/config.php:184
-#: includes/core/hooks.php:3970
+#: includes/core/hooks.php:3972
 msgid "Connect"
 msgstr "Conectar"
 
@@ -1005,7 +1057,7 @@ msgstr "Clave API de %s"
 msgid "Save new key"
 msgstr "Guardar nueva clave"
 
-#: includes/admin/views/config.php:186 includes/core/hooks.php:3627
+#: includes/admin/views/config.php:186 includes/core/hooks.php:3629
 msgid "Test connection"
 msgstr "Probar conexión"
 
@@ -1013,20 +1065,20 @@ msgstr "Probar conexión"
 msgid "Get API key"
 msgstr "Obtener clave API"
 
-#: includes/admin/views/config.php:188 includes/core/hooks.php:3971
+#: includes/admin/views/config.php:188 includes/core/hooks.php:3973
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: includes/admin/views/config.php:190
+#: includes/admin/views/config.php:190 includes/core/hooks.php:4549
 msgid "Technical details"
 msgstr "Detalles técnicos"
 
-#: includes/admin/views/config.php:192 includes/core/hooks.php:3967
+#: includes/admin/views/config.php:192 includes/core/hooks.php:3969
 #, php-format
 msgid "Last successful check: %s"
 msgstr "Última comprobación correcta: %s"
 
-#: includes/admin/views/config.php:194 includes/core/hooks.php:3969
+#: includes/admin/views/config.php:194 includes/core/hooks.php:3971
 #, php-format
 msgid "Models returned by the provider: %d"
 msgstr "Modelos devueltos por el proveedor: %d"
@@ -1083,82 +1135,96 @@ msgstr "Vista previa"
 msgid "Compatibility"
 msgstr "Compatibilidad"
 
-#: includes/admin/views/config.php:344
+#: includes/admin/views/config.php:327 includes/domain/costs.php:423
+#, php-format
+msgid "retires %s"
+msgstr "se retira el %s"
+
+#: includes/admin/views/config.php:346
+#, php-format
+msgid ""
+"The saved model %1$s has been retired by the provider. %2$s will be used "
+"until you select and save another model."
+msgstr ""
+"El proveedor ha retirado el modelo guardado %1$s. Se usará %2$s hasta que "
+"selecciones y guardes otro modelo."
+
+#: includes/admin/views/config.php:356
 msgid "Model (text)"
 msgstr "Modelo (texto)"
 
-#: includes/admin/views/config.php:359
+#: includes/admin/views/config.php:372
 msgid "Model (image)"
 msgstr "Modelo (imagen)"
 
-#: includes/admin/views/config.php:362 includes/admin/views/oldposts.php:436
+#: includes/admin/views/config.php:375 includes/admin/views/oldposts.php:436
 #: includes/admin/views/oldposts.php:589 includes/admin/views/oldposts.php:592
 msgid "Not available"
 msgstr "No disponible"
 
-#: includes/admin/views/config.php:375 includes/admin/views/usage.php:170
+#: includes/admin/views/config.php:389 includes/admin/views/usage.php:170
 #: includes/admin/views/usage.php:320
 msgid "Automatic"
 msgstr "Automática"
 
-#: includes/admin/views/config.php:375 includes/admin/views/usage.php:171
+#: includes/admin/views/config.php:389 includes/admin/views/usage.php:171
 #: includes/admin/views/usage.php:320
 msgid "Low"
 msgstr "Baja"
 
-#: includes/admin/views/config.php:375 includes/admin/views/usage.php:172
-#: includes/admin/views/usage.php:320 includes/core/hooks.php:3468
+#: includes/admin/views/config.php:389 includes/admin/views/usage.php:172
+#: includes/admin/views/usage.php:320 includes/core/hooks.php:3469
 msgid "Medium"
 msgstr "Media"
 
-#: includes/admin/views/config.php:375 includes/admin/views/config.php:399
+#: includes/admin/views/config.php:389 includes/admin/views/config.php:413
 #: includes/admin/views/usage.php:173 includes/admin/views/usage.php:320
 msgid "High"
 msgstr "Alta"
 
-#: includes/admin/views/config.php:376 includes/support/image-pricing.php:29
+#: includes/admin/views/config.php:390 includes/support/image-pricing.php:29
 msgid "Use default quality"
 msgstr "Usar calidad predeterminada"
 
-#: includes/admin/views/config.php:378
+#: includes/admin/views/config.php:392
 msgid "Default image quality"
 msgstr "Calidad de imagen predeterminada"
 
-#: includes/admin/views/config.php:378
+#: includes/admin/views/config.php:392
 msgid "This quality is used by default for images without a specific setting."
 msgstr ""
 "Esta calidad se utiliza de forma predeterminada para imágenes sin una "
 "configuración específica."
 
-#: includes/admin/views/config.php:379
+#: includes/admin/views/config.php:393
 msgid "Featured image quality"
 msgstr "Calidad de la imagen destacada"
 
-#: includes/admin/views/config.php:379
+#: includes/admin/views/config.php:393
 msgid "Allows a different quality for the article featured image."
 msgstr "Permite una calidad diferente para la imagen destacada del artículo."
 
-#: includes/admin/views/config.php:380
+#: includes/admin/views/config.php:394
 msgid "Content image quality"
 msgstr "Calidad de imagen del contenido"
 
-#: includes/admin/views/config.php:380
+#: includes/admin/views/config.php:394
 msgid "Applied to images inserted inside the article content."
 msgstr "Se aplica a imágenes insertadas dentro del contenido del artículo."
 
-#: includes/admin/views/config.php:388 includes/admin/views/usage.php:145
+#: includes/admin/views/config.php:402 includes/admin/views/usage.php:145
 msgid "Reasoning mode"
 msgstr "modo de razonamiento"
 
-#: includes/admin/views/config.php:390
+#: includes/admin/views/config.php:404
 msgid "Disabled — recommended for articles"
 msgstr "Deshabilitado: recomendado para artículos"
 
-#: includes/admin/views/config.php:391
+#: includes/admin/views/config.php:405
 msgid "Enabled — advanced reasoning"
 msgstr "Habilitado: razonamiento avanzado"
 
-#: includes/admin/views/config.php:392
+#: includes/admin/views/config.php:406
 msgid ""
 "When enabled, reasoning tokens consume part of the output-token budget and "
 "can leave less room for visible article text."
@@ -1167,7 +1233,7 @@ msgstr ""
 "presupuesto del token de salida y pueden dejar menos espacio para el texto "
 "visible del artículo."
 
-#: includes/admin/views/config.php:394
+#: includes/admin/views/config.php:408
 msgid ""
 "Thinking is enabled for a medium or long article with a low output-token "
 "limit. Increase the limit or disable thinking to reduce truncation and "
@@ -1177,19 +1243,19 @@ msgstr ""
 "límite de token de salida bajo. Aumente el límite o deshabilite el "
 "pensamiento para reducir el truncamiento y la expansión."
 
-#: includes/admin/views/config.php:397 includes/admin/views/usage.php:146
+#: includes/admin/views/config.php:411 includes/admin/views/usage.php:146
 msgid "Reasoning effort"
 msgstr "esfuerzo de razonamiento"
 
-#: includes/admin/views/config.php:400
+#: includes/admin/views/config.php:414
 msgid "Maximum"
 msgstr "Máximo"
 
-#: includes/admin/views/config.php:403
+#: includes/admin/views/config.php:417
 msgid "Indicative pricing"
 msgstr "Precios indicativos"
 
-#: includes/admin/views/config.php:404
+#: includes/admin/views/config.php:418
 msgid ""
 "Flash: cache hit $0.0028, cache miss $0.14, output $0.28 per 1M tokens. Pro: "
 "cache hit $0.003625, cache miss $0.435, output $0.87 per 1M tokens. Verified "
@@ -1200,7 +1266,7 @@ msgstr ""
 "0,435, genera $ 0,87 por 1 millón de tokens. Verificado el 14 de julio de "
 "2026."
 
-#: includes/admin/views/config.php:407
+#: includes/admin/views/config.php:421
 msgid ""
 "You can use different providers for text and image generation. DeepSeek is "
 "available only for text."
@@ -1208,49 +1274,49 @@ msgstr ""
 "Puede utilizar diferentes proveedores para la generación de texto e "
 "imágenes. DeepSeek está disponible solo para texto."
 
-#: includes/admin/views/config.php:413
+#: includes/admin/views/config.php:427
 msgid "Preferences"
 msgstr "Preferencias"
 
-#: includes/admin/views/config.php:416
+#: includes/admin/views/config.php:430
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: includes/admin/views/config.php:418
+#: includes/admin/views/config.php:432
 msgid "Recommended range: 0.0 to 1.0 (max 2.0)."
 msgstr "Rango recomendado: 0,0 a 1,0 (máx. 2,0)."
 
-#: includes/admin/views/config.php:421
+#: includes/admin/views/config.php:435
 msgid "Max output tokens"
 msgstr "Fichas de salida máxima"
 
-#: includes/admin/views/config.php:423
+#: includes/admin/views/config.php:437
 msgid ""
 "Increase this value if the generated text is cut off. Recommended: 6000-8000."
 msgstr ""
 "Aumente este valor si el texto generado está cortado. Recomendado: 6000-8000."
 
-#: includes/admin/views/config.php:426
+#: includes/admin/views/config.php:440
 msgid "Post length"
 msgstr "Longitud de la entrada"
 
-#: includes/admin/views/config.php:428
+#: includes/admin/views/config.php:442
 msgid "Short (~1000 words)"
 msgstr "Corto (~1000 palabras)"
 
-#: includes/admin/views/config.php:429
+#: includes/admin/views/config.php:443
 msgid "Medium (~1800-2000 words)"
 msgstr "Medio (~1800-2000 palabras)"
 
-#: includes/admin/views/config.php:430
+#: includes/admin/views/config.php:444
 msgid "Long (~2000-2200 words)"
 msgstr "Largo (~2000-2200 palabras)"
 
-#: includes/admin/views/config.php:442
+#: includes/admin/views/config.php:456
 msgid "Featured image prompt"
 msgstr "Prompt de imagen destacada"
 
-#: includes/admin/views/config.php:443
+#: includes/admin/views/config.php:457
 msgid ""
 "The base prompt is already optimized. It is automatically combined with "
 "[IMAGE: ...] and the post title. You only need to edit it if you want to "
@@ -1260,52 +1326,52 @@ msgstr ""
 "[IMAGE: ...] y el título de la publicación. Sólo necesitas editarlo si "
 "quieres cambiar el estilo."
 
-#: includes/admin/views/config.php:444
+#: includes/admin/views/config.php:458
 msgid "Available placeholders: {title}, {desc}, {format}."
 msgstr "Marcadores de posición disponibles: {title}, {desc}, {format}."
 
-#: includes/admin/views/config.php:448
+#: includes/admin/views/config.php:462
 msgid "Edit featured prompt"
 msgstr "Editar destacado prompt"
 
-#: includes/admin/views/config.php:450
+#: includes/admin/views/config.php:464
 msgid "The post title is inserted automatically into {title}."
 msgstr "El título de la publicación se inserta automáticamente en {title}."
 
-#: includes/admin/views/config.php:456
+#: includes/admin/views/config.php:470
 msgid "Edit prompt"
 msgstr "Editar prompt"
 
-#: includes/admin/views/config.php:461
+#: includes/admin/views/config.php:475
 msgid "Save base prompt"
 msgstr "Guardar prompt base"
 
-#: includes/admin/views/config.php:470 includes/admin/views/usage.php:168
+#: includes/admin/views/config.php:484 includes/admin/views/usage.php:168
 #: includes/admin/views/usage.php:320 includes/admin/views/usage.php:360
 msgid "Image quality"
 msgstr "Calidad de imagen"
 
-#: includes/admin/views/config.php:481
+#: includes/admin/views/config.php:495
 msgid "Internal images (Pro)"
 msgstr "Imágenes internas (Pro)"
 
-#: includes/admin/views/config.php:483
+#: includes/admin/views/config.php:497 includes/admin/views/config.php:514
 msgid "0 internal images (featured only)"
 msgstr "0 imágenes internas (solo destacadas)"
 
-#: includes/admin/views/config.php:484
+#: includes/admin/views/config.php:498
 msgid "1 internal image"
 msgstr "1 imagen interna"
 
-#: includes/admin/views/config.php:485
+#: includes/admin/views/config.php:499
 msgid "2 internal images"
 msgstr "2 imágenes internas"
 
-#: includes/admin/views/config.php:486
+#: includes/admin/views/config.php:500
 msgid "3 internal images"
 msgstr "3 imágenes internas"
 
-#: includes/admin/views/config.php:495
+#: includes/admin/views/config.php:511
 msgid ""
 "The featured image is always generated. This selector controls only internal "
 "images."
@@ -1313,11 +1379,11 @@ msgstr ""
 "La imagen destacada siempre se genera. Este selector controla sólo imágenes "
 "internas."
 
-#: includes/admin/views/config.php:498
+#: includes/admin/views/config.php:518
 msgid "Estimated image output cost:"
 msgstr "Costo estimado de salida de imagen:"
 
-#: includes/admin/views/config.php:500
+#: includes/admin/views/config.php:520
 msgid ""
 "Indicative estimate based on OpenAI output prices verified on July 10, 2026. "
 "Actual cost may also include prompt tokens and, for edits, input images. "
@@ -1327,15 +1393,15 @@ msgstr ""
 "el 10 de julio de 2026. El costo real también puede incluir tokens prompt y, "
 "para ediciones, imágenes de entrada. OpenAI puede cambiar sus precios."
 
-#: includes/admin/views/config.php:504
+#: includes/admin/views/config.php:524
 msgid "Pro feature:"
 msgstr "Característica profesional:"
 
-#: includes/admin/views/config.php:504
+#: includes/admin/views/config.php:524
 msgid "internal images are available in Pro only."
 msgstr "Las imágenes internas solo están disponibles en Pro."
 
-#: includes/admin/views/config.php:505
+#: includes/admin/views/config.php:525
 msgid ""
 "This module generates and styles internal article images (up to 3 slots) "
 "with independent prompts and formats."
@@ -1343,17 +1409,17 @@ msgstr ""
 "Este módulo genera y diseña imágenes de artículos internos (hasta 3 "
 "espacios) con formatos y prompts independientes."
 
-#: includes/admin/views/config.php:520
+#: includes/admin/views/config.php:542
 #, php-format
 msgid "Internal image %d format"
 msgstr "Formato de la imagen interior %d"
 
-#: includes/admin/views/config.php:529
+#: includes/admin/views/config.php:551
 #, php-format
 msgid "Edit internal prompt %d"
 msgstr "Editar prompt interno %d"
 
-#: includes/admin/views/config.php:532
+#: includes/admin/views/config.php:554
 #, php-format
 msgid ""
 "This format applies only to internal image %d. The base prompt is already "
@@ -1362,11 +1428,11 @@ msgstr ""
 "Este formato se aplica únicamente a la imagen interna %d. La base prompt ya "
 "está optimizada."
 
-#: includes/admin/views/config.php:536
+#: includes/admin/views/config.php:558
 msgid "Internal banner CSS"
 msgstr "CSS del banner interior"
 
-#: includes/admin/views/config.php:538
+#: includes/admin/views/config.php:560
 msgid ""
 "Applied to img.cbia-banner. You can adjust it for your theme without "
 "touching plugin code."
@@ -1374,11 +1440,11 @@ msgstr ""
 "Aplicado a img.cbia-banner. Puedes ajustarlo para tu tema sin tocar el "
 "código del complemento."
 
-#: includes/admin/views/config.php:541
+#: includes/admin/views/config.php:563
 msgid "Internal image slots (Pro)"
 msgstr "Ranuras de imagen internas (Pro)"
 
-#: includes/admin/views/config.php:542
+#: includes/admin/views/config.php:564
 msgid ""
 "Slot formats, per-slot prompts and internal image CSS are available in Pro "
 "only."
@@ -1386,7 +1452,7 @@ msgstr ""
 "Los formatos de ranura, prompts por ranura y CSS de imagen interna solo "
 "están disponibles en Pro."
 
-#: includes/admin/views/config.php:543
+#: includes/admin/views/config.php:565
 msgid ""
 "Activate CBIAStudio BlogFlow Pro to configure internal image 1/2/3 and their "
 "prompt templates."
@@ -1394,33 +1460,33 @@ msgstr ""
 "Active CBIAStudio BlogFlow Pro para configurar la imagen interna 1/2/3 y sus "
 "plantillas prompt."
 
-#: includes/admin/views/config.php:547
+#: includes/admin/views/config.php:569
 msgid "If an image model fails"
 msgstr "Si un modelo de imagen falla"
 
-#: includes/admin/views/config.php:550
+#: includes/admin/views/config.php:572
 msgid "Continue with the next model"
 msgstr "Continuar con el siguiente modelo."
 
-#: includes/admin/views/config.php:551
+#: includes/admin/views/config.php:573
 msgid "Stop post creation"
 msgstr "Detener la creación de la entrada"
 
-#: includes/admin/views/config.php:553
+#: includes/admin/views/config.php:575
 msgid "By default, the next model is tried if there is an error."
 msgstr ""
 "De forma predeterminada, se prueba el siguiente modelo si hay un error."
 
-#: includes/admin/views/config.php:560
+#: includes/admin/views/config.php:582
 msgid "Integrations"
 msgstr "Integraciones"
 
-#: includes/admin/views/config.php:564 includes/admin/views/config.php:566
-#: includes/admin/views/config.php:668 includes/admin/views/config.php:670
+#: includes/admin/views/config.php:586 includes/admin/views/config.php:588
+#: includes/admin/views/config.php:690 includes/admin/views/config.php:692
 msgid "Yoast SEO:"
 msgstr "Yoast SEO:"
 
-#: includes/admin/views/config.php:564
+#: includes/admin/views/config.php:586
 msgid ""
 "not detected. If you install it, the plugin can automatically update the "
 "meta description, keyphrase and SEO/readability scores when each post is "
@@ -1430,7 +1496,7 @@ msgstr ""
 "la meta descripción, la frase clave y las puntuaciones de legibilidad/SEO "
 "cuando se crea cada publicación."
 
-#: includes/admin/views/config.php:566
+#: includes/admin/views/config.php:588
 msgid ""
 "detected. The meta description, keyphrase and SEO/readability scores are "
 "updated automatically when each post is created."
@@ -1439,33 +1505,33 @@ msgstr ""
 "legibilidad/SEO se actualizan automáticamente cuando se crea cada "
 "publicación."
 
-#: includes/admin/views/config.php:571
+#: includes/admin/views/config.php:593
 msgid "Save settings"
 msgstr "Guardar configuración"
 
-#: includes/admin/views/config.php:587
+#: includes/admin/views/config.php:609
 msgid "Price varies: OpenAI will select the quality automatically."
 msgstr "El precio varía: OpenAI seleccionará la calidad automáticamente."
 
-#: includes/admin/views/config.php:588
+#: includes/admin/views/config.php:610
 msgid "Price is not available for this custom size."
 msgstr "El precio no está disponible para este tamaño personalizado."
 
-#: includes/admin/views/config.php:589
+#: includes/admin/views/config.php:611
 #, php-format
 msgid "%s per article"
 msgstr "%s por artículo"
 
-#: includes/admin/views/config.php:590
+#: includes/admin/views/config.php:612
 #, php-format
 msgid "Featured: %1$s (%2$s). Content: %3$d × %4$s (%5$s)."
 msgstr "Destacado: %1$s (%2$s). Contenido: %3$d × %4$s (%5$s)."
 
-#: includes/admin/views/config.php:660
+#: includes/admin/views/config.php:682
 msgid "Support and advanced tools"
 msgstr "Soporte y herramientas avanzadas"
 
-#: includes/admin/views/config.php:661
+#: includes/admin/views/config.php:683
 msgid ""
 "Maintenance and support tools. They no longer need their own tabs because "
 "the normal plugin flow covers most daily work."
@@ -1474,22 +1540,22 @@ msgstr ""
 "pestañas porque el flujo normal de complementos cubre la mayor parte del "
 "trabajo diario."
 
-#: includes/admin/views/config.php:665
+#: includes/admin/views/config.php:687
 msgid "Yoast legacy"
 msgstr "legado de Yoast"
 
-#: includes/admin/views/config.php:665
+#: includes/admin/views/config.php:687
 msgid "Occasional maintenance"
 msgstr "Mantenimiento ocasional"
 
-#: includes/admin/views/config.php:668
+#: includes/admin/views/config.php:690
 msgid ""
 "not detected. These actions only make sense if Yoast is installed and active."
 msgstr ""
 "no detectado. Estas acciones sólo tienen sentido si Yoast está instalado y "
 "activo."
 
-#: includes/admin/views/config.php:670
+#: includes/admin/views/config.php:692
 msgid ""
 "detected. Use these actions only for legacy maintenance, one-off "
 "recalculations or old content migrations."
@@ -1497,68 +1563,68 @@ msgstr ""
 "detectado. Utilice estas acciones solo para mantenimiento heredado, "
 "recálculos únicos o migraciones de contenido antiguo."
 
-#: includes/admin/views/config.php:675
+#: includes/admin/views/config.php:697
 msgid "Batch"
 msgstr "Lote"
 
-#: includes/admin/views/config.php:676
+#: includes/admin/views/config.php:698
 msgid "Offset"
 msgstr "Desplazamiento"
 
-#: includes/admin/views/config.php:679
+#: includes/admin/views/config.php:701
 msgid "Force (overwrite metas/scores even if they already exist)"
 msgstr "Forzar (sobrescribir metas/puntuaciones incluso si ya existen)"
 
-#: includes/admin/views/config.php:680
+#: includes/admin/views/config.php:702
 msgid "Include non-CBIA posts"
 msgstr "Incluir publicaciones que no sean de CBIA"
 
-#: includes/admin/views/config.php:683
+#: includes/admin/views/config.php:705
 msgid "Recalculate metas"
 msgstr "Recalcular metas"
 
-#: includes/admin/views/config.php:684
+#: includes/admin/views/config.php:706
 msgid "Refresh traffic lights"
 msgstr "Actualizar semáforos"
 
-#: includes/admin/views/config.php:685
+#: includes/admin/views/config.php:707
 msgid "Metas + traffic lights"
 msgstr "Metas + semáforos"
 
-#: includes/admin/views/config.php:686
+#: includes/admin/views/config.php:708
 msgid "Clear Yoast log"
 msgstr "Borrar registro de Yoast"
 
-#: includes/admin/views/config.php:689 includes/admin/views/config.php:698
+#: includes/admin/views/config.php:711 includes/admin/views/config.php:720
 msgid "Mark older posts as CBIA"
 msgstr "Marcar publicaciones antiguas como CBIA"
 
-#: includes/admin/views/config.php:691
+#: includes/admin/views/config.php:713
 msgid "From (optional)"
 msgstr "Desde (opcional)"
 
-#: includes/admin/views/config.php:692
+#: includes/admin/views/config.php:714
 msgid "To (optional)"
 msgstr "A (opcional)"
 
-#: includes/admin/views/config.php:695
+#: includes/admin/views/config.php:717
 msgid "Mark only if CBIA signals are detected"
 msgstr "Marcar solo si se detectan señales CBIA"
 
-#: includes/admin/views/config.php:700
+#: includes/admin/views/config.php:722
 msgid "CBIA signals: FAQ/JSON-LD, pending markers or content markers."
 msgstr ""
 "Señales CBIA: FAQ/JSON-LD, marcadores pendientes o marcadores de contenido."
 
-#: includes/admin/views/config.php:707
+#: includes/admin/views/config.php:729
 msgid "Environment diagnostics"
 msgstr "Diagnóstico ambiental"
 
-#: includes/admin/views/config.php:707
+#: includes/admin/views/config.php:729
 msgid "Support"
 msgstr "Apoyo"
 
-#: includes/admin/views/config.php:709
+#: includes/admin/views/config.php:731
 msgid ""
 "Quick environment summary for support and debugging. It no longer needs its "
 "own tab."
@@ -1566,99 +1632,99 @@ msgstr ""
 "Resumen rápido del entorno para soporte y depuración. Ya no necesita su "
 "propia pestaña."
 
-#: includes/admin/views/config.php:718 includes/admin/views/diagnostics.php:51
+#: includes/admin/views/config.php:740 includes/admin/views/diagnostics.php:51
 msgid "Latest log lines"
 msgstr "Últimas líneas de registro"
 
-#: includes/admin/views/costs.php:198
+#: includes/admin/views/costs.php:202
 msgid "Cost settings saved."
 msgstr "Configuración de costos guardada."
 
-#: includes/admin/views/costs.php:202
+#: includes/admin/views/costs.php:206
 msgid "Calculation completed. Check the log."
 msgstr "Cálculo completado. Consulta el registro."
 
-#: includes/admin/views/costs.php:209
+#: includes/admin/views/costs.php:213
 msgid "Calibration applied."
 msgstr "Calibración aplicada."
 
-#: includes/admin/views/costs.php:210
+#: includes/admin/views/costs.php:214
 msgid "Billing:"
 msgstr "Facturación:"
 
-#: includes/admin/views/costs.php:211
+#: includes/admin/views/costs.php:215
 msgid "Calculated real:"
 msgstr "Real calculado:"
 
-#: includes/admin/views/costs.php:212
+#: includes/admin/views/costs.php:216
 msgid "Multiplier:"
 msgstr "Multiplicador:"
 
-#: includes/admin/views/costs.php:217 includes/admin/views/costs.php:219
+#: includes/admin/views/costs.php:221 includes/admin/views/costs.php:223
 msgid "Cost settings"
 msgstr "Configuración de costos"
 
-#: includes/admin/views/costs.php:222
+#: includes/admin/views/costs.php:226
 msgid "Current calculation mode:"
 msgstr "Modo de cálculo actual:"
 
-#: includes/admin/views/costs.php:223
+#: includes/admin/views/costs.php:227
 msgid "Scope:"
 msgstr "Alcance:"
 
-#: includes/admin/views/costs.php:223
+#: includes/admin/views/costs.php:227
 msgid "Last N posts"
 msgstr "Últimas N publicaciones"
 
-#: includes/admin/views/costs.php:224
+#: includes/admin/views/costs.php:228
 msgid "Base rates:"
 msgstr "Tarifas base:"
 
-#: includes/admin/views/costs.php:225
+#: includes/admin/views/costs.php:229
 msgid "Adjustment rule:"
 msgstr "Regla de ajuste:"
 
-#: includes/admin/views/costs.php:225 includes/admin/views/costs.php:404
+#: includes/admin/views/costs.php:229 includes/admin/views/costs.php:408
 msgid "Total multiplier adjustment (REAL)"
 msgstr "Ajuste multiplicador total (REAL)"
 
-#: includes/admin/views/costs.php:226
+#: includes/admin/views/costs.php:230
 msgid "Failed attempts:"
 msgstr "Intentos fallidos:"
 
-#: includes/admin/views/costs.php:230
+#: includes/admin/views/costs.php:234
 msgid "Effective REAL adjustment:"
 msgstr "Ajuste REAL efectivo:"
 
-#: includes/admin/views/costs.php:233
+#: includes/admin/views/costs.php:237
 msgid "by model:"
 msgstr "por modelo:"
 
-#: includes/admin/views/costs.php:235
+#: includes/admin/views/costs.php:239
 msgid "by global adjustment"
 msgstr "por ajuste global"
 
-#: includes/admin/views/costs.php:240
+#: includes/admin/views/costs.php:244
 msgid "Quick estimate (based on current config)"
 msgstr "Estimación rápida (basada en la configuración actual)"
 
-#: includes/admin/views/costs.php:283
+#: includes/admin/views/costs.php:287
 msgid "(if set to 0, only input tokens are estimated)"
 msgstr "(si se establece en 0, solo se estiman los tokens de entrada)"
 
-#: includes/admin/views/costs.php:348
+#: includes/admin/views/costs.php:352
 msgid "Tokens per word (approx)"
 msgstr "Fichas por palabra (aprox.)"
 
-#: includes/admin/views/costs.php:354
+#: includes/admin/views/costs.php:358
 msgid "Input overhead (tokens) per text call"
 msgstr "Ingrese gastos generales (tokens) por llamada de texto"
 
-#: includes/admin/views/costs.php:360
+#: includes/admin/views/costs.php:364
 msgid "Image overhead (words) per call"
 msgstr "Sobrecoste de imagen (palabras) por llamada"
 
-#: includes/admin/views/costs.php:375
+#: includes/admin/views/costs.php:379
 msgid ""
 "Fine-tune adjustment to better match real billing (applied to each text/SEO "
 "call)."
@@ -1666,7 +1732,7 @@ msgstr ""
 "Ajuste preciso para que coincida mejor con la facturación real (aplicado a "
 "cada llamada de texto/SEO)."
 
-#: includes/admin/views/costs.php:414
+#: includes/admin/views/costs.php:418
 msgid ""
 "Only counts plausibly billable failures: timeout, 5xx, empty response, or "
 "local failure after provider response."
@@ -1674,33 +1740,33 @@ msgstr ""
 "Solo cuenta las fallas plausiblemente facturables: tiempo de espera, 5xx, "
 "respuesta vacía o falla local después de la respuesta del proveedor."
 
-#: includes/admin/views/costs.php:421
+#: includes/admin/views/costs.php:425
 msgid "1.00 = full prompt counted; 0.50 = half of the prompt counted."
 msgstr "1,00 = prompt completo contado; 0,50 = la mitad del prompt contado."
 
-#: includes/admin/views/costs.php:428
+#: includes/admin/views/costs.php:432
 msgid ""
 "Usually best left at 0 unless you want to account for truncated responses."
 msgstr ""
 "Por lo general, es mejor dejarlo en 0 a menos que desee tener en cuenta las "
 "respuestas truncadas."
 
-#: includes/admin/views/costs.php:435
+#: includes/admin/views/costs.php:439
 #, php-format
 msgid "0.35 = applies 35% of fixed image price when an attempt fails."
 msgstr ""
 "0,35 = aplica el 35% del precio fijo de la imagen cuando falla un intento."
 
-#: includes/admin/views/costs.php:449
+#: includes/admin/views/costs.php:453
 msgid "If set to 0, it uses <code>images_limit</code> from Configuration."
 msgstr ""
 "Si se establece en 0, utiliza <code>images_limit</code> desde Configuración."
 
-#: includes/admin/views/costs.php:463
+#: includes/admin/views/costs.php:467
 msgid "OpenAI image pricing:"
 msgstr "Precios de imágenes de OpenAI:"
 
-#: includes/admin/views/costs.php:463
+#: includes/admin/views/costs.php:467
 msgid ""
 "Managed automatically from the central model, quality, and size catalog. "
 "Change image quality in Configuration."
@@ -1708,35 +1774,35 @@ msgstr ""
 "Gestionado automáticamente desde el catálogo central de modelos, calidades y "
 "tallas. Cambie la calidad de la imagen en Configuración."
 
-#: includes/admin/views/costs.php:484
+#: includes/admin/views/costs.php:488
 msgid "SEO model"
 msgstr "modelo SEO"
 
-#: includes/admin/views/costs.php:498
+#: includes/admin/views/costs.php:502
 msgid "If unsure, keep the same model as text."
 msgstr "Si no está seguro, mantenga el mismo modelo que el texto."
 
-#: includes/admin/views/costs.php:516
+#: includes/admin/views/costs.php:520
 msgid "Save cost settings"
 msgstr "Guardar ajustes de costes"
 
-#: includes/admin/views/costs.php:522
+#: includes/admin/views/costs.php:526
 msgid "Actions (post-hoc)"
 msgstr "Acciones posteriores"
 
-#: includes/admin/views/costs.php:553
+#: includes/admin/views/costs.php:557
 msgid "Calculate"
 msgstr "Calcular"
 
-#: includes/admin/views/costs.php:554
+#: includes/admin/views/costs.php:558
 msgid "Calculate real only"
 msgstr "Calcular solo real"
 
-#: includes/admin/views/costs.php:555
+#: includes/admin/views/costs.php:559
 msgid "Calibrate REAL from billing"
 msgstr "Calibrar REAL desde facturación"
 
-#: includes/admin/views/costs.php:560
+#: includes/admin/views/costs.php:564
 msgid "Costs log"
 msgstr "Registro de costos"
 
@@ -2130,7 +2196,7 @@ msgstr "Ordenar por"
 msgid "Date"
 msgstr "Fecha"
 
-#: includes/admin/views/oldposts.php:512 includes/core/hooks.php:3460
+#: includes/admin/views/oldposts.php:512 includes/core/hooks.php:3461
 msgid "Title"
 msgstr "Título"
 
@@ -2465,7 +2531,7 @@ msgid "Cost not determined"
 msgstr "Costo no determinado"
 
 #: includes/admin/views/usage.php:142 includes/admin/views/usage.php:313
-#: includes/core/hooks.php:3611
+#: includes/core/hooks.php:3613
 msgid "Provider"
 msgstr "Proveedor"
 
@@ -2595,7 +2661,7 @@ msgstr ""
 
 #: includes/admin/views/usage.php:176 includes/admin/views/usage.php:321
 #: includes/core/hooks.php:527 includes/core/hooks.php:990
-#: includes/core/hooks.php:1921 includes/core/hooks.php:3568
+#: includes/core/hooks.php:1921 includes/core/hooks.php:3570
 msgid "Featured"
 msgstr "Destacada"
 
@@ -2850,7 +2916,7 @@ msgid "Selected event"
 msgstr "Evento seleccionado"
 
 #: includes/admin/views/usage.php:236 includes/admin/views/usage.php:314
-#: includes/admin/views/usage.php:372 includes/core/hooks.php:3619
+#: includes/admin/views/usage.php:372 includes/core/hooks.php:3621
 msgid "Model"
 msgstr "Modelo"
 
@@ -3190,8 +3256,8 @@ msgstr "Perfil del blog"
 msgid "Auto"
 msgstr "Automático"
 
-#: includes/core/hooks.php:307 includes/core/hooks.php:3766
-#: includes/core/hooks.php:3767 includes/core/hooks.php:4229
+#: includes/core/hooks.php:307 includes/core/hooks.php:3768
+#: includes/core/hooks.php:3769 includes/core/hooks.php:4231
 msgid "Unauthorized."
 msgstr "No autorizado."
 
@@ -3231,24 +3297,24 @@ msgstr "Generación de texto"
 msgid "Unassigned API attempt"
 msgstr "Intento de API no asignado"
 
-#: includes/core/hooks.php:2430 includes/core/hooks.php:3670
-#: includes/core/hooks.php:3850 includes/core/hooks.php:4019
-#: includes/core/hooks.php:4033 includes/core/hooks.php:4050
-#: includes/core/hooks.php:4062 includes/core/hooks.php:4124
-#: includes/core/hooks.php:4414 includes/core/hooks.php:4417
-#: includes/core/hooks.php:4450 includes/core/hooks.php:4453
-#: includes/core/hooks.php:4616 includes/core/hooks.php:4811
-#: includes/core/hooks.php:4972 includes/core/hooks.php:4989
-#: includes/core/hooks.php:5252 includes/core/hooks.php:5275
-#: includes/core/hooks.php:5313 includes/core/hooks.php:5325
-#: includes/core/hooks.php:5352 includes/core/hooks.php:5381
-#: includes/core/hooks.php:5458 includes/core/hooks.php:5668
-#: includes/core/hooks.php:6274 includes/core/hooks.php:6351
-#: includes/core/hooks.php:6414 includes/core/hooks.php:6431
-#: includes/core/hooks.php:6476 includes/core/hooks.php:6518
-#: includes/core/hooks.php:6542 includes/core/hooks.php:6596
-#: includes/core/hooks.php:6642 includes/core/hooks.php:6807
-#: includes/core/hooks.php:6846
+#: includes/core/hooks.php:2430 includes/core/hooks.php:3672
+#: includes/core/hooks.php:3852 includes/core/hooks.php:4021
+#: includes/core/hooks.php:4035 includes/core/hooks.php:4052
+#: includes/core/hooks.php:4064 includes/core/hooks.php:4126
+#: includes/core/hooks.php:4416 includes/core/hooks.php:4419
+#: includes/core/hooks.php:4464 includes/core/hooks.php:4467
+#: includes/core/hooks.php:4638 includes/core/hooks.php:4833
+#: includes/core/hooks.php:4994 includes/core/hooks.php:5011
+#: includes/core/hooks.php:5274 includes/core/hooks.php:5297
+#: includes/core/hooks.php:5335 includes/core/hooks.php:5347
+#: includes/core/hooks.php:5374 includes/core/hooks.php:5403
+#: includes/core/hooks.php:5480 includes/core/hooks.php:5690
+#: includes/core/hooks.php:6296 includes/core/hooks.php:6373
+#: includes/core/hooks.php:6436 includes/core/hooks.php:6453
+#: includes/core/hooks.php:6498 includes/core/hooks.php:6540
+#: includes/core/hooks.php:6564 includes/core/hooks.php:6618
+#: includes/core/hooks.php:6664 includes/core/hooks.php:6829
+#: includes/core/hooks.php:6868
 msgid "Unauthorized"
 msgstr "No autorizado"
 
@@ -3256,318 +3322,328 @@ msgstr "No autorizado"
 msgid "Yoast SEO detected and active."
 msgstr "Yoast SEO detectado y activo."
 
-#: includes/core/hooks.php:3074 includes/core/hooks.php:3436
+#: includes/core/hooks.php:3074 includes/core/hooks.php:3437
 msgid "Create with AI"
 msgstr "Crear con IA"
 
-#: includes/core/hooks.php:3458
+#: includes/core/hooks.php:3459
 msgid "Generate content with AI and then insert it directly into this post."
 msgstr ""
 "Genera contenido con IA y luego insértalo directamente en esta publicación."
 
-#: includes/core/hooks.php:3465
+#: includes/core/hooks.php:3466
 msgid "Blog text length"
 msgstr "Longitud del texto del blog"
 
-#: includes/core/hooks.php:3467
+#: includes/core/hooks.php:3468
 msgid "Short"
 msgstr "Corto"
 
-#: includes/core/hooks.php:3469
+#: includes/core/hooks.php:3470
 msgid "Long"
 msgstr "Largo"
 
-#: includes/core/hooks.php:3471
+#: includes/core/hooks.php:3472
 msgid "Target words will update based on selected length."
 msgstr "Las palabras objetivo se actualizarán según la longitud seleccionada."
 
-#: includes/core/hooks.php:3474
+#: includes/core/hooks.php:3475
 msgid "Number of internal images"
 msgstr "Número de imágenes internas"
 
-#: includes/core/hooks.php:3481 includes/core/hooks.php:4461
+#: includes/core/hooks.php:3482 includes/core/hooks.php:4475
 msgid "Internal images are available in Pro only."
 msgstr "Las imágenes internas solo están disponibles en Pro."
 
-#: includes/core/hooks.php:3487
+#: includes/core/hooks.php:3489
 msgid "Article goal"
 msgstr "Objetivo del artículo"
 
-#: includes/core/hooks.php:3491
+#: includes/core/hooks.php:3493
 msgid "Auto by title"
 msgstr "Auto por título"
 
-#: includes/core/hooks.php:3493
+#: includes/core/hooks.php:3495
 msgid "Discover / Editorial"
 msgstr "Descubrir / Editorial"
 
-#: includes/core/hooks.php:3494
+#: includes/core/hooks.php:3496
 msgid "SEO Standard"
 msgstr "Estándar SEO"
 
-#: includes/core/hooks.php:3495
+#: includes/core/hooks.php:3497
 msgid "How-to / Practical Guide"
 msgstr "Cómo hacerlo / Guía práctica"
 
-#: includes/core/hooks.php:3497
+#: includes/core/hooks.php:3499
 msgid ""
 "Automatically chooses Editorial, SEO Balanced or How-to from each title."
 msgstr ""
 "Elige automáticamente Editorial, SEO Equilibrado o Procedimientos de cada "
 "título."
 
-#: includes/core/hooks.php:3497
+#: includes/core/hooks.php:3499
 msgid ""
 "Defines the writing objective. Recommended for most posts: SEO Standard."
 msgstr ""
 "Define el objetivo de la escritura. Recomendado para la mayoría de las "
 "publicaciones: Estándar SEO."
 
-#: includes/core/hooks.php:3504
+#: includes/core/hooks.php:3506
 msgid "Include FAQ"
 msgstr "Incluir preguntas frecuentes"
 
-#: includes/core/hooks.php:3505
+#: includes/core/hooks.php:3507
 msgid "Adds a final FAQ block with Q&A."
 msgstr ""
 "Agrega un bloque final de preguntas frecuentes con preguntas y respuestas."
 
-#: includes/core/hooks.php:3514
+#: includes/core/hooks.php:3516
 msgid "Include practical examples"
 msgstr "Incluir ejemplos prácticos"
 
-#: includes/core/hooks.php:3515
+#: includes/core/hooks.php:3517
 msgid "Adds realistic scenarios and actionable examples."
 msgstr "Agrega escenarios realistas y ejemplos prácticos."
 
-#: includes/core/hooks.php:3520
+#: includes/core/hooks.php:3522
 msgid "Language"
 msgstr "Idioma"
 
-#: includes/core/hooks.php:3528
+#: includes/core/hooks.php:3530
 msgid "Internal images style"
 msgstr "Estilo de imágenes internas"
 
-#: includes/core/hooks.php:3535
+#: includes/core/hooks.php:3537
 msgid "Temperature (global)"
 msgstr "Temperatura (global)"
 
-#: includes/core/hooks.php:3537
+#: includes/core/hooks.php:3539
 msgid ""
 "Applied to this generation (0 = more deterministic, 1+ = more creative)."
 msgstr "Aplicado a esta generación (0 = más determinista, 1+ = más creativo)."
 
-#: includes/core/hooks.php:3541
+#: includes/core/hooks.php:3543
 msgid "Generate with AI"
 msgstr "Generar con IA"
 
-#: includes/core/hooks.php:3542
+#: includes/core/hooks.php:3544
 msgid "Improve text with AI"
 msgstr "Mejorar el texto con IA"
 
-#: includes/core/hooks.php:3543
+#: includes/core/hooks.php:3545
 msgid "Insert into editor"
 msgstr "Insertar en el editor"
 
-#: includes/core/hooks.php:3544
+#: includes/core/hooks.php:3546
 msgid "Configure text API"
 msgstr "Configurar API de texto"
 
-#: includes/core/hooks.php:3545
+#: includes/core/hooks.php:3547
 msgid "Configure image API"
 msgstr "Configurar API de imagen"
 
-#: includes/core/hooks.php:3546
+#: includes/core/hooks.php:3548
 msgid "Go to CBIA Settings"
 msgstr "Ir a la configuración de CBIA"
 
-#: includes/core/hooks.php:3547
+#: includes/core/hooks.php:3549
 msgid "Ready to generate. Enter a title and click \"Generate with AI\"."
 msgstr ""
 "Listo para generar. Ingrese un título y haga clic en \"Generar con IA\"."
 
-#: includes/core/hooks.php:3548
+#: includes/core/hooks.php:3550
 msgid "0 words"
 msgstr "0 palabras"
 
-#: includes/core/hooks.php:3552
+#: includes/core/hooks.php:3554
 msgid "Images: -"
 msgstr "Imágenes: -"
 
-#: includes/core/hooks.php:3554
+#: includes/core/hooks.php:3556
 msgid "Generate without images if the image API is missing."
 msgstr "Generar sin imágenes si falta la API de imágenes."
 
-#: includes/core/hooks.php:3562
+#: includes/core/hooks.php:3564
 msgid "Preview images (featured + internal)"
 msgstr "Vista previa de imágenes (destacadas + internas)"
 
-#: includes/core/hooks.php:3566
+#: includes/core/hooks.php:3568
 msgid "Featured pending"
 msgstr "Imagen destacada pendiente"
 
-#: includes/core/hooks.php:3569
+#: includes/core/hooks.php:3571
 msgid "Regenerate image"
 msgstr "Regenerar imagen"
 
-#: includes/core/hooks.php:3574
+#: includes/core/hooks.php:3576
 msgid "Complete missing"
 msgstr "falta completa"
 
-#: includes/core/hooks.php:3575
+#: includes/core/hooks.php:3577
 msgid "Generates only missing images/metadata and applies them to the post."
 msgstr ""
 "Genera solo imágenes/metadatos faltantes y los aplica a la publicación."
 
-#: includes/core/hooks.php:3579
+#: includes/core/hooks.php:3581
 msgid "No preview yet."
 msgstr "Aún no hay vista previa."
 
-#: includes/core/hooks.php:3587
+#: includes/core/hooks.php:3589
 msgid "Regenerate AI image"
 msgstr "Regenerar imagen AI"
 
-#: includes/core/hooks.php:3590
+#: includes/core/hooks.php:3592
 msgid "Enter a prompt to regenerate only this slot."
 msgstr "Ingrese un prompt para regenerar solo esta ranura."
 
-#: includes/core/hooks.php:3592
+#: includes/core/hooks.php:3594
 msgid "Image prompt"
 msgstr "Prompt de imagen"
 
-#: includes/core/hooks.php:3596
+#: includes/core/hooks.php:3598
 msgid "Regenerate with AI"
 msgstr "Regenerarse con IA"
 
-#: includes/core/hooks.php:3597
+#: includes/core/hooks.php:3599
 msgid "Use from library"
 msgstr "Usar desde la biblioteca"
 
-#: includes/core/hooks.php:3598 includes/core/hooks.php:3629
+#: includes/core/hooks.php:3600 includes/core/hooks.php:3631
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: includes/core/hooks.php:3606
+#: includes/core/hooks.php:3608
 msgid "Configure API key"
 msgstr "Configurar clave API"
 
-#: includes/core/hooks.php:3628
+#: includes/core/hooks.php:3630
 msgid "Save key"
 msgstr "Guardar clave"
 
-#: includes/core/hooks.php:3714 includes/core/hooks.php:3866
-#: includes/core/hooks.php:5298
+#: includes/core/hooks.php:3716 includes/core/hooks.php:3868
+#: includes/core/hooks.php:5320
 msgid "Preview service unavailable"
 msgstr "Servicio de vista previa no disponible"
 
-#: includes/core/hooks.php:3814 includes/core/hooks.php:3815
+#: includes/core/hooks.php:3816 includes/core/hooks.php:3817
 msgid "Preview service unavailable."
 msgstr "Servicio de vista previa no disponible."
 
-#: includes/core/hooks.php:3819
+#: includes/core/hooks.php:3821
 msgid "Starting preview..."
 msgstr "Iniciando vista previa..."
 
-#: includes/core/hooks.php:3854 includes/core/hooks.php:5280
+#: includes/core/hooks.php:3856 includes/core/hooks.php:5302
 msgid "Preview token is required."
 msgstr "Se requiere token de vista previa."
 
-#: includes/core/hooks.php:3980 includes/core/hooks.php:4023
-#: includes/core/hooks.php:4035 includes/core/hooks.php:4052
-#: includes/core/hooks.php:4070 includes/core/hooks.php:4131
+#: includes/core/hooks.php:3982 includes/core/hooks.php:4025
+#: includes/core/hooks.php:4037 includes/core/hooks.php:4054
+#: includes/core/hooks.php:4072 includes/core/hooks.php:4133
 msgid "Invalid provider."
 msgstr "Proveedor no válido."
 
-#: includes/core/hooks.php:3982 includes/core/hooks.php:4092
+#: includes/core/hooks.php:3984 includes/core/hooks.php:4094
 msgid "That provider has no saved API key."
 msgstr "Ese proveedor no tiene una clave API guardada."
 
-#: includes/core/hooks.php:4007
+#: includes/core/hooks.php:4009
 #, php-format
 msgid "%s rejected the configured API key."
 msgstr "%s rechazó la clave API configurada."
 
-#: includes/core/hooks.php:4007
+#: includes/core/hooks.php:4009
 #, php-format
 msgid "The provider connection failed with HTTP %d."
 msgstr "La conexión con el proveedor falló con HTTP %d."
 
-#: includes/core/hooks.php:4010
+#: includes/core/hooks.php:4012
 msgid "The provider returned an invalid response."
 msgstr "El proveedor devolvió una respuesta no válida."
 
-#: includes/core/hooks.php:4012 includes/core/hooks.php:4212
+#: includes/core/hooks.php:4014 includes/core/hooks.php:4214
 msgid "Connection verified."
 msgstr "Conexión verificada."
 
-#: includes/core/hooks.php:4021
+#: includes/core/hooks.php:4023
 msgid "API key is required."
 msgstr "La clave API es obligatoria."
 
-#: includes/core/hooks.php:4026
+#: includes/core/hooks.php:4028
 #, php-format
 msgid "The %s API key was saved successfully."
 msgstr "La clave API de %s se ha guardado correctamente."
 
-#: includes/core/hooks.php:4054
+#: includes/core/hooks.php:4056
 #, php-format
 msgid "%s was disconnected."
 msgstr "%s se ha desconectado."
 
-#: includes/core/hooks.php:4073 includes/core/hooks.php:4134
+#: includes/core/hooks.php:4075 includes/core/hooks.php:4136
 msgid "The image provider does not support image generation."
 msgstr "El proveedor de imágenes no admite la generación de imágenes."
 
-#: includes/core/hooks.php:4085 includes/core/hooks.php:4161
+#: includes/core/hooks.php:4087 includes/core/hooks.php:4163
 msgid "API key cannot be empty."
 msgstr "La clave API no puede estar vacía."
 
-#: includes/core/hooks.php:4106
+#: includes/core/hooks.php:4108
 msgid "API key saved."
 msgstr "Clave API guardada."
 
-#: includes/core/hooks.php:4185
+#: includes/core/hooks.php:4187
 msgid "Could not build provider validation URL."
 msgstr "No se pudo crear la URL de validación del proveedor."
 
-#: includes/core/hooks.php:4226
+#: includes/core/hooks.php:4228
 msgid "Invalid post."
 msgstr "Publicación no válida."
 
-#: includes/core/hooks.php:4423
+#: includes/core/hooks.php:4425
 msgid "Empty snapshot."
 msgstr "Instantánea vacía."
 
-#: includes/core/hooks.php:4428
+#: includes/core/hooks.php:4430
 msgid "Invalid snapshot."
 msgstr "Instantánea no válida."
 
-#: includes/core/hooks.php:4458
+#: includes/core/hooks.php:4452
+msgid "The Google Gemini image quota has been temporarily exhausted."
+msgstr "La cuota de Google Gemini para imágenes se ha agotado temporalmente."
+
+#: includes/core/hooks.php:4453
+msgid "Try again later or change the image provider or model in Settings."
+msgstr ""
+"Prueba de nuevo más tarde o cambia el proveedor o el modelo de imagen en "
+"Ajustes."
+
+#: includes/core/hooks.php:4472
 msgid "Invalid slot."
 msgstr "Ranura no válida."
 
-#: includes/core/hooks.php:4918 includes/core/hooks.php:4967
+#: includes/core/hooks.php:4940 includes/core/hooks.php:4989
 msgid "Title or content is missing."
 msgstr "Falta título o contenido."
 
-#: includes/core/hooks.php:4999
+#: includes/core/hooks.php:5021
 msgid "Could not create draft."
 msgstr "No se pudo crear el borrador."
 
-#: includes/core/hooks.php:5418 includes/services/blog-service.php:368
+#: includes/core/hooks.php:5440 includes/services/blog-service.php:368
 #, php-format
 msgid "PAUSED | idx %1$d of %2$d | %3$s"
 msgstr "EN PAUSA | idx %1$d de %2$d | %3$s"
 
-#: includes/core/hooks.php:5462
+#: includes/core/hooks.php:5484
 msgid "cbia_set_stop_flag unavailable"
 msgstr "cbia_set_stop_flag no disponible"
 
-#: includes/core/hooks.php:5631
+#: includes/core/hooks.php:5653
 msgid "cbia_run_generate_blogs unavailable"
 msgstr "cbia_run_generate_blogs no disponible"
 
-#: includes/core/hooks.php:5891
+#: includes/core/hooks.php:5913
 #, php-format
 msgid ""
 "START v3 AJAX | batch=%1$d | scope=%2$s | filter=%3$s | older_than_days=%4$d "
@@ -3578,7 +3654,7 @@ msgstr ""
 "older_than_days=%4$d | de=%5$s | a=%6$s | images_limit=%7$d | ids=%8$s | "
 "categoría=%9$d | autor=%10$d | dry_run=%11$s"
 
-#: includes/core/hooks.php:5908 includes/engine/oldposts.php:1393
+#: includes/core/hooks.php:5930 includes/engine/oldposts.php:1393
 #, php-format
 msgid ""
 "ACTIONS | note=%1$s(force=%2$s) | "
@@ -3599,19 +3675,19 @@ msgstr ""
 "featured_only=%19$s(fuerza=%20$s,remove_old=%21$s) | "
 "categorías=%22$s(fuerza=%23$s) | etiquetas=%24$s(fuerza=%25$s)"
 
-#: includes/core/hooks.php:5937 includes/engine/oldposts.php:1423
+#: includes/core/hooks.php:5959 includes/engine/oldposts.php:1423
 msgid ""
 "NOTE: specific IDs were provided. Date/category/author filters are ignored."
 msgstr ""
 "NOTA: se proporcionaron identificaciones específicas. Se ignoran los filtros "
 "de fecha/categoría/autor."
 
-#: includes/core/hooks.php:6195 includes/core/hooks.php:6382
+#: includes/core/hooks.php:6217 includes/core/hooks.php:6404
 #, php-format
 msgid "TRAMO AJAX | ids=%1$s | size=%2$d"
 msgstr "TRAMO AJAX | ids=%1$s | tamaño = %2$d"
 
-#: includes/core/hooks.php:6213 includes/core/hooks.php:6388
+#: includes/core/hooks.php:6235 includes/core/hooks.php:6410
 #, php-format
 msgid ""
 "FIN TRAMO AJAX | ids=%1$s | processed=%2$d | ok=%3$d | skip=%4$d | fail=%5$d"
@@ -3619,11 +3695,11 @@ msgstr ""
 "FIN TRAMO AJAX | ids=%1$s | procesado=%2$d | ok=%3$d | saltar=%4$d | "
 "falla=%5$d"
 
-#: includes/core/hooks.php:6281
+#: includes/core/hooks.php:6303
 msgid "Unsupported action"
 msgstr "Acción no admitida"
 
-#: includes/core/hooks.php:6287
+#: includes/core/hooks.php:6309
 msgid ""
 "There is already an old posts batch running. Wait for it to finish or stop "
 "it first."
@@ -3631,36 +3707,40 @@ msgstr ""
 "Ya hay un lote de publicaciones antiguas en ejecución. Espere a que termine "
 "o deténgalo primero."
 
-#: includes/core/hooks.php:6353
+#: includes/core/hooks.php:6375
 msgid "Old posts runner unavailable"
 msgstr "Corredor de publicaciones antiguas no disponible"
 
-#: includes/core/hooks.php:6373
+#: includes/core/hooks.php:6395
 msgid "Chunk without valid IDs"
 msgstr "Fragmento sin ID válidos"
 
-#: includes/core/hooks.php:6816
+#: includes/core/hooks.php:6838
 msgid "Invalid provider"
 msgstr "Proveedor no válido"
 
-#: includes/core/hooks.php:6847
+#: includes/core/hooks.php:6869
 msgid "Recalculation unavailable."
 msgstr "Nuevo cálculo no disponible."
 
-#: includes/core/hooks.php:6849
+#: includes/core/hooks.php:6871
 msgid "Explicit confirmation is required."
 msgstr "Se requiere confirmación explícita."
 
-#: includes/domain/costs.php:1548 includes/services/oldposts-service.php:141
+#: includes/domain/costs.php:419
+msgid "retired"
+msgstr "retirado"
+
+#: includes/domain/costs.php:1573 includes/services/oldposts-service.php:141
 msgid "Settings saved."
 msgstr "Configuración guardada."
 
-#: includes/domain/costs.php:1556 includes/engine/oldposts.php:2068
+#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2068
 #: includes/services/oldposts-service.php:322
 msgid "Log cleared manually."
 msgstr "Registro borrado manualmente."
 
-#: includes/domain/costs.php:1572
+#: includes/domain/costs.php:1597
 #, php-format
 msgid ""
 "Last %1$d calculation: posts=%2$d real=%3$d est=%4$d real_calls=%5$d "
@@ -3669,12 +3749,12 @@ msgstr ""
 "Último cálculo de %1$d: posts=%2$d real=%3$d est=%4$d real_calls=%5$d "
 "real_fails=%6$d tokens_in=%7$d tokens_out=%8$d total EUR=%9$s"
 
-#: includes/domain/costs.php:1586
+#: includes/domain/costs.php:1611
 #, php-format
 msgid "Last %d calculation: no results."
 msgstr "Último cálculo %d: sin resultados."
 
-#: includes/domain/costs.php:1600
+#: includes/domain/costs.php:1625
 #, php-format
 msgid ""
 "REAL-only last %1$d calculation: posts=%2$d real=%3$d real_calls=%4$d "
@@ -3683,82 +3763,91 @@ msgstr ""
 "Último cálculo de %1$d solo REAL: posts=%2$d real=%3$d real_calls=%4$d "
 "real_fails=%5$d tokens_in=%6$d tokens_out=%7$d total EUR=%8$s"
 
-#: includes/domain/costs.php:1613
+#: includes/domain/costs.php:1638
 #, php-format
 msgid "REAL-only last %d calculation: no results."
 msgstr "Último cálculo de %d solo REAL: sin resultados."
 
-#: includes/domain/costs.php:1644
+#: includes/domain/costs.php:1669
 #, php-format
 msgid "REAL calibration applied: billing=%1$s EUR real_calc=%2$s EUR mult=%3$s"
 msgstr ""
 "Calibración REAL aplicada: facturación=%1$s EUR real_calc=%2$s EUR mult=%3$s"
 
-#: includes/domain/costs.php:1652
+#: includes/domain/costs.php:1677
 msgid "REAL calibration: insufficient data to calculate."
 msgstr "Calibración REAL: datos insuficientes para calcular."
 
-#: includes/engine/anthropic.php:82
+#: includes/engine/anthropic.php:83
 msgid "No API key (Anthropic)"
 msgstr "Sin clave API (Anthropic)"
 
-#: includes/engine/anthropic.php:96 includes/engine/openai.php:411
-#: includes/engine/openai.php:430 includes/engine/openai.php:1388
-#: includes/engine/openai.php:1434
+#: includes/engine/anthropic.php:97 includes/engine/openai.php:419
+#: includes/engine/openai.php:440 includes/engine/openai.php:1403
+#: includes/engine/openai.php:1449
 msgid "Could not get a response."
 msgstr "No se pudo obtener una respuesta."
 
-#: includes/engine/anthropic.php:101 includes/engine/openai.php:478
-#: includes/engine/openai.php:642 includes/engine/openai.php:938
-#: includes/engine/openai.php:968 includes/engine/openai.php:1096
-#: includes/engine/openai.php:1123 includes/engine/openai.php:1312
-#: includes/engine/openai.php:1440
+#: includes/engine/anthropic.php:102 includes/engine/openai.php:488
+#: includes/engine/openai.php:653 includes/engine/openai.php:949
+#: includes/engine/openai.php:980 includes/engine/openai.php:1108
+#: includes/engine/openai.php:1136 includes/engine/openai.php:1326
+#: includes/engine/openai.php:1455
 msgid "Stop enabled"
 msgstr "Detención activada"
 
-#: includes/engine/anthropic.php:120
+#: includes/engine/anthropic.php:121
 msgid "Anthropic returned invalid JSON."
 msgstr "Anthropic devolvió JSON no válido."
 
-#: includes/engine/anthropic.php:137
+#: includes/engine/anthropic.php:139
 msgid "Anthropic returned tool use instead of article text."
 msgstr ""
 "Anthropic devolvió una llamada de herramienta en lugar del texto del "
 "artículo."
 
-#: includes/engine/anthropic.php:138
+#: includes/engine/anthropic.php:140
 msgid "Anthropic reached the output token limit."
 msgstr "Anthropic alcanzó el límite de tokens de salida."
 
-#: includes/engine/anthropic.php:139
+#: includes/engine/anthropic.php:141
 msgid "Anthropic returned no text content."
 msgstr "Anthropic no devolvió contenido de texto."
 
-#: includes/engine/base.php:68
+#: includes/engine/base.php:77
+#, php-format
+msgid ""
+"The selected model is not available for this %1$s API key (HTTP %2$d). "
+"Choose a current model in Settings > Provider and model."
+msgstr ""
+"El modelo seleccionado no está disponible para esta clave API de %1$s (HTTP "
+"%2$d). Elige un modelo vigente en Ajustes > Proveedor y modelo."
+
+#: includes/engine/base.php:90
 msgid "The OpenAI API key was rejected. Save it again in Settings."
 msgstr ""
 "La clave API de OpenAI fue rechazada. Guárdalo nuevamente en Configuración."
 
-#: includes/engine/base.php:69
+#: includes/engine/base.php:91
 #, php-format
 msgid "The %s API key was rejected. Save it again in Settings."
 msgstr "La clave API %s fue rechazada. Guárdalo nuevamente en Configuración."
 
-#: includes/engine/base.php:72
+#: includes/engine/base.php:95
 msgid "The provider returned an error."
 msgstr "El proveedor devolvió un error."
 
-#: includes/engine/base.php:283
+#: includes/engine/base.php:306
 msgid ""
 "The visual mask was not saved as an API key. The previous key was preserved."
 msgstr ""
 "La máscara visual no se guardó como clave API. Se conservó la clave anterior."
 
-#: includes/engine/base.php:284
+#: includes/engine/base.php:307
 msgid "The API key field was empty. The previous key was preserved."
 msgstr "El campo de clave API estaba vacío. Se conservó la clave anterior."
 
-#: includes/engine/base.php:285
+#: includes/engine/base.php:308
 #, php-format
 msgid ""
 "The %s API key contains spaces, control characters or a mask. The previous "
@@ -3767,20 +3856,20 @@ msgstr ""
 "La clave API %s contiene espacios, caracteres de control o una máscara. Se "
 "conservó la clave anterior."
 
-#: includes/engine/base.php:754
+#: includes/engine/base.php:780
 #, php-format
 msgid "Missing %s API key."
 msgstr "Falta la clave API %s."
 
-#: includes/engine/base.php:755
+#: includes/engine/base.php:781
 msgid "The selected text configuration is not valid."
 msgstr "La configuración de texto seleccionada no es válida."
 
-#: includes/engine/base.php:772
+#: includes/engine/base.php:798
 msgid "DeepSeek connection or authentication test failed."
 msgstr "Error en la prueba de autenticación o conexión DeepSeek."
 
-#: includes/engine/base.php:775
+#: includes/engine/base.php:801
 msgid ""
 "DeepSeek connection and authentication are valid, but the selected model is "
 "not available."
@@ -3788,16 +3877,16 @@ msgstr ""
 "La conexión y autenticación DeepSeek son válidas, pero el modelo "
 "seleccionado no está disponible."
 
-#: includes/engine/base.php:786
+#: includes/engine/base.php:812
 msgid "Reply only with OK."
 msgstr "Responda sólo con OK."
 
-#: includes/engine/base.php:821
+#: includes/engine/base.php:847
 #, php-format
 msgid "%1$s configured correctly. Model tested: %2$s."
 msgstr "%1$s configurado correctamente. Modelo probado: %2$s."
 
-#: includes/engine/base.php:825
+#: includes/engine/base.php:851
 msgid ""
 "DeepSeek responded correctly, but the reasoning test did not produce final "
 "content. The connection and API key are valid."
@@ -3805,12 +3894,12 @@ msgstr ""
 "DeepSeek respondió correctamente, pero la prueba de razonamiento no arrojó "
 "contenido final. La conexión y la clave API son válidas."
 
-#: includes/engine/base.php:827
+#: includes/engine/base.php:853
 #, php-format
 msgid "%s rejected the API key."
 msgstr "%s rechazó la clave API."
 
-#: includes/engine/base.php:828
+#: includes/engine/base.php:854
 #, php-format
 msgid "Could not validate %s."
 msgstr "No se pudo validar %s."
@@ -4197,7 +4286,7 @@ msgid "Missing Google API key for image generation (Gemini)."
 msgstr "Falta la clave API de Google para la generación de imágenes (Gemini)."
 
 #: includes/engine/openai.php:120 includes/engine/openai.php:209
-#: includes/engine/openai.php:1271
+#: includes/engine/openai.php:1284
 msgid "No API key (Google)"
 msgstr "Sin clave API (Google)"
 
@@ -4205,85 +4294,85 @@ msgstr "Sin clave API (Google)"
 msgid "Missing Google API key for image generation (Imagen)."
 msgstr "Falta la clave API de Google para la generación de imágenes (Imagen)."
 
-#: includes/engine/openai.php:307
+#: includes/engine/openai.php:308
 msgid "Could not generate image (Google)."
 msgstr "No se pudo generar la imagen (Google)."
 
-#: includes/engine/openai.php:391 includes/engine/openai.php:615
-#: includes/engine/openai.php:936 includes/engine/openai.php:1095
+#: includes/engine/openai.php:392 includes/engine/openai.php:625
+#: includes/engine/openai.php:947 includes/engine/openai.php:1107
 msgid "OpenAI consent not accepted"
 msgstr "No se acepta el consentimiento de OpenAI"
 
-#: includes/engine/openai.php:410
+#: includes/engine/openai.php:418
 msgid "Could not get a streaming response."
 msgstr "No se pudo obtener una respuesta de transmisión."
 
-#: includes/engine/openai.php:466 includes/engine/openai.php:628
+#: includes/engine/openai.php:476 includes/engine/openai.php:639
 msgid "Missing OpenAI API key for text generation."
 msgstr "Falta la clave API de OpenAI para la generación de texto."
 
-#: includes/engine/openai.php:467 includes/engine/openai.php:629
-#: includes/engine/openai.php:932 includes/engine/openai.php:1091
+#: includes/engine/openai.php:477 includes/engine/openai.php:640
+#: includes/engine/openai.php:943 includes/engine/openai.php:1103
 msgid "No API key"
 msgstr "Sin clave API"
 
-#: includes/engine/openai.php:897
+#: includes/engine/openai.php:908
 msgid ""
 "Image request skipped after an OpenAI authentication failure in this batch."
 msgstr ""
 "La solicitud de imagen se omitió después de un error de autenticación de "
 "OpenAI en este lote."
 
-#: includes/engine/openai.php:923
+#: includes/engine/openai.php:934
 #, php-format
 msgid "Image provider \"%s\" is not supported."
 msgstr "El proveedor de imágenes \"%s\" no es compatible."
 
-#: includes/engine/openai.php:924
+#: includes/engine/openai.php:935
 msgid "Unsupported image provider"
 msgstr "Proveedor de imágenes no compatible"
 
-#: includes/engine/openai.php:990 includes/engine/openai.php:1145
+#: includes/engine/openai.php:1002 includes/engine/openai.php:1158
 msgid "AI image HTTP error: "
 msgstr "Error HTTP de imagen AI:"
 
-#: includes/engine/openai.php:1007 includes/engine/openai.php:1161
+#: includes/engine/openai.php:1019 includes/engine/openai.php:1174
 #, php-format
 msgid "AI image HTTP %d error"
 msgstr "Error de HTTP %d de imagen AI"
 
-#: includes/engine/openai.php:1019 includes/engine/openai.php:1172
+#: includes/engine/openai.php:1031 includes/engine/openai.php:1185
 msgid "AI image payload error: "
 msgstr "Error de carga útil de la imagen AI:"
 
-#: includes/engine/openai.php:1039 includes/engine/openai.php:1192
+#: includes/engine/openai.php:1051 includes/engine/openai.php:1205
 #, php-format
 msgid "AI image: response without bytes (model=%s)"
 msgstr "Imagen AI: respuesta sin bytes (modelo=%s)"
 
-#: includes/engine/openai.php:1040 includes/engine/openai.php:1193
+#: includes/engine/openai.php:1052 includes/engine/openai.php:1206
 msgid "Response without bytes"
 msgstr "Respuesta sin bytes"
 
-#: includes/engine/openai.php:1047 includes/engine/openai.php:1200
+#: includes/engine/openai.php:1059 includes/engine/openai.php:1213
 #, php-format
 msgid "AI image: upload to Media Library failed: %s"
 msgstr "Imagen AI: falló la carga en la biblioteca multimedia: %s"
 
-#: includes/engine/openai.php:1059 includes/engine/openai.php:1212
+#: includes/engine/openai.php:1071 includes/engine/openai.php:1225
 #, php-format
 msgid "AI image: model=%s failed; process stopped by configuration."
 msgstr "Imagen de IA: modelo=%s falló; Proceso detenido por configuración."
 
-#: includes/engine/openai.php:1060 includes/engine/openai.php:1213
+#: includes/engine/openai.php:1072 includes/engine/openai.php:1226
 msgid "Stopped by failover configuration"
 msgstr "Detenido por la configuración de conmutación por error"
 
-#: includes/engine/openai.php:1064 includes/engine/openai.php:1217
+#: includes/engine/openai.php:1076 includes/engine/openai.php:1230
 msgid "Image generation failed after retries"
 msgstr "La generación de imágenes falló después de reintentar"
 
-#: includes/engine/openai.php:1082
+#: includes/engine/openai.php:1094
 #, php-format
 msgid ""
 "Image provider \"%s\" not supported for this flow; using OpenAI fallback."
@@ -4291,33 +4380,33 @@ msgstr ""
 "El proveedor de imágenes \"%s\" no es compatible con este flujo; utilizando "
 "el respaldo de OpenAI."
 
-#: includes/engine/openai.php:1270
+#: includes/engine/openai.php:1283
 msgid "Missing Google API key for text generation."
 msgstr "Falta la clave API de Google para la generación de texto."
 
-#: includes/engine/openai.php:1316
+#: includes/engine/openai.php:1330
 #, php-format
 msgid "Google Gemini: model=%1$s attempt %2$d/%3$d"
 msgstr "Google Gemini: modelo=%1$s intento %2$d/%3$d"
 
-#: includes/engine/openai.php:1403
+#: includes/engine/openai.php:1418
 msgid "Missing DeepSeek API key for text generation."
 msgstr "Falta la clave API DeepSeek para la generación de texto."
 
-#: includes/engine/openai.php:1404
+#: includes/engine/openai.php:1419
 msgid "No API key (DeepSeek)"
 msgstr "Sin clave API (DeepSeek)"
 
-#: includes/engine/openai.php:1490
+#: includes/engine/openai.php:1505
 msgid "DeepSeek returned invalid JSON."
 msgstr "DeepSeek devolvió JSON no válido."
 
-#: includes/engine/openai.php:1502
+#: includes/engine/openai.php:1517
 msgid "DeepSeek temporarily lacked resources to complete the response."
 msgstr ""
 "DeepSeek careció temporalmente de recursos para completar la respuesta."
 
-#: includes/engine/openai.php:1516
+#: includes/engine/openai.php:1531
 msgid "DeepSeek returned an empty content response."
 msgstr "DeepSeek devolvió una respuesta de contenido vacío."
 
@@ -4354,7 +4443,7 @@ msgctxt "image quality"
 msgid "High"
 msgstr "Alta"
 
-#: includes/support/image-pricing.php:151
+#: includes/support/image-pricing.php:156
 msgid "GPT Image 2 does not support a transparent background; opaque was used."
 msgstr "GPT La imagen 2 no admite un fondo transparente; Se utilizó opaco."
 
@@ -4364,43 +4453,6 @@ msgid ""
 msgstr ""
 "El destino del proveedor no está permitido. Revisa la configuración del "
 "proveedor."
-
-#: includes/admin/views/config.php:327
-#, php-format
-msgid "retires %s"
-msgstr "se retira el %s"
-
-#: includes/admin/views/config.php:346
-#, php-format
-msgid ""
-"The saved model %1$s has been retired by the provider. %2$s will be used "
-"until you select and save another model."
-msgstr ""
-"El proveedor ha retirado el modelo guardado %1$s. Se usará %2$s hasta que "
-"selecciones y guardes otro modelo."
-
-#: includes/engine/base.php:77
-#, php-format
-msgid ""
-"The selected model is not available for this %1$s API key (HTTP %2$d). "
-"Choose a current model in Settings > Provider and model."
-msgstr ""
-"El modelo seleccionado no está disponible para esta clave API de %1$s (HTTP "
-"%2$d). Elige un modelo vigente en Ajustes > Proveedor y modelo."
-
-#: includes/domain/costs.php:419
-msgid "retired"
-msgstr "retirado"
-
-#: includes/core/hooks.php:4452
-msgid "The Google Gemini image quota has been temporarily exhausted."
-msgstr "La cuota de Google Gemini para imágenes se ha agotado temporalmente."
-
-#: includes/core/hooks.php:4453
-msgid "Try again later or change the image provider or model in Settings."
-msgstr ""
-"Prueba de nuevo más tarde o cambia el proveedor o el modelo de imagen en "
-"Ajustes."
 
 #~ msgid "Last year"
 #~ msgstr "Último año"

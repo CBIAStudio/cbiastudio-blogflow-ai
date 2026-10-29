@@ -837,6 +837,8 @@ if (!function_exists('cbia_create_single_blog_post')) {
 
 		// 1) Prompt
 		$prompt = cbia_build_prompt_for_title($title);
+		// Extension point for approved site context (Pro editorial module). Without listeners the prompt is unchanged.
+		$prompt = (string)apply_filters('cbia_blog_text_prompt', $prompt, $title, array('flow' => 'blog'));
 		$text_prompt = $prompt;
 
 		// 2) OpenAI texto (6 valores)

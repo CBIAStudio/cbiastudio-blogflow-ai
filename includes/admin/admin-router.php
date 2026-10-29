@@ -168,6 +168,7 @@ if (!class_exists('CBIA_Admin_Router')) {
                     'costs'     => 'dashicons-money-alt',
                     'yoast'     => 'dashicons-chart-bar',
                     'usage'     => 'dashicons-chart-area',
+                    'editorial' => 'dashicons-welcome-write-blog',
                 );
                 $icon = $icon_map[$key] ?? 'dashicons-admin-generic';
                 $item_cls = 'cbia-nav-item' . ($key === $current ? ' is-current' : '');

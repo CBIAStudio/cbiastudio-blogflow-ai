@@ -1119,7 +1119,8 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
 
             $template = str_replace('{title}', (string)$title, (string)$template);
             $template = str_replace('{IDIOMA_POST}', (string)$idioma_post, (string)$template);
-            return (string)$template;
+            // Same extension point as the Blog flow; without listeners the prompt is unchanged.
+            return (string)apply_filters('cbia_blog_text_prompt', (string)$template, (string)$title, array('flow' => 'preview'));
         }
 
         private function build_length_instruction($variant, $language, $include_faq = false) {

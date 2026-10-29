@@ -425,6 +425,11 @@ if (!function_exists('cbia_get_auto_prompt_profile_patterns')) {
 
 if (!function_exists('cbia_detect_prompt_profile_from_title')) {
     function cbia_detect_prompt_profile_from_title($title): string {
+        // Short-circuit for an opt-in classifier (Pro editorial title intent). Without listeners nothing changes.
+        $pre = apply_filters('cbia_pre_detect_prompt_profile', null, $title);
+        if (is_string($pre) && in_array($pre, array('how_to', 'seo_balanced', 'discover_editorial'), true)) {
+            return $pre;
+        }
         $normalized = cbia_normalize_prompt_profile_title($title);
         if ($normalized === '') return 'discover_editorial';
 
