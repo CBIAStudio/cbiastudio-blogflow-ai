@@ -2,7 +2,7 @@
 Contributors: webgoh
 Requires at least: 6.9.2
 Tested up to: 7.1
-Stable tag: 2.3.1
+Stable tag: 3.0.0
 Requires PHP: 8.2
 Network: true
 License: GPLv2 or later
@@ -145,6 +145,16 @@ The content sent depends on the selected action. Connection tests use authentica
 == Changelog ==
 
 Older entries are retained as release history. Current free-plugin availability is described above; historical references to gated or Pro-compatible code do not make those capabilities available in the free plugin.
+
+= 3.0.0 =
+* New editorial generation. Adds the Editorial area, which explains the editorial assistant available in CBIAStudio BlogFlow Pro 4.0.0; the free plugin does not run editorial features.
+* Adds inactive extension points used by BlogFlow Pro 4.0.0. They do nothing unless Pro is installed and Editorial is enabled.
+* Updates the provider model catalog (OpenAI, Google, DeepSeek and Anthropic) with current models, prices and lifecycle states.
+* WordPress 7.1: the "Create with AI" button is placed first in the block editor header without JavaScript errors.
+* Faster Update older posts screen on large sites (a few database queries instead of three per post).
+* Uninstalling no longer deletes settings, API keys or Usage history while BlogFlow Pro is still installed; the last of the two plugins to be uninstalled removes them.
+* Plugin Check compliance: translator comments, explicit asset versions and direct-access protection.
+* Small fixes in the AI composer (titles keep spaces while typing) and clearer image regeneration errors.
 
 = 2.3.1 =
 * Redesigned the Usage dashboard around a clearer 30-day operational overview and comparable KPI cards.
@@ -357,6 +367,9 @@ Fixes persistence of the default, featured, and content OpenAI image quality sel
 * Improved preview/create flows by returning real preview URLs for scheduled drafts and stabilizing admin-side usage rendering.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+New editorial generation. Your settings, API keys and Usage history are kept and no configuration change is needed. Updating is recommended.
 
 = 2.3.1 =
 Improves the Usage dashboard layout, responsive behavior and Spanish localization without changing Usage accounting or costs. Updating is recommended.
