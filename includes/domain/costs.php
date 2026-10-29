@@ -159,7 +159,7 @@ if (!function_exists('cbia_costes_pricing_version')) {
 }
 
 if (!function_exists('cbia_costes_pricing_verified_at')) {
-    function cbia_costes_pricing_verified_at() { return '2026-08-03'; }
+    function cbia_costes_pricing_verified_at() { return '2026-10-28'; }
 }
 
 if (!function_exists('cbia_costes_image_token_prices_usd_per_million')) {
@@ -167,7 +167,7 @@ if (!function_exists('cbia_costes_image_token_prices_usd_per_million')) {
         $catalog = array(
             'gpt-image-2' => array('text_in' => 5.00, 'text_cin' => 1.25, 'image_in' => 8.00, 'image_cin' => 2.00, 'image_out' => 30.00),
             'gpt-image-1' => array('text_in' => 5.00, 'text_cin' => 1.25, 'image_in' => 10.00, 'image_cin' => 2.50, 'image_out' => 40.00),
-            'gpt-image-1-mini' => array('text_in' => 2.50, 'text_cin' => 0.25, 'image_in' => 2.50, 'image_cin' => 0.25, 'image_out' => 8.00),
+            'gpt-image-1-mini' => array('text_in' => 2.00, 'text_cin' => 0.20, 'image_in' => 2.50, 'image_cin' => 0.25, 'image_out' => 8.00),
         );
         return apply_filters('cbia_openai_image_token_pricing_catalog', $catalog);
     }
@@ -227,6 +227,10 @@ if (!function_exists('cbia_costes_calculate_row')) {
 				$cache_creation_5m = max( 0, (int) ( $row['cache_creation_5m_input_tokens'] ?? $cache_creation ) );
 				$cache_creation_1h = max( 0, (int) ( $row['cache_creation_1h_input_tokens'] ?? 0 ) );
 				$cache_read = max( 0, (int) ( $row['cache_read_input_tokens'] ?? $cin ) );
+				if ( ! empty( $period['max_prompt_tokens'] ) && ( $in + $cache_creation + $cache_read ) > (int) $period['max_prompt_tokens'] ) {
+					$result['cost_reason'] = 'prompt_price_tier_not_modeled';
+					return $result;
+				}
 				$input_rate = (int) $period['input_price_micro_usd_per_mtok'] / 1000000;
 				$cache_write_5m_rate = null === ( $period['cache_write_price_micro_usd_per_mtok'] ?? null ) ? $input_rate : (int) $period['cache_write_price_micro_usd_per_mtok'] / 1000000;
 				$cache_write_1h_rate = null === ( $period['cache_write_1h_price_micro_usd_per_mtok'] ?? null ) ? $cache_write_5m_rate : (int) $period['cache_write_1h_price_micro_usd_per_mtok'] / 1000000;
@@ -246,13 +250,12 @@ if (!function_exists('cbia_costes_calculate_row')) {
                     'cache_miss_tokens' => max(0, (int)($row['cache_miss_tokens'] ?? 0)),
                     'cache_breakdown_available' => !empty($row['cache_breakdown_available']) ? 1 : 0,
                     'output_tokens' => $out,
-                ));
+                ), (string)($row['ts'] ?? ''));
                 $result['cost_micro_usd'] = $deepseek_cost['cost_micro_usd'];
                 $result['cost_status'] = $deepseek_cost['cost_status'];
                 $result['cost_source'] = $deepseek_cost['cost_micro_usd'] === null ? 'unavailable' : 'local_catalog';
                 $result['cost_reason'] = $deepseek_cost['cost_reason'];
-                $result['pricing_version'] = 'deepseek-v4-20260714';
-                $result['pricing_verified_at'] = '2026-07-14';
+                if (isset($deepseek_cost['price_band'])) $result['price_band'] = (string)$deepseek_cost['price_band'];
                 return $result;
             }
             $event_timestamp = (string)($row['ts'] ?? '');
@@ -328,7 +331,7 @@ if (!function_exists('cbia_costes_image_flat_price_usd')) {
             $micro = cbia_provider_catalog_image_price_micro_usd($provider, $model, sanitize_key((string)$quality), sanitize_text_field((string)$size));
             if (null !== $micro) return $micro / 1000000;
         }
-        if (class_exists('CBIA_Image_Pricing_Service') && in_array($model, CBIA_Image_Pricing_Service::get_models(), true)) {
+        if (class_exists('CBIA_Image_Pricing_Service') && array_key_exists($model, CBIA_Image_Pricing_Service::get_pricing_catalog())) {
             $quality = null === $quality ? (function_exists('cbia_get_image_quality') ? cbia_get_image_quality() : 'auto') : $quality;
             $size = null === $size ? '1536x1024' : $size;
             $micro = CBIA_Image_Pricing_Service::get_price_micro_usd($model, $quality, $size);
@@ -400,6 +403,28 @@ if (!function_exists('cbia_costes_get_current_image_model')) {
             $model = (string)cbia_providers_get_recommended_image_model((string)$provider);
         }
         return (string)$model;
+    }
+}
+
+if (!function_exists('cbia_costes_model_lifecycle_suffix')) {
+    /**
+     * Estimator label suffix from the model catalog: " — retired" or " — retires YYYY-MM-DD".
+     * Current and unknown models get no suffix. Prices are not affected.
+     */
+    function cbia_costes_model_lifecycle_suffix($model, $timestamp = null) {
+        if (!function_exists('cbia_provider_model_catalog') || !function_exists('cbia_provider_catalog_model_status')) return '';
+        foreach (array_keys(cbia_provider_model_catalog()) as $provider) {
+            $status = cbia_provider_catalog_model_status((string)$provider, (string)$model, $timestamp);
+            if ($status === 'unknown') continue;
+            if ($status === 'retired') return ' — ' . __('retired', 'cbiastudio-blogflow-ai');
+            $definition = cbia_provider_catalog_model((string)$provider, (string)$model);
+            if ($status === 'deprecated' && !empty($definition['shutdown_date'])) {
+                /* translators: %s: date (YYYY-MM-DD) when the provider shuts the model down. */
+                return ' — ' . sprintf(__('retires %s', 'cbiastudio-blogflow-ai'), (string)$definition['shutdown_date']);
+            }
+            return '';
+        }
+        return '';
     }
 }
 

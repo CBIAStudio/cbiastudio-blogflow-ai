@@ -63,11 +63,13 @@ function mock_response( $code, $data, $headers = array() ) {
 }
 
 $chat = cbia_deepseek_normalize_runtime_config( 'deepseek-chat', 'enabled', 'max' );
-test_assert( $chat['model_effective'] === 'deepseek-v4-flash' && $chat['thinking'] === 'disabled' && $chat['reasoning_effort'] === 'high', 'deepseek-chat migration failed' );
+test_assert( $chat['model_effective'] === 'deepseek-flash' && $chat['thinking'] === 'disabled' && $chat['reasoning_effort'] === 'high', 'deepseek-chat migration failed' );
 $reasoner = cbia_deepseek_normalize_runtime_config( 'deepseek-reasoner', 'disabled', '' );
-test_assert( $reasoner['model_effective'] === 'deepseek-v4-flash' && $reasoner['thinking'] === 'enabled' && $reasoner['reasoning_effort'] === 'high', 'deepseek-reasoner migration failed' );
+test_assert( $reasoner['model_effective'] === 'deepseek-flash' && $reasoner['thinking'] === 'enabled' && $reasoner['reasoning_effort'] === 'high', 'deepseek-reasoner migration failed' );
+$legacy_flash = cbia_deepseek_normalize_runtime_config( 'deepseek-v4-flash', 'enabled', 'max' );
+test_assert( $legacy_flash['model_effective'] === 'deepseek-flash' && $legacy_flash['model_requested'] === 'deepseek-v4-flash' && $legacy_flash['thinking'] === 'enabled' && $legacy_flash['reasoning_effort'] === 'max', 'legacy deepseek-v4-flash must map to deepseek-flash and keep the requested ID' );
 $invalid = cbia_deepseek_normalize_runtime_config( 'invalid', 'invalid', 'invalid' );
-test_assert( $invalid['model_effective'] === 'deepseek-v4-flash' && $invalid['thinking'] === 'disabled' && $invalid['reasoning_effort'] === 'high', 'invalid values were not normalized' );
+test_assert( $invalid['model_effective'] === 'deepseek-flash' && $invalid['thinking'] === 'disabled' && $invalid['reasoning_effort'] === 'high', 'invalid values were not normalized' );
 
 $messages = array( array( 'role' => 'user', 'content' => 'Test' ) );
 $disabled_payload = cbia_deepseek_build_payload( cbia_deepseek_normalize_runtime_config( 'deepseek-v4-flash', 'disabled', 'max' ), $messages, 6000, 0.5 );
@@ -78,16 +80,37 @@ test_assert( $enabled_payload['thinking']['type'] === 'enabled' && $enabled_payl
 $usage_payload = array( 'usage' => array( 'prompt_tokens' => 2000, 'prompt_cache_hit_tokens' => 1000, 'prompt_cache_miss_tokens' => 1000, 'completion_tokens' => 500, 'total_tokens' => 2500, 'completion_tokens_details' => array( 'reasoning_tokens' => 300 ) ) );
 $usage = cbia_deepseek_parse_usage( $usage_payload );
 test_assert( $usage['cache_hit_tokens'] === 1000 && $usage['cache_miss_tokens'] === 1000 && $usage['reasoning_tokens'] === 300, 'usage parsing failed' );
-$flash_no_cache = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array( 'input_tokens' => 1000, 'cache_hit_tokens' => 0, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ) );
+// Events before 2026-08-16 keep the V4 prices that were in force when they were recorded.
+$legacy_ts = strtotime( '2026-07-20 10:00:00 UTC' );
+$flash_no_cache = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array( 'input_tokens' => 1000, 'cache_hit_tokens' => 0, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ), $legacy_ts );
 test_assert( $flash_no_cache['cost_micro_usd'] === 280 && $flash_no_cache['cost_status'] === 'exact', 'flash no-cache cost failed' );
-$flash_cache = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array( 'input_tokens' => 2000, 'cache_hit_tokens' => 1000, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ) );
+$flash_cache = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array( 'input_tokens' => 2000, 'cache_hit_tokens' => 1000, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ), $legacy_ts );
 test_assert( $flash_cache['cost_micro_usd'] === 283, 'flash cache cost rounding failed' );
-$pro = cbia_deepseek_calculate_cost( 'deepseek-v4-pro', array( 'input_tokens' => 1000, 'cache_hit_tokens' => 0, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ) );
+$pro = cbia_deepseek_calculate_cost( 'deepseek-v4-pro', array( 'input_tokens' => 1000, 'cache_hit_tokens' => 0, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ), $legacy_ts );
 test_assert( $pro['cost_micro_usd'] === 870, 'pro cost failed' );
-$estimated = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array( 'input_tokens' => 1000, 'output_tokens' => 500 ) );
+$estimated = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array( 'input_tokens' => 1000, 'output_tokens' => 500 ), $legacy_ts );
 test_assert( $estimated['cost_micro_usd'] === 280 && $estimated['cost_status'] === 'estimated', 'missing cache breakdown estimate failed' );
 $unknown = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', array() );
 test_assert( $unknown['cost_micro_usd'] === null && $unknown['cost_status'] === 'unknown', 'missing usage must remain unknown' );
+
+// Current prices (from 2026-09-10 04:00 UTC): peak Mon-Fri 01-04 and 06-10 UTC, off-peak otherwise.
+$miss_usage = array( 'input_tokens' => 1000, 'cache_hit_tokens' => 0, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 );
+$offpeak = cbia_deepseek_calculate_cost( 'deepseek-flash', $miss_usage, strtotime( '2026-10-31 12:00:00 UTC' ) );
+test_assert( $offpeak['cost_micro_usd'] === 450 && $offpeak['cost_status'] === 'exact' && $offpeak['price_band'] === 'offpeak', 'weekend off-peak cost failed' );
+$peak = cbia_deepseek_calculate_cost( 'deepseek-flash', $miss_usage, strtotime( '2026-10-28 07:00:00 UTC' ) );
+test_assert( $peak['cost_micro_usd'] === 900 && $peak['cost_status'] === 'estimated' && $peak['cost_reason'] === 'api_usage_peak_band_holiday_unknown', 'weekday peak cost must be an estimate (holidays are off-peak)' );
+$between = cbia_deepseek_calculate_cost( 'deepseek-v4-flash', $miss_usage, strtotime( '2026-10-28 05:00:00 UTC' ) );
+test_assert( $between['cost_micro_usd'] === 450 && $between['price_band'] === 'offpeak', 'weekday gap between peak windows is off-peak' );
+$window_end = cbia_deepseek_calculate_cost( 'deepseek-flash', $miss_usage, strtotime( '2026-10-28 04:00:00 UTC' ) );
+$window_start = cbia_deepseek_calculate_cost( 'deepseek-flash', $miss_usage, strtotime( '2026-10-26 01:00:00 UTC' ) );
+test_assert( $window_end['price_band'] === 'offpeak' && $window_start['price_band'] === 'peak', 'peak windows must include the start hour and exclude the end hour' );
+$peak_cache = cbia_deepseek_calculate_cost( 'deepseek-flash', array( 'input_tokens' => 2000, 'cache_hit_tokens' => 1000, 'cache_miss_tokens' => 1000, 'cache_breakdown_available' => 1, 'output_tokens' => 500 ), strtotime( '2026-10-28 08:00:00 UTC' ) );
+test_assert( $peak_cache['cost_micro_usd'] === 906, 'peak cache-hit cost failed' );
+$pro_peak = cbia_deepseek_calculate_cost( 'deepseek-v4-pro', $miss_usage, strtotime( '2026-10-28 08:00:00 UTC' ) );
+$pro_offpeak = cbia_deepseek_calculate_cost( 'deepseek-v4-pro', $miss_usage, strtotime( '2026-11-01 08:00:00 UTC' ) );
+test_assert( $pro_peak['cost_micro_usd'] === 3300 && $pro_offpeak['cost_micro_usd'] === 1650, 'pro peak/off-peak cost failed' );
+$gap = cbia_deepseek_calculate_cost( 'deepseek-flash', $miss_usage, strtotime( '2026-08-20 12:00:00 UTC' ) );
+test_assert( $gap['cost_micro_usd'] === null && $gap['cost_status'] === 'unknown', 'unpublished 2026-08-16..09-10 prices must stay unknown, not invented' );
 
 $GLOBALS['test_options'] = array(
 	'cbia_settings' => array( 'text_provider' => 'deepseek', 'text_model' => 'deepseek-reasoner', 'deepseek_api_key' => 'preserved-key' ),
@@ -97,14 +120,14 @@ cbia_deepseek_maybe_migrate_legacy_settings();
 $first_migration = $GLOBALS['test_options'];
 cbia_deepseek_maybe_migrate_legacy_settings();
 test_assert( $first_migration === $GLOBALS['test_options'], 'migration is not idempotent' );
-test_assert( $GLOBALS['test_options']['cbia_settings']['text_model'] === 'deepseek-v4-flash' && $GLOBALS['test_options']['cbia_settings']['deepseek_thinking_mode'] === 'enabled', 'reasoner settings migration failed' );
+test_assert( $GLOBALS['test_options']['cbia_settings']['text_model'] === 'deepseek-flash' && $GLOBALS['test_options']['cbia_settings']['deepseek_thinking_mode'] === 'enabled', 'reasoner settings migration failed' );
 test_assert( $GLOBALS['test_options']['cbia_provider_settings']['providers']['deepseek']['api_key'] === 'preserved-key', 'migration changed the API key' );
 
 $GLOBALS['test_model'] = 'deepseek-v4-flash';
 $GLOBALS['test_http_calls'] = 0;
 $GLOBALS['test_http_queue'] = array( mock_response( 200, array( 'choices' => array( array( 'message' => array( 'content' => 'Final content', 'reasoning_content' => 'private chain' ) ) ), 'usage' => array( 'prompt_tokens' => 10, 'prompt_cache_hit_tokens' => 2, 'prompt_cache_miss_tokens' => 8, 'completion_tokens' => 5, 'total_tokens' => 15 ) ), array( 'x-request-id' => 'request-1' ) ) );
 $result = cbia_deepseek_chat_call( 'Prompt', 'System', 2 );
-test_assert( $result[0] === true && $result[1] === 'Final content' && $result[3] === 'deepseek-v4-flash', 'mocked success failed' );
+test_assert( $result[0] === true && $result[1] === 'Final content' && $result[3] === 'deepseek-flash', 'mocked success failed' );
 test_assert( ! isset( $result[5]['choices'][0]['message']['reasoning_content'] ), 'reasoning_content leaked into returned data' );
 test_assert( $GLOBALS['test_last_url'] === 'https://api.deepseek.com/chat/completions', 'DeepSeek endpoint is invalid' );
 $sent_payload = json_decode( $GLOBALS['test_last_args']['body'], true );
@@ -117,7 +140,7 @@ $result = cbia_deepseek_chat_call( 'Reply only with OK.', '', 1, 32, array( 'pha
 $sent_payload = json_decode( $GLOBALS['test_last_args']['body'], true );
 test_assert( $result[0] === true && $GLOBALS['test_http_calls'] === 1, 'configuration test must bypass STOP without changing it' );
 test_assert( $GLOBALS['test_stop'] === true, 'configuration test changed the STOP flag' );
-test_assert( $sent_payload['model'] === 'deepseek-v4-flash' && $sent_payload['max_tokens'] === 32 && ($sent_payload['thinking']['type'] ?? '') === 'disabled', 'configuration test did not use the exact model, token limit, and thinking override' );
+test_assert( $sent_payload['model'] === 'deepseek-flash' && $sent_payload['max_tokens'] === 32 && ($sent_payload['thinking']['type'] ?? '') === 'disabled', 'configuration test did not use the canonical model, token limit, and thinking override' );
 $GLOBALS['test_stop'] = false;
 
 foreach ( array( 400, 401, 402, 403 ) as $permanent_code ) {

@@ -285,6 +285,7 @@ if (!function_exists('cbia_google_generate_image_with_prompt')) {
 			? cbia_get_image_model_for_provider('google', $recommended)
 			: $recommended;
 		$model = cbia_google_imagen_model_id((string)$model);
+		if (function_exists('cbia_runtime_model_guard')) $model = cbia_runtime_model_guard('google', 'image', (string)$model);
 
 		// Fallback automÃƒÂ¡tico para cuota/disponibilidad.
 		$chain = array_values(array_unique(array_filter(array(
@@ -398,6 +399,9 @@ if (!function_exists('cbia_openai_responses_call')) {
 			: (function_exists('cbia_get_text_model_for_provider')
 			? cbia_get_text_model_for_provider($provider, cbia_pick_model())
 			: cbia_pick_model());
+		if ($provider === 'openai' && function_exists('cbia_runtime_model_guard')) {
+			$model_preferred = cbia_runtime_model_guard('openai', 'text', (string)$model_preferred);
+		}
 		$disable_model_fallback = !empty($GLOBALS['cbia_disable_text_model_fallback']);
 		$chain = ($disable_model_fallback || !$allow_fallback)
 			? array_values(array_filter(array(trim((string)$model_preferred))))
@@ -619,6 +623,7 @@ if (!function_exists('cbia_openai_responses_stream_call')) {
 		$model_preferred = function_exists('cbia_get_text_model_for_provider')
 			? cbia_get_text_model_for_provider($provider, cbia_pick_model())
 			: cbia_pick_model();
+		if (function_exists('cbia_runtime_model_guard')) $model_preferred = cbia_runtime_model_guard('openai', 'text', (string)$model_preferred);
 		$disable_model_fallback = !empty($GLOBALS['cbia_disable_text_model_fallback']);
 		$chain = $disable_model_fallback
 			? array_values(array_filter(array(trim((string)$model_preferred))))
@@ -950,7 +955,8 @@ if (!function_exists('cbia_generate_image_openai')) {
 		$preferred_model = function_exists('cbia_get_image_model_for_provider')
 			? cbia_get_image_model_for_provider('openai', function_exists('cbia_providers_get_recommended_image_model') ? cbia_providers_get_recommended_image_model('openai') : 'gpt-image-2')
 			: 'gpt-image-2';
-		$image_type = class_exists('CBIA_Image_Pricing_Service') ? CBIA_Image_Pricing_Service::get_image_type($section, $idx) : ((int)$idx > 0 ? 'content' : 'featured');
+		if (function_exists('cbia_runtime_model_guard')) $preferred_model = cbia_runtime_model_guard('openai', 'image', (string)$preferred_model);
+		$image_type =class_exists('CBIA_Image_Pricing_Service') ? CBIA_Image_Pricing_Service::get_image_type($section, $idx) : ((int)$idx > 0 ? 'content' : 'featured');
 		foreach (cbia_image_model_chain('openai', $preferred_model) as $model) {
 			$quality = function_exists('cbia_get_image_quality') ? cbia_get_image_quality($section, $idx) : 'auto';
 			$request_config = class_exists('CBIA_Image_Pricing_Service')
@@ -1107,7 +1113,8 @@ if (!function_exists('cbia_generate_image_openai_with_prompt')) {
 		$preferred_model = function_exists('cbia_get_image_model_for_provider')
 			? cbia_get_image_model_for_provider('openai', function_exists('cbia_providers_get_recommended_image_model') ? cbia_providers_get_recommended_image_model('openai') : 'gpt-image-2')
 			: 'gpt-image-2';
-		$image_type = class_exists('CBIA_Image_Pricing_Service') ? CBIA_Image_Pricing_Service::get_image_type($section, $idx) : ((int)$idx > 0 ? 'content' : 'featured');
+		if (function_exists('cbia_runtime_model_guard')) $preferred_model = cbia_runtime_model_guard('openai', 'image', (string)$preferred_model);
+		$image_type =class_exists('CBIA_Image_Pricing_Service') ? CBIA_Image_Pricing_Service::get_image_type($section, $idx) : ((int)$idx > 0 ? 'content' : 'featured');
 		foreach (cbia_image_model_chain('openai', $preferred_model) as $model) {
 			$quality = function_exists('cbia_get_image_quality') ? cbia_get_image_quality($section, $idx) : 'auto';
 			$request_config = class_exists('CBIA_Image_Pricing_Service')
@@ -1276,6 +1283,7 @@ if (!function_exists('cbia_google_generate_content_call')) {
 			: (function_exists('cbia_get_text_model_for_provider')
 			? cbia_get_text_model_for_provider('google', 'gemini-2.5-flash')
 			: cbia_get_provider_model('google', 'gemini-2.5-flash'));
+		if (function_exists('cbia_runtime_model_guard')) $model = cbia_runtime_model_guard('google', 'text', (string)$model);
 		$base_url = rtrim((string)($cfg['base_url'] ?? 'https://generativelanguage.googleapis.com'), '/');
 		$api_version = trim((string)($cfg['api_version'] ?? 'v1beta'), '/');
 
@@ -1343,6 +1351,7 @@ if (!function_exists('cbia_google_generate_content_call')) {
 				$msg = '';
 				if (is_array($data) && !empty($data['error']['message'])) $msg = (string)$data['error']['message'];
 				if (function_exists('cbia_mask_sensitive_log_text')) $msg = cbia_mask_sensitive_log_text($msg);
+				if (function_exists('cbia_provider_model_unavailable_hint')) $msg = cbia_provider_model_unavailable_hint('google', $msg, $code);
 				$err = "HTTP {$code}" . ($msg ? " | {$msg}" : '');
 				cbia_log(("Google Gemini error: {$err}"), 'ERROR');
 				$attempts[] = array('type' => 'text', 'provider' => 'google', 'model' => (string)$model, 'model_requested' => (string)$model, 'model_effective' => (string)$model, 'attempt' => (int)$t, 'ok' => 0, 'status' => 'error', 'http_code' => $code, 'request_id' => $request_id, 'request_sent' => 1, 'elapsed_ms' => $elapsed_ms, 'error' => (string)$err);

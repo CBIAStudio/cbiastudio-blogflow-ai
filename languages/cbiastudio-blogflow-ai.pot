@@ -4060,3 +4060,34 @@ msgstr ""
 msgid ""
 "The provider destination is not allowed. Review the provider configuration."
 msgstr ""
+
+#: includes/admin/views/config.php:327
+#, php-format
+msgid "retires %s"
+msgstr ""
+
+#: includes/admin/views/config.php:346
+#, php-format
+msgid ""
+"The saved model %1$s has been retired by the provider. %2$s will be used "
+"until you select and save another model."
+msgstr ""
+
+#: includes/engine/base.php:77
+#, php-format
+msgid ""
+"The selected model is not available for this %1$s API key (HTTP %2$d). "
+"Choose a current model in Settings > Provider and model."
+msgstr ""
+
+#: includes/domain/costs.php:419
+msgid "retired"
+msgstr ""
+
+#: includes/core/hooks.php:4452
+msgid "The Google Gemini image quota has been temporarily exhausted."
+msgstr ""
+
+#: includes/core/hooks.php:4453
+msgid "Try again later or change the image provider or model in Settings."
+msgstr ""

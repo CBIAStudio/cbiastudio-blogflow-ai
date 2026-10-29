@@ -322,6 +322,10 @@ $render_model_options = static function ($provider, $models, $selected_model) us
         $group = isset($model_group_labels[$display['group'] ?? '']) ? (string)$display['group'] : 'current';
         $label = (string)($display['label'] ?? $model_id);
         if (!empty($display['recommended'])) $label .= ' — ' . __('Recommended', 'cbiastudio-blogflow-ai');
+        if (($display['status'] ?? '') === 'deprecated' && !empty($display['shutdown_date'])) {
+            /* translators: %s: date (YYYY-MM-DD) when the provider shuts the model down. */
+            $label .= ' — ' . sprintf(__('retires %s', 'cbiastudio-blogflow-ai'), (string)$display['shutdown_date']);
+        }
         $groups[$group][] = array('id' => (string)$model_id, 'label' => $label);
     }
     foreach ($model_group_labels as $group => $group_label) {
@@ -332,6 +336,14 @@ $render_model_options = static function ($provider, $models, $selected_model) us
         }
         echo '</optgroup>';
     }
+};
+// A retired saved model is not listed; tell the user which model runs instead (the setting is kept until they save).
+$render_retired_model_notice = static function ($provider, $capability, $saved_model) {
+    if ($saved_model === '' || !function_exists('cbia_provider_catalog_runtime_model')) return;
+    $runtime = cbia_provider_catalog_runtime_model((string)$provider, (string)$capability, (string)$saved_model);
+    if (empty($runtime['replaced'])) return;
+    /* translators: 1: retired model ID saved in the settings, 2: model ID used instead. */
+    echo '<p class="description">' . esc_html(sprintf(__('The saved model %1$s has been retired by the provider. %2$s will be used until you select and save another model.', 'cbiastudio-blogflow-ai'), (string)$saved_model, (string)$runtime['model'])) . '</p>';
 };
 foreach ($providers_list as $pkey => $pdef) {
     $text_list = ($pkey === 'openai') ? $openai_models : (function_exists('cbia_providers_get_text_model_list') ? cbia_providers_get_text_model_list($pkey) : []);
@@ -345,6 +357,7 @@ foreach ($providers_list as $pkey => $pdef) {
     echo '<select name="text_model[' . esc_attr($pkey) . ']" class="abb-select">';
     $render_model_options($pkey, $text_list, $saved);
     echo '</select>';
+    $render_retired_model_notice($pkey, 'text', $saved);
     echo '</div>';
 }
 
@@ -364,6 +377,7 @@ foreach ($image_providers_list as $pkey => $pdef) {
         $render_model_options($pkey, $img_list, $saved_img);
     }
     echo '</select>';
+    $render_retired_model_notice($pkey, 'image', $saved_img);
     echo '</div>';
 }
 
@@ -486,13 +500,19 @@ $images_limit_options = [
     4 => __('3 internal images', 'cbiastudio-blogflow-ai'),
 ];
 echo '<input type="hidden" name="images_limit" id="cbia_images_limit_hidden" value="' . esc_attr((string)(int)$s['images_limit']) . '" />';
-echo '<select id="cbia_images_limit_ui" name="images_limit_ui" class="abb-select" style="width:220px;" onchange="var h=document.getElementById(\'cbia_images_limit_hidden\'); if(h){h.value=this.value;}" ' . disabled(!$internal_images_enabled, true, false) . '>';
+// Base edition: no abb-select class, so admin.js does not draw a custom dropdown for the hidden selector.
+echo '<select id="cbia_images_limit_ui" name="images_limit_ui"' . ($internal_images_enabled ? ' class="abb-select"' : '') . ' style="width:220px;' . ($internal_images_enabled ? '' : 'display:none;') . '" onchange="var h=document.getElementById(\'cbia_images_limit_hidden\'); if(h){h.value=this.value;}" ' . disabled(!$internal_images_enabled, true, false) . '>';
 foreach ($images_limit_options as $val => $label) {
     if (!$internal_images_enabled && (int)$val > 1) continue;
     echo '<option value="' . esc_attr((string)$val) . '" ' . selected((int)$s['images_limit'], $val, false) . '>' . esc_html($label) . '</option>';
 }
 echo '</select>';
-echo '<p class="description">' . esc_html__('The featured image is always generated. This selector controls only internal images.', 'cbiastudio-blogflow-ai') . '</p>';
+if ($internal_images_enabled) {
+    echo '<p class="description">' . esc_html__('The featured image is always generated. This selector controls only internal images.', 'cbiastudio-blogflow-ai') . '</p>';
+} else {
+    // Base edition: the selector stays in the form, fixed to featured only, but is not shown as a dead control.
+    echo '<p><strong>' . esc_html__('0 internal images (featured only)', 'cbiastudio-blogflow-ai') . '</strong></p>';
+}
 echo '<div class="abb-provider-model" data-scope="image" data-provider="openai"' . ($image_provider === 'openai' ? '' : ' style="display:none;"') . '>';
 echo '<div id="cbia-image-cost-estimate" class="notice notice-info inline" style="margin:14px 0 0;padding:10px 12px;">';
 echo '<p><strong>' . esc_html__('Estimated image output cost:', 'cbiastudio-blogflow-ai') . '</strong> <span data-cbia-image-total></span></p>';
@@ -503,6 +523,8 @@ echo '</div>';
 if (!$internal_images_enabled) {
     echo '<p class="description"><strong>' . esc_html__('Pro feature:', 'cbiastudio-blogflow-ai') . '</strong> ' . esc_html__('internal images are available in Pro only.', 'cbiastudio-blogflow-ai') . '</p>';
     echo '<p class="description">' . esc_html__('This module generates and styles internal article images (up to 3 slots) with independent prompts and formats.', 'cbiastudio-blogflow-ai') . '</p>';
+    $pro_upgrade_url = (string)apply_filters('cbia_pro_upgrade_url', defined('CBIA_PRO_UPGRADE_URL_DEFAULT') ? (string)CBIA_PRO_UPGRADE_URL_DEFAULT : 'https://cbia-studio.lemonsqueezy.com/checkout');
+    echo '<p><a class="button button-secondary cbia-pro-upgrade-link" href="' . esc_url($pro_upgrade_url) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Upgrade to Pro', 'cbiastudio-blogflow-ai') . '</a></p>';
 }
 echo '</td></tr>';
 

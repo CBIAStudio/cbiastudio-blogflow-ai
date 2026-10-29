@@ -15,7 +15,7 @@ if (!function_exists('cbia_providers_defaults')) {
             'providers' => array(
                 'openai' => array(
                     'label' => 'OpenAI',
-                    'model' => 'gpt-5-mini',
+                    'model' => 'gpt-5.6-luna',
                     // CAMBIO: modelo de imagen por proveedor (persistencia)
                     'image_model' => 'gpt-image-2',
                     'base_url' => cbia_provider_default_base_url('openai'),
@@ -23,15 +23,15 @@ if (!function_exists('cbia_providers_defaults')) {
                 ),
                 'google' => array(
                     'label' => 'Google (Gemini)',
-                    'model' => 'gemini-2.5-flash',
+                    'model' => 'gemini-3.5-flash-lite',
                     // CAMBIO: modelo de imagen por proveedor (persistencia)
-                    'image_model' => 'imagen-3.0-generate-002',
+                    'image_model' => 'gemini-3.1-flash-image',
                     'base_url' => cbia_provider_default_base_url('google'),
                     'api_version' => 'v1beta',
                 ),
                 'deepseek' => array(
                     'label' => 'DeepSeek',
-                    'model' => 'deepseek-v4-flash',
+                    'model' => 'deepseek-flash',
                     // CAMBIO: sin modelo de imagen por defecto
                     'image_model' => '',
                     'base_url' => cbia_provider_default_base_url('deepseek'),
@@ -39,7 +39,7 @@ if (!function_exists('cbia_providers_defaults')) {
                 ),
 				'anthropic' => array(
 					'label' => 'Anthropic',
-					'model' => 'claude-sonnet-5',
+					'model' => 'claude-sonnet-5-5',
 					'image_model' => '',
 					'base_url' => cbia_provider_default_base_url('anthropic'),
 					'api_version' => 'v1',
@@ -356,10 +356,12 @@ if (!function_exists('cbia_providers_get_recommended_image_model')) {
 if (!function_exists('cbia_providers_get_model_display')) {
     function cbia_providers_get_model_display(string $provider, string $model): array {
         $definition = function_exists('cbia_provider_catalog_model') ? cbia_provider_catalog_model($provider, $model) : array();
+        $status = function_exists('cbia_provider_catalog_model_status') ? cbia_provider_catalog_model_status($provider, $model) : (string)($definition['status'] ?? '');
         return array(
             'label' => (string)($definition['display_name'] ?? $model),
             'group' => sanitize_key((string)($definition['group'] ?? 'current')),
-            'status' => sanitize_key((string)($definition['status'] ?? '')),
+            'status' => sanitize_key($status),
+            'shutdown_date' => (string)($definition['shutdown_date'] ?? ''),
             'recommended' => !empty($definition['recommended']),
         );
     }

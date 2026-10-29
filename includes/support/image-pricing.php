@@ -43,7 +43,11 @@ if ( ! class_exists( 'CBIA_Image_Pricing_Service' ) ) {
 
 		public static function get_pricing_catalog(): array {
 			$catalog = array();
-			foreach ( self::get_models() as $model ) {
+			// Retired models keep their prices for Usage history; get_models() lists only selectable ones.
+			$models = function_exists( 'cbia_provider_catalog_model_ids' )
+				? cbia_provider_catalog_model_ids( 'openai', 'image', true, true )
+				: self::get_models();
+			foreach ( $models as $model ) {
 				$catalog[ $model ] = function_exists( 'cbia_provider_catalog_image_price_rules' )
 					? cbia_provider_catalog_image_price_rules( 'openai', $model )
 					: array();
@@ -104,11 +108,12 @@ if ( ! class_exists( 'CBIA_Image_Pricing_Service' ) ) {
 		}
 
 		public static function get_price_micro_usd( $model, $quality, $size ): ?int {
-			$model   = self::validate_model( $model );
+			$catalog = self::get_pricing_catalog();
+			$model   = sanitize_text_field( (string) $model );
+			if ( ! isset( $catalog[ $model ] ) ) $model = self::validate_model( $model );
 			$quality = self::validate_quality( $quality );
 			$size    = sanitize_text_field( (string) $size );
 			if ( 'auto' === $quality ) return null;
-			$catalog = self::get_pricing_catalog();
 			return isset( $catalog[ $model ][ $quality ][ $size ] )
 				? max( 0, (int) $catalog[ $model ][ $quality ][ $size ] )
 				: null;

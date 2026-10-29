@@ -61,6 +61,28 @@ if (!function_exists('cbia_mask_sensitive_log_text')) {
     }
 }
 
+if (!function_exists('cbia_provider_model_unavailable_hint')) {
+    /**
+     * Prefixes an actionable hint when the provider rejects the requested model (HTTP 404, or 400/422 naming the model).
+     */
+    function cbia_provider_model_unavailable_hint(string $provider, $message, int $http_code = 0): string {
+        $message = (string)$message;
+        $model_error = $http_code === 404
+            || (in_array($http_code, array(400, 422), true) && preg_match('/model[^.]*\b(?:not found|does not exist|not exist|unknown|invalid|not available)\b|\b(?:unknown|invalid) model\b|model_not_found/i', $message));
+        if (!$model_error) return $message;
+        $labels = array('openai' => 'OpenAI', 'google' => 'Google', 'deepseek' => 'DeepSeek', 'anthropic' => 'Anthropic');
+        $provider = sanitize_key($provider);
+        $hint = sprintf(
+            /* translators: 1: AI provider name, 2: HTTP status code. */
+            __('The selected model is not available for this %1$s API key (HTTP %2$d). Choose a current model in Settings > Provider and model.', 'cbiastudio-blogflow-ai'),
+            $labels[$provider] ?? ucfirst($provider ?: 'provider'),
+            $http_code
+        );
+        if (strpos($message, $hint) !== false) return $message;
+        return $message !== '' ? $hint . ' ' . $message : $hint;
+    }
+}
+
 if (!function_exists('cbia_sanitize_provider_error')) {
     function cbia_sanitize_provider_error(string $provider, $message, int $http_code = 0): string {
         $provider = sanitize_key($provider);
@@ -69,6 +91,7 @@ if (!function_exists('cbia_sanitize_provider_error')) {
             return sprintf(__('The %s API key was rejected. Save it again in Settings.', 'cbiastudio-blogflow-ai'), ucfirst($provider ?: 'provider'));
         }
         $safe = cbia_mask_sensitive_log_text((string)$message);
+        $safe = cbia_provider_model_unavailable_hint($provider, $safe, $http_code);
         return $safe !== '' ? $safe : __('The provider returned an error.', 'cbiastudio-blogflow-ai');
     }
 }
@@ -709,7 +732,10 @@ if (!function_exists('cbia_deepseek_test_models_connection')) {
         if (!is_array($data) || !is_array($data['data'] ?? null)) return array('ok'=>false,'status'=>'invalid_response','http_code'=>$code,'request_sent'=>1,'model_available'=>false,'request_id'=>$request_id,'elapsed_ms'=>$elapsed);
         $ids = array();
         foreach ($data['data'] as $row) if (is_array($row) && !empty($row['id'])) $ids[] = (string)$row['id'];
-        return array('ok'=>true,'status'=>'connection_ok','http_code'=>$code,'request_sent'=>1,'model_available'=>in_array((string)$model, $ids, true),'request_id'=>$request_id,'elapsed_ms'=>$elapsed);
+        // Legacy names (deepseek-v4-flash) are sent as the canonical ID, which is what /models lists.
+        $model_effective = function_exists('cbia_deepseek_normalize_runtime_config') ? (string)cbia_deepseek_normalize_runtime_config((string)$model)['model_effective'] : (string)$model;
+        $model_available = in_array((string)$model, $ids, true) || in_array($model_effective, $ids, true);
+        return array('ok'=>true,'status'=>'connection_ok','http_code'=>$code,'request_sent'=>1,'model_available'=>$model_available,'request_id'=>$request_id,'elapsed_ms'=>$elapsed);
     }
 }
 

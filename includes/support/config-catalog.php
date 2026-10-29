@@ -12,7 +12,7 @@ if (!function_exists('cbia_get_allowed_models_for_ui')) {
     function cbia_get_allowed_models_for_ui(): array {
         return function_exists('cbia_provider_catalog_model_ids')
             ? cbia_provider_catalog_model_ids('openai', 'text')
-            : ['gpt-5-mini'];
+            : ['gpt-5.6-luna'];
     }
 }
 
@@ -21,7 +21,7 @@ if (!function_exists('cbia_get_recommended_text_model')) {
         $recommended = function_exists('cbia_provider_catalog_recommended_model')
             ? cbia_provider_catalog_recommended_model('openai', 'text')
             : '';
-        return $recommended !== '' ? $recommended : 'gpt-5-mini';
+        return $recommended !== '' ? $recommended : 'gpt-5.6-luna';
     }
 }
 
@@ -49,9 +49,9 @@ if (!function_exists('cbia_config_presets_catalog')) {
      */
     function cbia_config_presets_catalog(): array {
         return [
-            'gpt-5-mini' => [
-                'label' => 'Preset GPT-5-mini (recommended)',
-                'openai_model' => 'gpt-5-mini',
+            'gpt-5.6-luna' => [
+                'label' => 'Preset GPT-5.6 Luna (recommended)',
+                'openai_model' => 'gpt-5.6-luna',
                 'openai_temperature' => 0.7,
                 'responses_max_output_tokens' => 8000,
             ],
@@ -77,7 +77,7 @@ if (!function_exists('cbia_config_apply_preset')) {
         if (!isset($presets[$preset_key])) return $current;
         $p = $presets[$preset_key];
 
-        $current['openai_model'] = cbia_config_safe_model($p['openai_model'] ?? ($current['openai_model'] ?? 'gpt-5-mini'));
+        $current['openai_model'] = cbia_config_safe_model($p['openai_model'] ?? ($current['openai_model'] ?? 'gpt-5.6-luna'));
         $current['openai_temperature'] = isset($p['openai_temperature']) ? (float)$p['openai_temperature'] : (float)($current['openai_temperature'] ?? 0.7);
         $current['responses_max_output_tokens'] = isset($p['responses_max_output_tokens']) ? (int)$p['responses_max_output_tokens'] : (int)($current['responses_max_output_tokens'] ?? 6000);
 

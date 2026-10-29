@@ -97,7 +97,8 @@ $anthropic_promo = cbia_costes_calculate_row(array('type' => 'text', 'provider' 
 assert_same('exact', $anthropic_promo['cost_status'], 'Anthropic promotional cost status');
 assert_same(674, $anthropic_promo['cost_micro_usd'], 'Anthropic promotional cache-aware micro-USD');
 $anthropic_standard = cbia_costes_calculate_row(array('type' => 'text', 'provider' => 'anthropic', 'model' => 'claude-sonnet-5', 'ts' => '2026-09-01 12:00:00', 'in' => 100, 'out' => 40, 'cache_creation_input_tokens' => 20, 'cache_creation_5m_input_tokens' => 8, 'cache_creation_1h_input_tokens' => 12, 'cache_read_input_tokens' => 30));
-assert_same(1011, $anthropic_standard['cost_micro_usd'], 'Anthropic standard cache-aware micro-USD');
+// Anthropic cancelled the 2026-09-01 increase to $3/$15: $2/$10 remains the Sonnet 5 standard price.
+assert_same(674, $anthropic_standard['cost_micro_usd'], 'Anthropic standard cache-aware micro-USD');
 
 $auto = cbia_costes_calculate_row(array('type' => 'image', 'model' => 'gpt-image-2', 'ok' => 1, 'quality' => 'auto', 'size' => '1536x1024'));
 assert_same('unknown', $auto['cost_status'], 'Auto image without usage');

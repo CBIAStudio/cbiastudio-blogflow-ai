@@ -230,7 +230,7 @@ if (!function_exists('cbia_estimate_output_tokens_for_length_target')) {
 		if ($thinking === '' && $provider === 'deepseek' && function_exists('cbia_deepseek_get_runtime_config')) {
 			$thinking = (string)cbia_deepseek_get_runtime_config($model)['thinking'];
 		}
-		if ($provider === 'deepseek' && $model === 'deepseek-v4-flash' && $thinking === 'disabled' && !$include_faq && (int)$min_words === 1800 && (int)$max_words === 2000) {
+		if ($provider === 'deepseek' && in_array($model, array('deepseek-flash', 'deepseek-v4-flash'), true) && $thinking === 'disabled' && !$include_faq && (int)$min_words === 1800 && (int)$max_words === 2000) {
 			$estimate = max($estimate, 5200);
 		}
 		if ($provider === 'deepseek' && $thinking === 'enabled') {

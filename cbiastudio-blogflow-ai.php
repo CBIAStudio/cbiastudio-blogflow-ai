@@ -179,7 +179,7 @@ if (!function_exists('cbia_get_default_settings')) {
 		return [
 			// OpenAI
 			'openai_consent'        => 0,
-			'openai_model'          => 'gpt-5-mini',
+			'openai_model'          => 'gpt-5.6-luna',
 			'openai_temperature'    => 0.7,
 			'deepseek_thinking_mode' => 'disabled',
 			'deepseek_reasoning_effort' => 'high',

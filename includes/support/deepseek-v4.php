@@ -13,17 +13,20 @@ if ( ! function_exists( 'cbia_deepseek_normalize_runtime_config' ) ) {
 		$reasoning_effort = sanitize_key( (string) $reasoning_effort );
 
 		if ( 'deepseek-chat' === $model ) {
-			$model         = 'deepseek-v4-flash';
+			$model         = 'deepseek-flash';
 			$thinking_mode = 'disabled';
 			$reasoning_effort = 'high';
 		} elseif ( 'deepseek-reasoner' === $model ) {
-			$model         = 'deepseek-v4-flash';
+			$model         = 'deepseek-flash';
 			$thinking_mode = 'enabled';
 			$reasoning_effort = 'high';
+		} elseif ( 'deepseek-v4-flash' === $model ) {
+			// Legacy name: still accepted by the API and routed to the current Flash model.
+			$model = 'deepseek-flash';
 		}
 
-		if ( ! in_array( $model, array( 'deepseek-v4-flash', 'deepseek-v4-pro' ), true ) ) {
-			$model = 'deepseek-v4-flash';
+		if ( ! in_array( $model, array( 'deepseek-flash', 'deepseek-v4-pro' ), true ) ) {
+			$model = 'deepseek-flash';
 		}
 		if ( ! in_array( $thinking_mode, array( 'disabled', 'enabled' ), true ) ) {
 			$thinking_mode = 'disabled';
@@ -46,8 +49,8 @@ if ( ! function_exists( 'cbia_deepseek_get_runtime_config' ) ) {
 		$settings = function_exists( 'cbia_get_settings' ) ? cbia_get_settings() : array();
 		if ( '' === trim( (string) $model ) ) {
 			$model = function_exists( 'cbia_get_text_model_for_provider' )
-				? cbia_get_text_model_for_provider( 'deepseek', 'deepseek-v4-flash' )
-				: 'deepseek-v4-flash';
+				? cbia_get_text_model_for_provider( 'deepseek', 'deepseek-flash' )
+				: 'deepseek-flash';
 		}
 		return cbia_deepseek_normalize_runtime_config(
 			$model,
@@ -102,31 +105,70 @@ if ( ! function_exists( 'cbia_deepseek_parse_usage' ) ) {
 	}
 }
 
+if ( ! function_exists( 'cbia_deepseek_event_timestamp' ) ) {
+	/**
+	 * UTC Unix time of a usage event. Usage rows store WordPress local time (current_time('mysql')).
+	 */
+	function cbia_deepseek_event_timestamp( $timestamp = null ): int {
+		if ( null === $timestamp || '' === $timestamp ) return time();
+		if ( is_numeric( $timestamp ) ) return (int) $timestamp;
+		if ( function_exists( 'get_gmt_from_date' ) ) {
+			$gmt = get_gmt_from_date( (string) $timestamp, 'U' );
+			if ( is_numeric( $gmt ) ) return (int) $gmt;
+		}
+		$parsed = strtotime( (string) $timestamp );
+		return false === $parsed ? time() : (int) $parsed;
+	}
+}
+
+if ( ! function_exists( 'cbia_deepseek_price_band' ) ) {
+	/**
+	 * 'peak' or 'offpeak' for periods with time-of-day pricing, 'standard' otherwise.
+	 * Chinese public holidays (off-peak for DeepSeek) cannot be detected here.
+	 */
+	function cbia_deepseek_price_band( array $period, int $timestamp ): string {
+		if ( empty( $period['peak_hours_utc'] ) || ! isset( $period['offpeak_input_price_micro_usd_per_mtok'] ) ) return 'standard';
+		$weekday = (int) gmdate( 'N', $timestamp );
+		$hour = (int) gmdate( 'G', $timestamp );
+		if ( in_array( $weekday, (array) ( $period['peak_weekdays_utc'] ?? array() ), true ) ) {
+			foreach ( (array) $period['peak_hours_utc'] as $window ) {
+				if ( $hour >= (int) $window[0] && $hour < (int) $window[1] ) return 'peak';
+			}
+		}
+		return 'offpeak';
+	}
+}
+
 if ( ! function_exists( 'cbia_deepseek_pricing_catalog' ) ) {
-	function cbia_deepseek_pricing_catalog() {
+	function cbia_deepseek_pricing_catalog( $timestamp = null ) {
+		$when = cbia_deepseek_event_timestamp( $timestamp );
 		$catalog = array();
-		foreach ( function_exists( 'cbia_provider_catalog_model_ids' ) ? cbia_provider_catalog_model_ids( 'deepseek', 'text', true ) : array() as $model ) {
-			$period = cbia_provider_catalog_price_period( 'deepseek', $model );
+		foreach ( function_exists( 'cbia_provider_catalog_model_ids' ) ? cbia_provider_catalog_model_ids( 'deepseek', 'text', true, true ) : array() as $model ) {
+			$period = cbia_provider_catalog_price_period( 'deepseek', $model, $when );
 			if ( empty( $period ) ) continue;
+			$band = cbia_deepseek_price_band( $period, $when );
+			$prefix = 'offpeak' === $band ? 'offpeak_' : '';
 			$catalog[ $model ] = array(
-				'cache_hit'  => (int) ( $period['cached_input_price_micro_usd_per_mtok'] ?? $period['input_price_micro_usd_per_mtok'] ),
-				'cache_miss' => (int) $period['input_price_micro_usd_per_mtok'],
-				'output'     => (int) $period['output_price_micro_usd_per_mtok'],
+				'cache_hit'  => (int) ( $period[ $prefix . 'cached_input_price_micro_usd_per_mtok' ] ?? $period[ $prefix . 'input_price_micro_usd_per_mtok' ] ),
+				'cache_miss' => (int) $period[ $prefix . 'input_price_micro_usd_per_mtok' ],
+				'output'     => (int) $period[ $prefix . 'output_price_micro_usd_per_mtok' ],
+				'band'       => $band,
 			);
 		}
-		return apply_filters( 'cbia_deepseek_pricing_catalog', $catalog );
+		return apply_filters( 'cbia_deepseek_pricing_catalog', $catalog, $when );
 	}
 }
 
 if ( ! function_exists( 'cbia_deepseek_calculate_cost' ) ) {
 	/**
 	 * Calculate DeepSeek cost in integer micro-USD from API usage.
-	 * Missing cache breakdown is conservatively priced as cache miss.
+	 * Missing cache breakdown is conservatively priced as cache miss. Peak-band costs are estimated
+	 * because a Chinese public holiday would make them off-peak.
 	 */
-	function cbia_deepseek_calculate_cost( $model, array $usage ) {
+	function cbia_deepseek_calculate_cost( $model, array $usage, $timestamp = null ) {
 		$config  = cbia_deepseek_normalize_runtime_config( $model );
 		$model   = $config['model_effective'];
-		$catalog = cbia_deepseek_pricing_catalog();
+		$catalog = cbia_deepseek_pricing_catalog( $timestamp );
 		if ( ! isset( $catalog[ $model ] ) ) {
 			return array( 'cost_micro_usd' => null, 'cost_status' => 'unknown', 'cost_reason' => 'model_without_pricing' );
 		}
@@ -151,10 +193,14 @@ if ( ! function_exists( 'cbia_deepseek_calculate_cost' ) ) {
 			+ ( $miss * (int) $price['cache_miss'] )
 			+ ( $output * (int) $price['output'] );
 
+		$band = (string) ( $price['band'] ?? 'standard' );
+		$reason = $has_breakdown ? 'api_usage' : 'cache_breakdown_missing_all_input_priced_as_miss';
+		if ( $has_breakdown && 'peak' === $band ) $reason = 'api_usage_peak_band_holiday_unknown';
 		return array(
 			'cost_micro_usd' => max( 0, (int) round( $numerator / 1000000 ) ),
-			'cost_status'    => $has_breakdown ? 'exact' : 'estimated',
-			'cost_reason'    => $has_breakdown ? 'api_usage' : 'cache_breakdown_missing_all_input_priced_as_miss',
+			'cost_status'    => $has_breakdown && 'peak' !== $band ? 'exact' : 'estimated',
+			'cost_reason'    => $reason,
+			'price_band'     => $band,
 		);
 	}
 }

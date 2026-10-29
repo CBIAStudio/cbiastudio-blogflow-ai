@@ -78,6 +78,7 @@ if ( ! function_exists( 'cbia_anthropic_messages_call' ) ) {
 		$model = ! empty( $context['model'] )
 			? sanitize_text_field( (string) $context['model'] )
 			: ( function_exists( 'cbia_get_text_model_for_provider' ) ? cbia_get_text_model_for_provider( 'anthropic', 'claude-sonnet-5' ) : 'claude-sonnet-5' );
+		if ( function_exists( 'cbia_runtime_model_guard' ) ) $model = cbia_runtime_model_guard( 'anthropic', 'text', (string) $model );
 		if ( '' === $api_key ) {
 			$error = __( 'No API key (Anthropic)', 'cbiastudio-blogflow-ai' );
 			return array( false, '', cbia_usage_empty(), $model, $error, cbia_local_blocked_attempt_meta( 'text', 'anthropic', $model, 'missing_api_key', $error ) );
@@ -126,6 +127,7 @@ if ( ! function_exists( 'cbia_anthropic_messages_call' ) ) {
 			if ( $code < 200 || $code >= 300 ) {
 				$message = sanitize_text_field( (string) ( $data['error']['message'] ?? '' ) );
 				if ( function_exists( 'cbia_mask_sensitive_log_text' ) ) $message = cbia_mask_sensitive_log_text( $message );
+				if ( function_exists( 'cbia_provider_model_unavailable_hint' ) ) $message = cbia_provider_model_unavailable_hint( 'anthropic', $message, $code );
 				$last_error = 'HTTP ' . $code . ( '' !== $message ? ' | ' . $message : '' );
 				$attempts[] = array_merge( $last_usage, array( 'type' => 'text', 'provider' => 'anthropic', 'model' => $model, 'model_effective' => $model, 'attempt' => $attempt, 'ok' => 0, 'request_sent' => 1, 'status' => in_array( $code, array( 401, 403 ), true ) ? 'authentication_error' : 'error', 'http_code' => $code, 'request_id' => $request_id, 'elapsed_ms' => $elapsed_ms, 'error' => $last_error ) );
 				if ( ! in_array( $code, array( 408, 429, 500, 502, 503, 504 ), true ) ) break;

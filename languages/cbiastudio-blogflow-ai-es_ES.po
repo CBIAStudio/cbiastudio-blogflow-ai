@@ -4365,6 +4365,43 @@ msgstr ""
 "El destino del proveedor no está permitido. Revisa la configuración del "
 "proveedor."
 
+#: includes/admin/views/config.php:327
+#, php-format
+msgid "retires %s"
+msgstr "se retira el %s"
+
+#: includes/admin/views/config.php:346
+#, php-format
+msgid ""
+"The saved model %1$s has been retired by the provider. %2$s will be used "
+"until you select and save another model."
+msgstr ""
+"El proveedor ha retirado el modelo guardado %1$s. Se usará %2$s hasta que "
+"selecciones y guardes otro modelo."
+
+#: includes/engine/base.php:77
+#, php-format
+msgid ""
+"The selected model is not available for this %1$s API key (HTTP %2$d). "
+"Choose a current model in Settings > Provider and model."
+msgstr ""
+"El modelo seleccionado no está disponible para esta clave API de %1$s (HTTP "
+"%2$d). Elige un modelo vigente en Ajustes > Proveedor y modelo."
+
+#: includes/domain/costs.php:419
+msgid "retired"
+msgstr "retirado"
+
+#: includes/core/hooks.php:4452
+msgid "The Google Gemini image quota has been temporarily exhausted."
+msgstr "La cuota de Google Gemini para imágenes se ha agotado temporalmente."
+
+#: includes/core/hooks.php:4453
+msgid "Try again later or change the image provider or model in Settings."
+msgstr ""
+"Prueba de nuevo más tarde o cambia el proveedor o el modelo de imagen en "
+"Ajustes."
+
 #~ msgid "Last year"
 #~ msgstr "Último año"
 

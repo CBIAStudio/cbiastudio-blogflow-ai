@@ -63,6 +63,10 @@ $defaults = array(
 $cost = array_merge($defaults, $cost);
 
 $table = cbia_costes_price_table_usd_per_million();
+// Lifecycle suffix for model IDs; retired models stay listed for historical estimates.
+$cbia_cost_model_suffix = static function ($model) {
+    return function_exists('cbia_costes_model_lifecycle_suffix') ? (string)cbia_costes_model_lifecycle_suffix((string)$model) : '';
+};
 
 $text_provider_current = function_exists('cbia_get_text_provider') ? (string)cbia_get_text_provider() : 'openai';
 $image_provider_current = function_exists('cbia_get_image_provider') ? (string)cbia_get_image_provider() : 'openai';
@@ -243,16 +247,16 @@ if (is_array($calibration_info)) {
 <tr>
 <td style="width:280px;"><strong>TEXT model (Config)</strong></td>
 <td>
-<code><?php echo esc_html($model_text_current); ?></code>
+<code><?php echo esc_html($model_text_current); ?></code><?php echo esc_html($cbia_cost_model_suffix($model_text_current)); ?>
 </td>
 </tr>
 <tr>
 <td><strong>IMAGE model (Costs)</strong></td>
-<td><code><?php echo esc_html($model_img_current); ?></code></td>
+<td><code><?php echo esc_html($model_img_current); ?></code><?php echo esc_html($cbia_cost_model_suffix($model_img_current)); ?></td>
 </tr>
 <tr>
 <td><strong>SEO model (Costs)</strong></td>
-<td><code><?php echo esc_html($model_seo_current); ?></code></td>
+<td><code><?php echo esc_html($model_seo_current); ?></code><?php echo esc_html($cbia_cost_model_suffix($model_seo_current)); ?></td>
 </tr>
 <tr>
 <td><strong>Text calls per post</strong></td>
@@ -453,15 +457,15 @@ echo ($eur_total_est === null)
 <th>Image model for calculation</th>
 <td>
 <select name="image_model" class="abb-select" style="width:240px;">
-<option value="gpt-image-2" <?php selected($model_img_current, 'gpt-image-2'); ?>>gpt-image-2</option>
-<option value="gpt-image-1-mini" <?php selected($model_img_current, 'gpt-image-1-mini'); ?>>gpt-image-1-mini</option>
-<option value="gpt-image-1" <?php selected($model_img_current, 'gpt-image-1'); ?>>gpt-image-1</option>
-<option value="imagen-3.0-generate-002" <?php selected($model_img_current, 'imagen-3.0-generate-002'); ?>>imagen-3.0-generate-002</option>
-<option value="imagen-4.0-generate-001" <?php selected($model_img_current, 'imagen-4.0-generate-001'); ?>>imagen-4.0-generate-001</option>
+<option value="gpt-image-2" <?php selected($model_img_current, 'gpt-image-2'); ?>>gpt-image-2<?php echo esc_html($cbia_cost_model_suffix('gpt-image-2')); ?></option>
+<option value="gpt-image-1-mini" <?php selected($model_img_current, 'gpt-image-1-mini'); ?>>gpt-image-1-mini<?php echo esc_html($cbia_cost_model_suffix('gpt-image-1-mini')); ?></option>
+<option value="gpt-image-1" <?php selected($model_img_current, 'gpt-image-1'); ?>>gpt-image-1<?php echo esc_html($cbia_cost_model_suffix('gpt-image-1')); ?></option>
+<option value="imagen-3.0-generate-002" <?php selected($model_img_current, 'imagen-3.0-generate-002'); ?>>imagen-3.0-generate-002<?php echo esc_html($cbia_cost_model_suffix('imagen-3.0-generate-002')); ?></option>
+<option value="imagen-4.0-generate-001" <?php selected($model_img_current, 'imagen-4.0-generate-001'); ?>>imagen-4.0-generate-001<?php echo esc_html($cbia_cost_model_suffix('imagen-4.0-generate-001')); ?></option>
 </select>
 <p class="description">Active image provider: <code><?php echo esc_html($image_provider_current); ?></code>. This field acts as an estimate override if you want a manual fine tune.</p>
 <p class="description"><strong><?php echo esc_html__('OpenAI image pricing:', 'cbiastudio-blogflow-ai'); ?></strong> <?php echo esc_html__('Managed automatically from the central model, quality, and size catalog. Change image quality in Configuration.', 'cbiastudio-blogflow-ai'); ?></p>
-<p class="description">Google Imagen 3 <input type="number" step="0.001" min="0" name="image_flat_usd_imagen3" value="<?php echo esc_attr((string)$cost['image_flat_usd_imagen3']); ?>" style="width:90px;" /> &nbsp;Google Imagen 4 <input type="number" step="0.001" min="0" name="image_flat_usd_imagen4" value="<?php echo esc_attr((string)$cost['image_flat_usd_imagen4']); ?>" style="width:90px;" /></p>
+<p class="description">Google Imagen 3<?php echo esc_html($cbia_cost_model_suffix('imagen-3.0-generate-002')); ?> <input type="number" step="0.001" min="0" name="image_flat_usd_imagen3" value="<?php echo esc_attr((string)$cost['image_flat_usd_imagen3']); ?>" style="width:90px;" /> &nbsp;Google Imagen 4<?php echo esc_html($cbia_cost_model_suffix('imagen-4.0-generate-001')); ?> <input type="number" step="0.001" min="0" name="image_flat_usd_imagen4" value="<?php echo esc_attr((string)$cost['image_flat_usd_imagen4']); ?>" style="width:90px;" /></p>
 <p class="description">Current practical reference for Google Imagen: Imagen 3 = 0.04 USD per image, Imagen 4 = 0.04 USD per image, Imagen 4 Ultra = 0.06 USD per image. Adjust this here if your real flow uses another variant.</p>
 </td>
 </tr>
@@ -491,7 +495,7 @@ $seo_candidates = array_values(array_filter(array_keys($table), static function 
 sort($seo_candidates, SORT_STRING);
 foreach ($seo_candidates as $m) {
     if (!isset($table[$m])) continue;
-    echo '<option value="' . esc_attr($m) . '" ' . selected($model_seo_current, $m, false) . '>' . esc_html($m) . '</option>';
+    echo '<option value="' . esc_attr($m) . '" ' . selected($model_seo_current, $m, false) . '>' . esc_html($m . $cbia_cost_model_suffix($m)) . '</option>';
 }
 ?>
 </select>

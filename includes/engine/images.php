@@ -14,7 +14,7 @@ if (!function_exists('cbia_image_model_chain')) {
             : array();
 
         if (empty($list)) {
-            $list = ['gpt-image-2', 'gpt-image-1', 'gpt-image-1-mini'];
+            $list = ['gpt-image-2'];
         }
 
         $preferred = trim((string)$preferred);

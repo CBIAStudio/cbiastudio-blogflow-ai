@@ -3345,6 +3345,7 @@ if (!function_exists('cbia_render_ai_composer_metabox')) {
     function cbia_render_ai_composer_metabox($post) {
         $GLOBALS['cbia_ai_composer_rendered'] = 1;
         $internal_images_enabled = cbia_cap_enabled('internal_images');
+        $pro_upgrade_url = (string)apply_filters('cbia_pro_upgrade_url', defined('CBIA_PRO_UPGRADE_URL_DEFAULT') ? (string)CBIA_PRO_UPGRADE_URL_DEFAULT : 'https://cbia-studio.lemonsqueezy.com/checkout');
         $settings = function_exists('cbia_get_settings') ? cbia_get_settings() : array();
         $default_images_total = isset($settings['images_limit']) ? absint($settings['images_limit']) : 3;
         if ($default_images_total < 1) $default_images_total = 1;
@@ -3471,14 +3472,15 @@ if (!function_exists('cbia_render_ai_composer_metabox')) {
                     <span class="description cbia-ai-control-help" id="cbia-ai-length-help"><?php echo esc_html__('Target words will update based on selected length.', 'cbiastudio-blogflow-ai'); ?></span>
                 </p>
                 <p class="cbia-ai-col-images">
-                    <label for="cbia-ai-images"><strong><?php echo esc_html__('Number of internal images', 'cbiastudio-blogflow-ai'); ?></strong></label><br />
-                    <select id="cbia-ai-images" <?php disabled(!$internal_images_enabled); ?>>
+                    <label for="cbia-ai-images"><strong><?php echo esc_html__('Number of internal images', 'cbiastudio-blogflow-ai'); ?></strong><?php if (!$internal_images_enabled) : ?> <span class="cbia-badge-pro"><?php echo esc_html__('PRO', 'cbiastudio-blogflow-ai'); ?></span><?php endif; ?></label><br />
+                    <select id="cbia-ai-images" <?php disabled(!$internal_images_enabled); ?><?php if (!$internal_images_enabled) : ?> style="display:none;"<?php endif; ?>>
                         <?php for ($i = 0; $i <= ($internal_images_enabled ? 3 : 0); $i++): ?>
                             <option value="<?php echo esc_attr((string)$i); ?>" <?php selected($default_internal_images, $i); ?>><?php echo esc_html((string)$i); ?></option>
                         <?php endfor; ?>
                     </select>
                     <?php if (!$internal_images_enabled): ?>
                         <span class="description"><?php echo esc_html__('Internal images are available in Pro only.', 'cbiastudio-blogflow-ai'); ?></span>
+                        <a class="button button-small cbia-pro-upgrade-link" href="<?php echo esc_url($pro_upgrade_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__('Upgrade to Pro', 'cbiastudio-blogflow-ai'); ?></a>
                     <?php endif; ?>
                 </p>
                 <p class="cbia-ai-control cbia-ai-control-goal cbia-ai-col-goal">
@@ -3524,7 +3526,7 @@ if (!function_exists('cbia_render_ai_composer_metabox')) {
                         <?php endforeach; ?>
                     </select>
                 </p>
-                <p class="cbia-ai-col-style">
+                <p class="cbia-ai-col-style"<?php if (!$internal_images_enabled) : ?> style="display:none;"<?php endif; ?>>
                     <label for="cbia-ai-internal-style"><strong><?php echo esc_html__('Internal images style', 'cbiastudio-blogflow-ai'); ?></strong></label><br />
                     <select id="cbia-ai-internal-style" <?php disabled(!$internal_images_enabled); ?>>
                         <option value="banner" <?php selected($default_internal_style, 'banner'); ?>>Banner (cbia-banner)</option>
@@ -4440,6 +4442,18 @@ if (!function_exists('cbia_ajax_ai_composer_save_snapshot')) {
     }
 }
 
+if (!function_exists('cbia_ai_composer_image_quota_message')) {
+    /**
+     * Short, actionable message for Google image quota or rate-limit errors; '' for any other error.
+     */
+    function cbia_ai_composer_image_quota_message(string $provider, string $error): string {
+        if (!in_array(sanitize_key($provider), array('google', 'gemini'), true)) return '';
+        if (!preg_match('/quota|resource[ _]?exhausted|rate[ _-]?limit|too many requests/i', $error)) return '';
+        return __('The Google Gemini image quota has been temporarily exhausted.', 'cbiastudio-blogflow-ai')
+            . ' ' . __('Try again later or change the image provider or model in Settings.', 'cbiastudio-blogflow-ai');
+    }
+}
+
 if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
     function cbia_ajax_ai_composer_regenerate_image_slot() {
         check_ajax_referer('cbia_ajax_nonce');
@@ -4526,6 +4540,14 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
                     'type' => 'image', 'model' => (string)$model_used, 'ok' => 0, 'error' => (string)$err,
                     'section' => (string)$section, 'idx' => (int)$slot_idx, 'context' => 'composer_image',
                 )));
+            }
+            $quota_message = cbia_ai_composer_image_quota_message(function_exists('cbia_get_image_provider') ? (string)cbia_get_image_provider() : '', (string)$err);
+            if ($quota_message !== '') {
+                wp_send_json_error(array(
+                    'message' => $quota_message,
+                    'detail' => (string)$err,
+                    'detail_label' => __('Technical details', 'cbiastudio-blogflow-ai'),
+                ), 500);
             }
             wp_send_json_error(array(
                 'message' => $err !== '' ? $err : 'Could not regenerate image.',

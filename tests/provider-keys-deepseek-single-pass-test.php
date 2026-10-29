@@ -96,6 +96,7 @@ assert_case($timeout['cost_micro_usd'] === null && $timeout['cost_status'] === '
 
 assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'openai', 'gpt-5-mini', '') === 4620, 'OpenAI budget remains 4620');
 assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'deepseek', 'deepseek-v4-flash', 'disabled') === 5200, 'DeepSeek medium no-FAQ budget is 5200');
+assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'deepseek', 'deepseek-flash', 'disabled') === 5200, 'canonical deepseek-flash keeps the 5200 medium budget');
 assert_case(cbia_estimate_output_tokens_for_length_target(950, 1100, 'Spanish', false, false, 'deepseek', 'deepseek-v4-flash', 'disabled') !== 5200, 'short length is not forced to 5200');
 
 $policy = cbia_prompt_build_length_policy_block(array('post_length_variant' => 'medium', 'include_faq' => 0), 'Spanish');

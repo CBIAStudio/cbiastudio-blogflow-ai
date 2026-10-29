@@ -3116,10 +3116,27 @@
             imageCardsRoot.innerHTML = cards.join('');
         }
 
-        function setImageModalStatus(msg, isError) {
+        function setImageModalStatus(msg, isError, detail, detailLabel) {
             if (!imageModalStatus) return;
             imageModalStatus.textContent = msg || '';
             imageModalStatus.style.color = isError ? '#b32d2e' : '#2271b1';
+            if (!detail) return;
+            // The raw provider error stays available, collapsed under the summary message.
+            var detailBox = document.createElement('details');
+            detailBox.style.display = 'block';
+            detailBox.style.marginTop = '6px';
+            detailBox.style.color = '#50575e';
+            var detailSummary = document.createElement('summary');
+            detailSummary.textContent = detailLabel || 'Technical details';
+            var detailText = document.createElement('pre');
+            detailText.style.whiteSpace = 'pre-wrap';
+            detailText.style.maxHeight = '160px';
+            detailText.style.overflow = 'auto';
+            detailText.style.margin = '6px 0 0';
+            detailText.textContent = String(detail);
+            detailBox.appendChild(detailSummary);
+            detailBox.appendChild(detailText);
+            imageModalStatus.appendChild(detailBox);
         }
 
         function openImageModal(slotType, slotIdx) {
@@ -3206,7 +3223,10 @@
             }).then(function (r) { return r.json(); })
               .then(function (res) {
                 if (!res || !res.success || !res.data || !res.data.url) {
-                    throw new Error((res && res.data && res.data.message) ? res.data.message : 'Could not regenerate image.');
+                    var failure = new Error((res && res.data && res.data.message) ? res.data.message : 'Could not regenerate image.');
+                    failure.detail = (res && res.data && res.data.detail) ? String(res.data.detail) : '';
+                    failure.detailLabel = (res && res.data && res.data.detail_label) ? String(res.data.detail_label) : '';
+                    throw failure;
                 }
                 var data = res.data;
                 if (slot.type === 'featured') {
@@ -3263,7 +3283,7 @@
                     setTimeout(closeImageModal, 220);
                 })
                 .catch(function (err) {
-                    setImageModalStatus((err && err.message) ? err.message : 'Could not regenerate the image.', true);
+                    setImageModalStatus((err && err.message) ? err.message : 'Could not regenerate the image.', true, err && err.detail, err && err.detailLabel);
                 })
                 .finally(function () {
                     clearInterval(regenTimer);
@@ -4333,10 +4353,11 @@
             return field;
         }
 
-        function syncEditorTitle(title) {
+        function syncEditorTitle(title, keepComposerValue) {
             var t = String(title || '').trim();
             if (!t) return;
-            if (titleInput) titleInput.value = t;
+            // While the user types in the composer title, keep its raw value: writing it back trimmed drops spaces and moves the caret.
+            if (titleInput && !keepComposerValue) titleInput.value = t;
             setFieldValue('#title', t);
             setFieldValue('input[name=\"post_title\"]', t);
             setFieldValue('#post-title-0', t);
@@ -5691,7 +5712,7 @@
         if (includeExamplesToggle) includeExamplesToggle.addEventListener('change', updateSummary);
         if (titleInput) {
             titleInput.addEventListener('input', function () {
-                syncEditorTitle(titleInput.value || '');
+                syncEditorTitle(titleInput.value || '', true);
             });
             titleInput.addEventListener('change', function () {
                 syncEditorTitle(titleInput.value || '');
