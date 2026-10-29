@@ -10,6 +10,13 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 require_once __DIR__ . '/includes/lifecycle.php';
 CBIA_Lifecycle::clear_scheduled_events();
 
+// Settings, API keys, Usage and logs are shared with CBIAStudio BlogFlow Pro. While Pro is still installed they are kept
+// (Pro cannot run without this plugin, and reinstalling it restores the same configuration); the last of the two plugins
+// to be uninstalled removes them.
+if (CBIA_Lifecycle::pro_plugin_installed()) {
+    return;
+}
+
 // Per-site options owned exclusively by the plugin.
 $cbia_options = array(
     // Core configuration, state, and legacy data.

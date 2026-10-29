@@ -27,6 +27,26 @@ if (!class_exists('CBIA_Lifecycle')) {
         }
 
         /**
+         * Whether CBIAStudio BlogFlow Pro is still installed on this WordPress (active or not). Pro shares this
+         * plugin's settings, API keys, Usage and logs, so they must survive while Pro remains installed.
+         */
+        public static function pro_plugin_installed(): bool
+        {
+            if (!function_exists('get_plugins') && defined('ABSPATH') && is_readable(ABSPATH . 'wp-admin/includes/plugin.php')) {
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
+            }
+            if (function_exists('get_plugins')) {
+                foreach (array_keys((array)get_plugins()) as $plugin_file) {
+                    if (basename((string)$plugin_file) === 'ai-blog-builder-pro.php') {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return defined('WP_PLUGIN_DIR') && is_readable(WP_PLUGIN_DIR . '/cbiastudio-blogflow-ai-pro/ai-blog-builder-pro.php');
+        }
+
+        /**
          * Clear all pending instances of the plugin's known WP-Cron hooks.
          */
         public static function clear_scheduled_events(): void

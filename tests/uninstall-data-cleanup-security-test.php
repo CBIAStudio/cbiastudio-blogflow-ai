@@ -183,7 +183,7 @@ function get_option($name, $default = false)
     global $cbia_test_options;
 
     if ('active_plugins' === $name) {
-        return array();
+        return $GLOBALS['cbia_test_active_plugins'] ?? array();
     }
 
     return array_key_exists($name, $cbia_test_options) ? $cbia_test_options[$name] : $default;
@@ -248,6 +248,13 @@ function wp_clear_scheduled_hook($hook)
     return true;
 }
 
+/** Installed plugins as WordPress lists them (H-01 scenarios change this). */
+function get_plugins()
+{
+    return $GLOBALS['cbia_test_installed_plugins'] ?? array();
+}
+
+$cbia_test_initial_state = array($cbia_test_options, $cbia_test_transients, $cbia_test_user_meta, $cbia_test_cron_events);
 require $cbia_test_root . '/uninstall.php';
 
 foreach ($cbia_test_common_options as $cbia_test_option) {
@@ -348,5 +355,23 @@ $cbia_test_lifecycle_source = file_get_contents($cbia_test_root . '/includes/lif
 cbia_uninstall_assert(false !== strpos($cbia_test_main_source, 'register_deactivation_hook'), 'entrypoint must register lifecycle cleanup');
 cbia_uninstall_assert(false === strpos($cbia_test_lifecycle_source, 'delete_option('), 'deactivation cleanup must not delete options');
 cbia_uninstall_assert(false === strpos($cbia_test_lifecycle_source, 'wp_remote_'), 'deactivation cleanup must not make HTTP requests');
+
+// H-01: while CBIAStudio BlogFlow Pro is still installed, uninstalling this plugin only clears its cron events: settings,
+// API keys, Usage, logs, caches and user bookkeeping are shared with Pro and stay.
+foreach (array(
+    'active Pro' => array('cbiastudio-blogflow-ai/cbiastudio-blogflow-ai.php' => array(), 'cbiastudio-blogflow-ai-pro/ai-blog-builder-pro.php' => array()),
+    'Pro in a renamed folder' => array('cbiastudio-blogflow-ai/cbiastudio-blogflow-ai.php' => array(), 'blogflow-pro/ai-blog-builder-pro.php' => array()),
+) as $cbia_test_label => $cbia_test_installed_plugins) {
+    list($cbia_test_options, $cbia_test_transients, $cbia_test_user_meta, $cbia_test_cron_events) = $cbia_test_initial_state;
+    $cbia_test_options_before = $cbia_test_options;
+    $cbia_test_transients_before = $cbia_test_transients;
+    $cbia_test_cleared_hooks = array();
+    $cbia_test_deleted_metadata = array();
+    require $cbia_test_root . '/uninstall.php';
+    cbia_uninstall_assert($cbia_test_options_before === $cbia_test_options, "{$cbia_test_label}: every option is kept");
+    cbia_uninstall_assert($cbia_test_transients_before === $cbia_test_transients, "{$cbia_test_label}: every transient is kept");
+    cbia_uninstall_assert(isset($cbia_test_user_meta['_cbia_preview_temp_media_ids']) && 0 === count($cbia_test_deleted_metadata), "{$cbia_test_label}: user bookkeeping meta is kept");
+    cbia_uninstall_assert(array() !== $cbia_test_cleared_hooks, "{$cbia_test_label}: cron events are still cleared");
+}
 
 echo 'uninstall-data-cleanup-security: ' . $cbia_test_cases . '/' . $cbia_test_cases . ' OK' . PHP_EOL;
