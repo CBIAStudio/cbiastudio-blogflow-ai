@@ -266,9 +266,9 @@ if (!class_exists('CBIA_Oldposts_Service')) {
                             }
 
                             $run = $this->enforce_internal_images_caps_on_run($run);
-                            cbia_oldposts_run_batch_v3($run);
-
-                            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Batch executed. Check the log.', 'cbiastudio-blogflow-ai') . '</p></div>';
+                            if ($this->run_with_profile($run, $u)) {
+                                echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Batch executed. Check the log.', 'cbiastudio-blogflow-ai') . '</p></div>';
+                            }
                         }
 
                         // Acciones rÃ¡pidas (sobrescriben acciones, respetan filtros)
@@ -308,8 +308,9 @@ if (!class_exists('CBIA_Oldposts_Service')) {
                         }
 
                             $run = $this->enforce_internal_images_caps_on_run($run);
-                            cbia_oldposts_run_batch_v3($run);
-                            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Quick action executed. Check the log.', 'cbiastudio-blogflow-ai') . '</p></div>';
+                            if ($this->run_with_profile($run, $u)) {
+                                echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Quick action executed. Check the log.', 'cbiastudio-blogflow-ai') . '</p></div>';
+                            }
                         }
 
                         if ($action === 'stop') {
@@ -327,6 +328,27 @@ if (!class_exists('CBIA_Oldposts_Service')) {
             }
 
             return $settings;
+        }
+
+        /**
+         * Form fallback without JavaScript: applies the run profile chosen in the form (template, providers and
+         * models) and validates it before any request. Returns false and shows the error when it cannot run.
+         */
+        private function run_with_profile(array $run, array $request) {
+            $profile = array();
+            foreach (array('run_post_length_variant', 'run_text_provider', 'run_text_model', 'run_image_provider', 'run_image_model') as $key) {
+                $profile[$key] = isset($request[$key]) ? (string) $request[$key] : '';
+            }
+            if (function_exists('cbia_oldposts_resolve_run_profile')) {
+                $run = array_merge($run, cbia_oldposts_resolve_run_profile($profile));
+            }
+            $error = function_exists('cbia_oldposts_validate_run_profile') ? cbia_oldposts_validate_run_profile($run) : '';
+            if ($error !== '') {
+                echo '<div class="notice notice-error is-dismissible"><p>' . esc_html($error) . '</p></div>';
+                return false;
+            }
+            cbia_oldposts_run_batch_with_overrides($run);
+            return true;
         }
 
         public function run_batch($options) {

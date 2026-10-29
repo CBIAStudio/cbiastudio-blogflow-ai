@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CBIAStudio BlogFlow AI 3.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-10-29 17:53+0100\n"
+"POT-Creation-Date: 2026-10-29 21:53+0100\n"
 "PO-Revision-Date: 2026-08-24 11:15+0200\n"
 "Last-Translator: CBIAStudio\n"
 "Language-Team: Spanish\n"
@@ -13,11 +13,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: cbiastudio-blogflow-ai.php:381 includes/admin/admin-router.php:133
+#: cbiastudio-blogflow-ai.php:385 includes/admin/admin-router.php:133
 msgid "You do not have permission to view this page."
 msgstr "No tienes permiso para ver esta página."
 
-#: cbiastudio-blogflow-ai.php:404
+#: cbiastudio-blogflow-ai.php:408
 msgid "This tab could not be loaded."
 msgstr "Esta pestaña no se pudo cargar."
 
@@ -244,8 +244,8 @@ msgstr ""
 "Imágenes: %1$s / %2$s. Configuración local comprobada; no se generó ninguna "
 "imagen paga."
 
-#: includes/admin/views/blog.php:199 includes/engine/oldposts.php:2064
-#: includes/services/oldposts-service.php:317
+#: includes/admin/views/blog.php:199 includes/engine/oldposts.php:2136
+#: includes/services/oldposts-service.php:318
 msgid "Stop enabled."
 msgstr "Detención activada."
 
@@ -258,8 +258,8 @@ msgid "Checkpoint cleared and schedule reset."
 msgstr "Punto de control borrado y reinicio del horario."
 
 #: includes/admin/views/blog.php:205 includes/admin/views/costs.php:204
-#: includes/engine/oldposts.php:2070 includes/integrations/yoast-legacy.php:560
-#: includes/services/oldposts-service.php:323
+#: includes/engine/oldposts.php:2142 includes/integrations/yoast-legacy.php:560
+#: includes/services/oldposts-service.php:324
 msgid "Log cleared."
 msgstr "Registro borrado."
 
@@ -3309,12 +3309,12 @@ msgstr "Intento de API no asignado"
 #: includes/core/hooks.php:5348 includes/core/hooks.php:5360
 #: includes/core/hooks.php:5387 includes/core/hooks.php:5416
 #: includes/core/hooks.php:5493 includes/core/hooks.php:5703
-#: includes/core/hooks.php:6309 includes/core/hooks.php:6386
-#: includes/core/hooks.php:6449 includes/core/hooks.php:6466
-#: includes/core/hooks.php:6511 includes/core/hooks.php:6553
-#: includes/core/hooks.php:6577 includes/core/hooks.php:6631
-#: includes/core/hooks.php:6677 includes/core/hooks.php:6842
-#: includes/core/hooks.php:6881
+#: includes/core/hooks.php:6318 includes/core/hooks.php:6402
+#: includes/core/hooks.php:6472 includes/core/hooks.php:6489
+#: includes/core/hooks.php:6534 includes/core/hooks.php:6576
+#: includes/core/hooks.php:6600 includes/core/hooks.php:6654
+#: includes/core/hooks.php:6700 includes/core/hooks.php:6865
+#: includes/core/hooks.php:6904
 msgid "Unauthorized"
 msgstr "No autorizado"
 
@@ -3643,7 +3643,7 @@ msgstr "cbia_set_stop_flag no disponible"
 msgid "cbia_run_generate_blogs unavailable"
 msgstr "cbia_run_generate_blogs no disponible"
 
-#: includes/core/hooks.php:5926
+#: includes/core/hooks.php:5917
 #, php-format
 msgid ""
 "START v3 AJAX | batch=%1$d | scope=%2$s | filter=%3$s | older_than_days=%4$d "
@@ -3654,7 +3654,7 @@ msgstr ""
 "older_than_days=%4$d | de=%5$s | a=%6$s | images_limit=%7$d | ids=%8$s | "
 "categoría=%9$d | autor=%10$d | dry_run=%11$s"
 
-#: includes/core/hooks.php:5943 includes/engine/oldposts.php:1393
+#: includes/core/hooks.php:5934 includes/engine/oldposts.php:1465
 #, php-format
 msgid ""
 "ACTIONS | note=%1$s(force=%2$s) | "
@@ -3675,19 +3675,19 @@ msgstr ""
 "featured_only=%19$s(fuerza=%20$s,remove_old=%21$s) | "
 "categorías=%22$s(fuerza=%23$s) | etiquetas=%24$s(fuerza=%25$s)"
 
-#: includes/core/hooks.php:5972 includes/engine/oldposts.php:1423
+#: includes/core/hooks.php:5963 includes/engine/oldposts.php:1495
 msgid ""
 "NOTE: specific IDs were provided. Date/category/author filters are ignored."
 msgstr ""
 "NOTA: se proporcionaron identificaciones específicas. Se ignoran los filtros "
 "de fecha/categoría/autor."
 
-#: includes/core/hooks.php:6230 includes/core/hooks.php:6417
+#: includes/core/hooks.php:6239 includes/core/hooks.php:6440
 #, php-format
 msgid "TRAMO AJAX | ids=%1$s | size=%2$d"
 msgstr "TRAMO AJAX | ids=%1$s | tamaño = %2$d"
 
-#: includes/core/hooks.php:6248 includes/core/hooks.php:6423
+#: includes/core/hooks.php:6257 includes/core/hooks.php:6446
 #, php-format
 msgid ""
 "FIN TRAMO AJAX | ids=%1$s | processed=%2$d | ok=%3$d | skip=%4$d | fail=%5$d"
@@ -3695,11 +3695,11 @@ msgstr ""
 "FIN TRAMO AJAX | ids=%1$s | procesado=%2$d | ok=%3$d | saltar=%4$d | "
 "falla=%5$d"
 
-#: includes/core/hooks.php:6316
+#: includes/core/hooks.php:6325
 msgid "Unsupported action"
 msgstr "Acción no admitida"
 
-#: includes/core/hooks.php:6322
+#: includes/core/hooks.php:6331
 msgid ""
 "There is already an old posts batch running. Wait for it to finish or stop "
 "it first."
@@ -3707,23 +3707,23 @@ msgstr ""
 "Ya hay un lote de publicaciones antiguas en ejecución. Espere a que termine "
 "o deténgalo primero."
 
-#: includes/core/hooks.php:6388
+#: includes/core/hooks.php:6404
 msgid "Old posts runner unavailable"
 msgstr "Corredor de publicaciones antiguas no disponible"
 
-#: includes/core/hooks.php:6408
+#: includes/core/hooks.php:6431
 msgid "Chunk without valid IDs"
 msgstr "Fragmento sin ID válidos"
 
-#: includes/core/hooks.php:6851
+#: includes/core/hooks.php:6874
 msgid "Invalid provider"
 msgstr "Proveedor no válido"
 
-#: includes/core/hooks.php:6882
+#: includes/core/hooks.php:6905
 msgid "Recalculation unavailable."
 msgstr "Nuevo cálculo no disponible."
 
-#: includes/core/hooks.php:6884
+#: includes/core/hooks.php:6907
 msgid "Explicit confirmation is required."
 msgstr "Se requiere confirmación explícita."
 
@@ -3735,8 +3735,8 @@ msgstr "retirado"
 msgid "Settings saved."
 msgstr "Configuración guardada."
 
-#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2069
-#: includes/services/oldposts-service.php:322
+#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2141
+#: includes/services/oldposts-service.php:323
 msgid "Log cleared manually."
 msgstr "Registro borrado manualmente."
 
@@ -3991,11 +3991,10 @@ msgstr ""
 #: includes/engine/oldposts.php:796
 #, php-format
 msgid ""
-"[INFO] AI content: calling OpenAI on post %1$d model=%2$s "
-"images_limit=%3$d..."
+"[INFO] AI content: calling %1$s on post %2$d model=%3$s images_limit=%4$d..."
 msgstr ""
-"[INFO] Contenido de IA: llamada a OpenAI en la publicación %1$d model=%2$s "
-"images_limit=%3$d..."
+"[INFO] Contenido de IA: llamada a %1$s en la publicación %2$d model=%3$s "
+"images_limit=%4$d..."
 
 #: includes/engine/oldposts.php:806
 #, php-format
@@ -4114,14 +4113,57 @@ msgstr ""
 msgid "[ERROR] Featured image failed on post %1$d: %2$s"
 msgstr "[ERROR] La imagen destacada falló en la publicación %1$d: %2$s"
 
-#: includes/engine/oldposts.php:1249
+#: includes/engine/oldposts.php:1269
+#, php-format
+msgid "The selected template \"%s\" is not valid."
+msgstr "La plantilla seleccionada «%s» no es válida."
+
+#: includes/engine/oldposts.php:1284
+#, php-format
+msgid "The selected text provider \"%s\" is not available."
+msgstr "El proveedor de texto seleccionado «%s» no está disponible."
+
+#: includes/engine/oldposts.php:1286
+#, php-format
+msgid ""
+"%s cannot generate images. Choose another image provider for this batch."
+msgstr ""
+"%s no puede generar imágenes. Elige otro proveedor de imágenes para este "
+"lote."
+
+#: includes/engine/oldposts.php:1293
+#, php-format
+msgid ""
+"The text model \"%1$s\" is not available for %2$s. Choose one of its models."
+msgstr ""
+"El modelo de texto «%1$s» no está disponible para %2$s. Elige uno de sus "
+"modelos."
+
+#: includes/engine/oldposts.php:1295
+#, php-format
+msgid ""
+"The image model \"%1$s\" is not available for %2$s. Choose one of its models."
+msgstr ""
+"El modelo de imagen «%1$s» no está disponible para %2$s. Elige uno de sus "
+"modelos."
+
+#: includes/engine/oldposts.php:1299
+#, php-format
+msgid ""
+"There is no API key saved for %s. Add it in the plugin settings or choose "
+"another provider for this batch."
+msgstr ""
+"No hay ninguna clave API guardada para %s. Añádela en los ajustes del plugin "
+"o elige otro proveedor para este lote."
+
+#: includes/engine/oldposts.php:1321
 #, php-format
 msgid "RUNTIME profile | template=%1$s | text=%2$s/%3$s | image=%4$s/%5$s"
 msgstr ""
 "Perfil de TIEMPO DE EJECUCIÓN | plantilla=%1$s | texto=%2$s/%3$s | "
 "imagen=%4$s/%5$s"
 
-#: includes/engine/oldposts.php:1375
+#: includes/engine/oldposts.php:1447
 #, php-format
 msgid ""
 "START v3 | batch=%1$d | scope=%2$s | filter=%3$s | older_than_days=%4$d | "
@@ -4132,36 +4174,36 @@ msgstr ""
 "de=%5$s | a=%6$s | images_limit=%7$d | ids=%8$s | categoría=%9$d | "
 "autor=%10$d | dry_run=%11$s"
 
-#: includes/engine/oldposts.php:1431
+#: includes/engine/oldposts.php:1503
 msgid "No posts matched the current filters."
 msgstr "Ninguna publicación coincidió con los filtros actuales."
 
-#: includes/engine/oldposts.php:1439
+#: includes/engine/oldposts.php:1511
 #, php-format
 msgid "DRY RUN: %d posts would be processed (no changes)."
 msgstr "EJECUCIÓN EN SECO: Las publicaciones %d se procesarían (sin cambios)."
 
-#: includes/engine/oldposts.php:1459
+#: includes/engine/oldposts.php:1531
 #, php-format
 msgid "DRY RUN: estimated AI cost (approx) ~ %s EUR"
 msgstr "DRY RUN: coste estimado de IA (aprox.) ~ %s EUR"
 
-#: includes/engine/oldposts.php:1477
+#: includes/engine/oldposts.php:1549
 msgid "Stopped by user during batch processing."
 msgstr "Detenido por el usuario durante el procesamiento por lotes."
 
-#: includes/engine/oldposts.php:1497
+#: includes/engine/oldposts.php:1569
 msgid "Image generation was blocked by local credential validation."
 msgstr ""
 "La generación de imágenes fue bloqueada por la validación de credenciales "
 "locales."
 
-#: includes/engine/oldposts.php:1499
+#: includes/engine/oldposts.php:1571
 #, php-format
 msgid "[BLOCKED] Image actions on post %1$d: %2$s"
 msgstr "[BLOQUEADO] Acciones de imagen en la publicación %1$d: %2$s"
 
-#: includes/engine/oldposts.php:1580
+#: includes/engine/oldposts.php:1652
 #, php-format
 msgid ""
 "[INFO] Internal images will use the freshly regenerated content for post %d."
@@ -4169,7 +4211,7 @@ msgstr ""
 "[INFO] Las imágenes internas utilizarán el contenido recién regenerado para "
 "la publicación %d."
 
-#: includes/engine/oldposts.php:1621
+#: includes/engine/oldposts.php:1693
 #, php-format
 msgid ""
 "[INFO] Featured image will use the freshly regenerated content for post %d."
@@ -4177,68 +4219,68 @@ msgstr ""
 "[INFO] La imagen destacada utilizará el contenido recién regenerado para la "
 "publicación %d."
 
-#: includes/engine/oldposts.php:1640
+#: includes/engine/oldposts.php:1712
 #, php-format
 msgid "[OK] Categories applied on post %d."
 msgstr "[OK] Categorías aplicadas en la publicación %d."
 
-#: includes/engine/oldposts.php:1645
+#: includes/engine/oldposts.php:1717
 #, php-format
 msgid "[WARN] Categories were not applied on post %d."
 msgstr "[ADVERTENCIA] No se aplicaron categorías en la publicación %d."
 
-#: includes/engine/oldposts.php:1656
+#: includes/engine/oldposts.php:1728
 #, php-format
 msgid "[OK] Tags applied on post %d."
 msgstr "[OK] Etiquetas aplicadas en la publicación %d."
 
-#: includes/engine/oldposts.php:1661
+#: includes/engine/oldposts.php:1733
 #, php-format
 msgid "[WARN] Tags were not applied on post %d."
 msgstr "[ADVERTENCIA] No se aplicaron etiquetas en la publicación %d."
 
-#: includes/engine/oldposts.php:1687
+#: includes/engine/oldposts.php:1759
 #, php-format
 msgid "[OK] Yoast updated on post %1$d | fields=%2$s%3$s"
 msgstr "[OK] Yoast actualizado en la publicación %1$d | campos=%2$s%3$s"
 
-#: includes/engine/oldposts.php:1691
+#: includes/engine/oldposts.php:1763
 #, php-format
 msgid "[SKIP] Yoast unchanged on post %1$d | already_exists=%2$s"
 msgstr ""
 "[SALTAR] Yoast sin cambios en la publicación %1$d | already_exists=%2$s"
 
-#: includes/engine/oldposts.php:1694
+#: includes/engine/oldposts.php:1766
 #, php-format
 msgid "[SKIP] Yoast unchanged on post %d."
 msgstr "[SALTAR] Yoast sin cambios en la publicación %d."
 
-#: includes/engine/oldposts.php:1704 includes/engine/oldposts.php:1718
+#: includes/engine/oldposts.php:1776 includes/engine/oldposts.php:1790
 #, php-format
 msgid "[OK] Yoast traffic lights updated post %1$d | SEO=%2$d | READ=%3$d%4$s"
 msgstr ""
 "[OK] Semáforo Yoast publicación actualizada %1$d | SEO=%2$d | LEER=%3$d%4$s"
 
-#: includes/engine/oldposts.php:1727
+#: includes/engine/oldposts.php:1799
 #, php-format
 msgid "[OK] Yoast reindex applied post %d."
 msgstr "[OK] La reindexación de Yoast se aplicó después de %d."
 
-#: includes/engine/oldposts.php:1730
+#: includes/engine/oldposts.php:1802
 #, php-format
 msgid "[SKIP] Yoast reindex skipped post %d | reason=callback_false"
 msgstr ""
 "[SALTAR] La reindexación de Yoast se saltó la publicación %d | "
 "motivo=callback_false"
 
-#: includes/engine/oldposts.php:1734
+#: includes/engine/oldposts.php:1806
 #, php-format
 msgid "[SKIP] Yoast reindex skipped post %d | reason=function_not_available"
 msgstr ""
 "[SALTAR] La reindexación de Yoast se saltó la publicación %d | "
 "motivo=function_not_available"
 
-#: includes/engine/oldposts.php:1744
+#: includes/engine/oldposts.php:1816
 #, php-format
 msgid ""
 "RESULT post %1$d: PARTIAL FAILURE (some changes were applied, but some "
@@ -4247,37 +4289,37 @@ msgstr ""
 "RESULTADO de la publicación %1$d: FALLO PARCIAL (se aplicaron algunos "
 "cambios, pero algunas acciones fallaron).%2$s"
 
-#: includes/engine/oldposts.php:1747
+#: includes/engine/oldposts.php:1819
 #, php-format
 msgid "RESULT post %1$d: FULL FAILURE (no main action was completed).%2$s"
 msgstr ""
 "RESULTADO de la publicación %1$d: FALLO COMPLETO (no se completó ninguna "
 "acción principal).%2$s"
 
-#: includes/engine/oldposts.php:1752
+#: includes/engine/oldposts.php:1824
 #, php-format
 msgid "RESULT post %d: SKIP (nothing to do / already done)."
 msgstr "RESULTADO de la publicación %d: SALTAR (nada que hacer/ya hecho)."
 
-#: includes/engine/oldposts.php:1756
+#: includes/engine/oldposts.php:1828
 #, php-format
 msgid "RESULT post %d: OK (changes applied)."
 msgstr "RESULTADO de la publicación %d: OK (se aplicaron cambios)."
 
-#: includes/engine/oldposts.php:1763
+#: includes/engine/oldposts.php:1835
 #, php-format
 msgid "END v3 | processed=%1$d | ok=%2$d | skipped=%3$d | fail=%4$d"
 msgstr "FIN v3 | procesado=%1$d | ok=%2$d | omitido=%3$d | falla=%4$d"
 
-#: includes/engine/oldposts.php:1937 includes/services/oldposts-service.php:205
+#: includes/engine/oldposts.php:2009 includes/services/oldposts-service.php:205
 msgid "Filter applied to the visual selector."
 msgstr "Filtro aplicado al selector visual."
 
-#: includes/engine/oldposts.php:2010 includes/services/oldposts-service.php:271
+#: includes/engine/oldposts.php:2082 includes/services/oldposts-service.php:270
 msgid "Batch executed. Check the log."
 msgstr "Lote ejecutado. Consulta el registro."
 
-#: includes/engine/oldposts.php:2059 includes/services/oldposts-service.php:312
+#: includes/engine/oldposts.php:2131 includes/services/oldposts-service.php:312
 msgid "Quick action executed. Check the log."
 msgstr "Acción rápida ejecutada. Consulta el registro."
 
@@ -4453,6 +4495,14 @@ msgid ""
 msgstr ""
 "El destino del proveedor no está permitido. Revisa la configuración del "
 "proveedor."
+
+#, php-format
+#~ msgid ""
+#~ "[INFO] AI content: calling OpenAI on post %1$d model=%2$s "
+#~ "images_limit=%3$d..."
+#~ msgstr ""
+#~ "[INFO] Contenido de IA: llamada a OpenAI en la publicación %1$d "
+#~ "model=%2$s images_limit=%3$d..."
 
 #~ msgid "Last year"
 #~ msgstr "Último año"

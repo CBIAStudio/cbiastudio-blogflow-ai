@@ -792,8 +792,8 @@ if (!function_exists('cbia_oldposts_ai_regenerate_content')) {
         $model = function_exists('cbia_get_text_model_for_provider')
             ? cbia_get_text_model_for_provider((string)$provider, cbia_pick_model())
             : cbia_pick_model();
-        /* translators: 1: post ID, 2: text model, 3: internal images limit. */
-        cbia_oldposts_log_message(sprintf(__('[INFO] AI content: calling OpenAI on post %1$d model=%2$s images_limit=%3$d...', 'cbiastudio-blogflow-ai'), $post_id, $model, $images_limit));
+        /* translators: 1: text provider, 2: post ID, 3: text model, 4: internal images limit. */
+        cbia_oldposts_log_message(sprintf(__('[INFO] AI content: calling %1$s on post %2$d model=%3$s images_limit=%4$d...', 'cbiastudio-blogflow-ai'), (string)$provider, $post_id, $model, $images_limit));
 
         list($ok, $text, $usage, $model_used, $err, $raw) = cbia_openai_responses_call($prompt, 'OLDPOSTS_CONTENT', 2);
         $attempts = function_exists('cbia_costes_get_attempts_from_meta') ? cbia_costes_get_attempts_from_meta($raw) : array();
@@ -1201,33 +1201,105 @@ if (!function_exists('cbia_oldposts_build_query_args')) {
 
 if (!function_exists('cbia_oldposts_collect_runtime_overrides')) {
     function cbia_oldposts_collect_runtime_overrides($opts = array()) {
-        $opts = is_array($opts) ? $opts : array();
+        $profile = cbia_oldposts_resolve_run_profile(is_array($opts) ? $opts : array());
         $out = array();
 
-        $tpl = sanitize_key((string)($opts['run_post_length_variant'] ?? ''));
-        if (in_array($tpl, array('short', 'medium', 'long'), true)) {
-            $out['post_length_variant'] = $tpl;
+        if (in_array($profile['run_post_length_variant'], array('short', 'medium', 'long'), true)) {
+            $out['post_length_variant'] = $profile['run_post_length_variant'];
         }
 
-        $text_provider = sanitize_key((string)($opts['run_text_provider'] ?? ''));
-        if ($text_provider !== '') {
-            $out['text_provider'] = $text_provider;
-        }
-        $text_model = sanitize_text_field((string)($opts['run_text_model'] ?? ''));
-        if ($text_model !== '') {
-            $out['text_model'] = $text_model;
+        // A provider always travels with its own model: the global model may belong to another provider.
+        if ($profile['run_text_provider'] !== '') {
+            $out['text_provider'] = $profile['run_text_provider'];
+            $out['text_model'] = $profile['run_text_model'];
+        } elseif ($profile['run_text_model'] !== '') {
+            $out['text_model'] = $profile['run_text_model'];
         }
 
-        $image_provider = sanitize_key((string)($opts['run_image_provider'] ?? ''));
-        if ($image_provider !== '') {
-            $out['image_provider'] = $image_provider;
-        }
-        $image_model = sanitize_text_field((string)($opts['run_image_model'] ?? ''));
-        if ($image_model !== '') {
-            $out['image_model'] = $image_model;
+        if ($profile['run_image_provider'] !== '') {
+            $out['image_provider'] = $profile['run_image_provider'];
+            $out['image_model'] = $profile['run_image_model'];
+        } elseif ($profile['run_image_model'] !== '') {
+            $out['image_model'] = $profile['run_image_model'];
         }
 
         return $out;
+    }
+}
+
+if (!function_exists('cbia_oldposts_resolve_run_profile')) {
+    /**
+     * Run profile of an Oldposts batch: template, text and image provider and model. Empty values mean "use the
+     * global settings". A provider chosen without a model gets that provider's recommended model, so the result does
+     * not depend on the global settings and a resumed batch resolves to the same values.
+     */
+    function cbia_oldposts_resolve_run_profile($run = array()) {
+        $run = is_array($run) ? $run : array();
+        $profile = array(
+            'run_post_length_variant' => sanitize_key((string)($run['run_post_length_variant'] ?? '')),
+            'run_text_provider' => sanitize_key((string)($run['run_text_provider'] ?? '')),
+            'run_text_model' => sanitize_text_field((string)($run['run_text_model'] ?? '')),
+            'run_image_provider' => sanitize_key((string)($run['run_image_provider'] ?? '')),
+            'run_image_model' => sanitize_text_field((string)($run['run_image_model'] ?? '')),
+        );
+        if ($profile['run_text_provider'] !== '' && $profile['run_text_model'] === '' && function_exists('cbia_provider_catalog_recommended_model')) {
+            $profile['run_text_model'] = (string)cbia_provider_catalog_recommended_model($profile['run_text_provider'], 'text');
+        }
+        if ($profile['run_image_provider'] !== '' && $profile['run_image_model'] === '' && function_exists('cbia_provider_catalog_recommended_model')) {
+            $profile['run_image_model'] = (string)cbia_provider_catalog_recommended_model($profile['run_image_provider'], 'image');
+        }
+        return $profile;
+    }
+}
+
+if (!function_exists('cbia_oldposts_validate_run_profile')) {
+    /**
+     * Checks an explicit run profile before any request: valid template, supported provider, a model of that provider
+     * and, when the batch makes AI text or image calls, a saved API key. Never replaces the selection with another
+     * provider. Returns '' when the profile can run, otherwise a message for the administrator.
+     */
+    function cbia_oldposts_validate_run_profile($run = array()) {
+        $run = is_array($run) ? $run : array();
+        $profile = cbia_oldposts_resolve_run_profile($run);
+        $labels = array('openai' => 'OpenAI', 'google' => 'Google Gemini', 'deepseek' => 'DeepSeek', 'anthropic' => 'Anthropic');
+
+        $template = $profile['run_post_length_variant'];
+        if ($template !== '' && !in_array($template, array('short', 'medium', 'long'), true)) {
+            /* translators: %s: template value received. */
+            return sprintf(__('The selected template "%s" is not valid.', 'cbiastudio-blogflow-ai'), $template);
+        }
+
+        $needs = array(
+            'text' => !empty($run['do_title']) || !empty($run['do_content']) || !empty($run['do_content_no_images']),
+            'image' => !empty($run['do_content']) || !empty($run['do_images_reset']) || !empty($run['do_images_content_only']) || !empty($run['do_featured_only']),
+        );
+        foreach ($needs as $kind => $needed) {
+            $provider = $profile['run_' . $kind . '_provider'];
+            if ($provider === '') continue;
+            $label = $labels[$provider] ?? $provider;
+            $catalog = function_exists('cbia_provider_catalog_get') ? (array)cbia_provider_catalog_get($provider) : array();
+            if (empty($catalog) || !in_array($kind, (array)($catalog['capabilities'] ?? array()), true)) {
+                return $kind === 'text'
+                    /* translators: %s: provider key received. */
+                    ? sprintf(__('The selected text provider "%s" is not available.', 'cbiastudio-blogflow-ai'), $provider)
+                    /* translators: %s: provider name. */
+                    : sprintf(__('%s cannot generate images. Choose another image provider for this batch.', 'cbiastudio-blogflow-ai'), $label);
+            }
+            $model = $profile['run_' . $kind . '_model'];
+            $definition = function_exists('cbia_provider_catalog_model') ? (array)cbia_provider_catalog_model($provider, $model) : array();
+            if ($model === '' || !in_array($kind, (array)($definition['capabilities'] ?? array()), true)) {
+                return $kind === 'text'
+                    /* translators: 1: model ID, 2: provider name. */
+                    ? sprintf(__('The text model "%1$s" is not available for %2$s. Choose one of its models.', 'cbiastudio-blogflow-ai'), $model, $label)
+                    /* translators: 1: model ID, 2: provider name. */
+                    : sprintf(__('The image model "%1$s" is not available for %2$s. Choose one of its models.', 'cbiastudio-blogflow-ai'), $model, $label);
+            }
+            if ($needed && function_exists('cbia_get_provider_api_key') && cbia_get_provider_api_key($provider) === '') {
+                /* translators: %s: provider name. */
+                return sprintf(__('There is no API key saved for %s. Add it in the plugin settings or choose another provider for this batch.', 'cbiastudio-blogflow-ai'), $label);
+            }
+        }
+        return '';
     }
 }
 

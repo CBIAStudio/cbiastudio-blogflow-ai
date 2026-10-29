@@ -5759,29 +5759,20 @@ if (!function_exists('cbia_oldposts_build_run_args_from_request')) {
             : (isset($request['author_id']) ? (int)$request['author_id'] : (int)($settings['author_id'] ?? 0));
         $run['dry_run'] = !empty($request['run_dry_run']) || !empty($request['dry_run']) ? 1 : 0;
 
-        $run['run_post_length_variant'] = sanitize_key((string)($request['run_post_length_variant'] ?? ($settings['run_post_length_variant'] ?? 'medium')));
-        if (!in_array($run['run_post_length_variant'], array('short', 'medium', 'long'), true)) {
-            $run['run_post_length_variant'] = 'medium';
+        // Run profile (H-03): only an explicit selection in this request overrides the global settings. The resolved
+        // values are kept in the run state, so a resumed batch uses them even if the global settings change.
+        $profile_keys = array('run_post_length_variant', 'run_text_provider', 'run_text_model', 'run_image_provider', 'run_image_model');
+        foreach ($profile_keys as $profile_key) {
+            $run[$profile_key] = isset($request[$profile_key]) ? (string)$request[$profile_key] : '';
         }
-        $run['run_text_provider'] = sanitize_key((string)($request['run_text_provider'] ?? ($settings['run_text_provider'] ?? 'openai')));
-        if ($run['run_text_provider'] === '') {
-            $run['run_text_provider'] = 'openai';
+        if (function_exists('cbia_oldposts_resolve_run_profile')) {
+            $run = array_merge($run, cbia_oldposts_resolve_run_profile($run));
         }
-        $run['run_text_model'] = sanitize_text_field((string)($request['run_text_model'] ?? ($settings['run_text_model'] ?? '')));
-        $run['run_image_provider'] = sanitize_key((string)($request['run_image_provider'] ?? ($settings['run_image_provider'] ?? 'openai')));
-        if (
-            $run['run_image_provider'] === ''
-            || (function_exists('cbia_providers_supports_image') && !cbia_providers_supports_image($run['run_image_provider']))
-        ) {
-            $run['run_image_provider'] = 'openai';
+        foreach ($profile_keys as $profile_key) {
+            if ($run[$profile_key] !== '') {
+                $settings[$profile_key] = $run[$profile_key];
+            }
         }
-        $run['run_image_model'] = sanitize_text_field((string)($request['run_image_model'] ?? ($settings['run_image_model'] ?? '')));
-
-        $settings['run_post_length_variant'] = $run['run_post_length_variant'];
-        $settings['run_text_provider'] = $run['run_text_provider'];
-        $settings['run_text_model'] = $run['run_text_model'];
-        $settings['run_image_provider'] = $run['run_image_provider'];
-        $settings['run_image_model'] = $run['run_image_model'];
         update_option(cbia_oldposts_settings_key(), $settings);
 
         if ($action === 'run_oldposts') {
@@ -6212,6 +6203,24 @@ if (!function_exists('cbia_oldposts_process_background_run')) {
                 return;
             }
 
+            $profile_error = function_exists('cbia_oldposts_validate_run_profile')
+                ? cbia_oldposts_validate_run_profile(is_array($state['run'] ?? null) ? $state['run'] : array())
+                : '';
+            if ($profile_error !== '') {
+                // Nothing is sent; queue, offset and run profile stay in the state so the batch can be recovered.
+                $state['status'] = 'error';
+                $state['message'] = sanitize_text_field($profile_error);
+                $state['updated_at'] = current_time('mysql');
+                $state['finished_at'] = current_time('mysql');
+                $state['worker_heartbeat'] = 0;
+                if (function_exists('cbia_oldposts_log_message')) {
+                    cbia_oldposts_log_message('[ERROR] ' . $profile_error);
+                }
+                cbia_oldposts_save_active_run_state($state);
+                wp_clear_scheduled_hook('cbia_oldposts_process_background_run');
+                return;
+            }
+
             $state['status'] = 'running';
             $state['message'] = 'running';
             $state['updated_at'] = current_time('mysql');
@@ -6325,6 +6334,13 @@ if (!function_exists('cbia_ajax_oldposts_prepare_run')) {
         }
 
         $run = cbia_oldposts_build_run_args_from_request($request);
+        $profile_error = function_exists('cbia_oldposts_validate_run_profile') ? cbia_oldposts_validate_run_profile($run) : '';
+        if ($profile_error !== '') {
+            if (function_exists('cbia_oldposts_log_message')) {
+                cbia_oldposts_log_message('[ERROR] ' . $profile_error);
+            }
+            wp_send_json_error(array('msg' => $profile_error), 400);
+        }
         $queue_ids = cbia_oldposts_get_queue_ids_for_run($run);
         $chunk_size = min(max(1, cbia_oldposts_pick_chunk_size($run)), max(1, count($queue_ids)));
         if (function_exists('cbia_set_stop_flag')) {
@@ -6396,6 +6412,13 @@ if (!function_exists('cbia_ajax_oldposts_run_chunk')) {
 
         $request = isset($_POST) && is_array($_POST) ? wp_unslash($_POST) : array();
         $run = cbia_oldposts_build_run_args_from_request($request);
+        $profile_error = function_exists('cbia_oldposts_validate_run_profile') ? cbia_oldposts_validate_run_profile($run) : '';
+        if ($profile_error !== '') {
+            if (function_exists('cbia_oldposts_log_message')) {
+                cbia_oldposts_log_message('[ERROR] ' . $profile_error);
+            }
+            wp_send_json_error(array('msg' => $profile_error), 400);
+        }
         $chunk_ids_raw = isset($request['run_post_ids']) ? $request['run_post_ids'] : ($request['chunk_ids'] ?? '');
         if (is_array($chunk_ids_raw)) {
             $chunk_ids = array_values(array_filter(array_map('absint', $chunk_ids_raw)));

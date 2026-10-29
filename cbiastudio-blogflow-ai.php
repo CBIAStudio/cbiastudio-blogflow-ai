@@ -250,6 +250,10 @@ if (!function_exists('cbia_get_settings')) {
 		$stored = get_option(CBIA_OPTION_SETTINGS, []);
 		if (!is_array($stored)) $stored = [];
 		$merged = array_replace_recursive($defaults, $stored);
+		// Per-run selections of the current request (Oldposts run profile, AI composer options); never saved.
+		if (!empty($GLOBALS['cbia_runtime_settings_overrides']) && is_array($GLOBALS['cbia_runtime_settings_overrides'])) {
+			$merged = array_replace_recursive($merged, $GLOBALS['cbia_runtime_settings_overrides']);
+		}
 		$internal_images_enabled = function_exists('cbia_cap_enabled')
 			? cbia_cap_enabled('internal_images')
 			: (defined('CBIA_EDITION')
