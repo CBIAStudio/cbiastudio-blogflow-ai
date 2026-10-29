@@ -88,6 +88,7 @@ if (!function_exists('cbia_sanitize_provider_error')) {
         $provider = sanitize_key($provider);
         if (in_array($http_code, array(401, 403), true)) {
             if ($provider === 'openai') return __('The OpenAI API key was rejected. Save it again in Settings.', 'cbiastudio-blogflow-ai');
+            /* translators: %s: provider name. */
             return sprintf(__('The %s API key was rejected. Save it again in Settings.', 'cbiastudio-blogflow-ai'), ucfirst($provider ?: 'provider'));
         }
         $safe = cbia_mask_sensitive_log_text((string)$message);
@@ -305,6 +306,7 @@ if (!function_exists('cbia_provider_api_key_error_message')) {
     function cbia_provider_api_key_error_message(string $provider, string $code): string {
         if ($code === 'masked') return __('The visual mask was not saved as an API key. The previous key was preserved.', 'cbiastudio-blogflow-ai');
         if ($code === 'empty') return __('The API key field was empty. The previous key was preserved.', 'cbiastudio-blogflow-ai');
+        /* translators: %s: provider name. */
         return sprintf(__('The %s API key contains spaces, control characters or a mask. The previous key was preserved.', 'cbiastudio-blogflow-ai'), ucfirst(sanitize_key($provider)));
     }
 }
@@ -777,6 +779,7 @@ if (!function_exists('cbia_run_test_configuration')) {
 
         if ($error_type !== '') {
             $message = $error_type === 'missing_api_key'
+                /* translators: %s: provider name. */
                 ? sprintf(__('Missing %s API key.', 'cbiastudio-blogflow-ai'), ucfirst($provider))
                 : __('The selected text configuration is not valid.', 'cbiastudio-blogflow-ai');
             $saved = function_exists('cbia_costes_record_usage') ? (bool)cbia_costes_record_usage(0, array(
@@ -844,13 +847,16 @@ if (!function_exists('cbia_run_test_configuration')) {
         }
 
         if ($ok) {
+            /* translators: 1: provider name, 2: model name. */
             $message = sprintf(__('%1$s configured correctly. Model tested: %2$s.', 'cbiastudio-blogflow-ai'), ucfirst($provider), $model_effective);
             $log('TEST text OK: provider=' . $provider . ' model_requested=' . $model . ' model_effective=' . $model_effective . ' HTTP=' . $http_code . ' request_id=' . sanitize_text_field((string)($meta['request_id'] ?? '')) . ' tokens_input=' . (int)($usage['input_tokens'] ?? 0) . ' tokens_output=' . (int)($usage['output_tokens'] ?? 0) . ' cost_status=' . ($is_timeout ? 'unknown' : 'estimated') . ' elapsed_ms=' . $elapsed_ms . ' usage_event_saved=' . ($usage_saved ? 'yes' : 'no') . ' stop_flag_after=' . ($stop_after ? 'enabled' : 'disabled') . ' stop_flag_changed=' . ($changed ? 'yes' : 'no'));
         } else {
             $message = $error_type === 'chat_incomplete'
                 ? __('DeepSeek responded correctly, but the reasoning test did not produce final content. The connection and API key are valid.', 'cbiastudio-blogflow-ai')
                 : ($error_type === 'authentication'
+                /* translators: %s: provider name. */
                 ? sprintf(__('%s rejected the API key.', 'cbiastudio-blogflow-ai'), ucfirst($provider))
+                /* translators: %s: provider name. */
                 : sprintf(__('Could not validate %s.', 'cbiastudio-blogflow-ai'), ucfirst($provider)));
             $log('TEST text failed: provider=' . $provider . ' model=' . $model . ' HTTP=' . $http_code . ' error_type=' . $error_type . ' message=' . $error . ' usage_event_saved=' . ($usage_saved ? 'yes' : 'no') . ' stop_flag_after=' . ($stop_after ? 'enabled' : 'disabled') . ' stop_flag_changed=' . ($changed ? 'yes' : 'no'), 'ERROR');
         }

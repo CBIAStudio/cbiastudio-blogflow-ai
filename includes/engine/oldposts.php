@@ -1495,6 +1495,7 @@ if (!function_exists('cbia_oldposts_run_batch_v3')) {
 
             if ($image_actions_requested && empty($image_preflight['ok'])) {
                 $safe_error = (string)($image_preflight['message'] ?? __('Image generation was blocked by local credential validation.', 'cbiastudio-blogflow-ai'));
+                /* translators: 1: post ID, 2: error message. */
                 cbia_oldposts_log_message(sprintf(__('[BLOCKED] Image actions on post %1$d: %2$s', 'cbiastudio-blogflow-ai'), $pid, $safe_error));
                 $did_fail = true;
                 $did_skip_all = false;

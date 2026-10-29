@@ -1871,6 +1871,8 @@
         function placeAsFirstHeaderAction(btn, container) {
             if (!btn || !container) return false;
             var firstAction = container.querySelector('button, a');
+            // insertBefore() needs a direct child: climb from a nested button or link to the child that contains it.
+            while (firstAction && firstAction.parentNode !== container) firstAction = firstAction.parentNode;
             if (firstAction && firstAction !== btn) {
                 container.insertBefore(btn, firstAction);
                 return true;

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: CBIAStudio BlogFlow with AI 2.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-10-29 11:42+0100\n"
+"POT-Creation-Date: 2026-10-29 17:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,7 +33,7 @@ msgstr ""
 
 #: includes/admin/admin-router.php:179
 #: includes/admin/editorial-upsell-admin.php:36
-#: includes/admin/oldposts-admin.php:37 includes/core/hooks.php:3475
+#: includes/admin/oldposts-admin.php:37 includes/core/hooks.php:3482
 msgid "PRO"
 msgstr ""
 
@@ -45,7 +45,7 @@ msgstr ""
 msgid "Configuration"
 msgstr ""
 
-#: includes/admin/admin-router.php:189 includes/admin/views/blog.php:638
+#: includes/admin/admin-router.php:189 includes/admin/views/blog.php:639
 msgid "Queue and status"
 msgstr ""
 
@@ -53,7 +53,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/admin-router.php:191 includes/admin/views/oldposts.php:740
+#: includes/admin/admin-router.php:191 includes/admin/views/oldposts.php:746
 msgid "Log"
 msgstr ""
 
@@ -111,7 +111,7 @@ msgstr ""
 #: includes/admin/editorial-upsell-admin.php:52
 #: includes/admin/oldposts-admin.php:37 includes/admin/oldposts-admin.php:53
 #: includes/admin/views/config.php:527 includes/admin/views/usage.php:281
-#: includes/core/hooks.php:3483
+#: includes/core/hooks.php:3490
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -150,7 +150,7 @@ msgid "Budget control per job and per month"
 msgstr ""
 
 #: includes/admin/oldposts-admin.php:21 includes/admin/oldposts-admin.php:36
-#: includes/admin/views/oldposts.php:442
+#: includes/admin/views/oldposts.php:448
 msgid "Update older posts"
 msgstr ""
 
@@ -198,21 +198,21 @@ msgid "Could not load Usage."
 msgstr ""
 
 #: includes/admin/views/blog.php:152 includes/admin/views/blog.php:169
-#: includes/core/hooks.php:5408 includes/core/hooks.php:5453
+#: includes/core/hooks.php:5421 includes/core/hooks.php:5466
 #: includes/services/blog-service.php:348
 #: includes/services/blog-service.php:381
 msgid "idle"
 msgstr ""
 
 #: includes/admin/views/blog.php:153 includes/admin/views/blog.php:171
-#: includes/admin/views/blog.php:172 includes/core/hooks.php:5409
-#: includes/core/hooks.php:5456 includes/core/hooks.php:5457
+#: includes/admin/views/blog.php:172 includes/core/hooks.php:5422
+#: includes/core/hooks.php:5469 includes/core/hooks.php:5470
 #: includes/services/blog-service.php:349
 #: includes/services/blog-service.php:384
 msgid "(no records)"
 msgstr ""
 
-#: includes/admin/views/blog.php:165 includes/core/hooks.php:5449
+#: includes/admin/views/blog.php:165 includes/core/hooks.php:5462
 #: includes/services/blog-service.php:377
 #, php-format
 msgid "RUNNING | idx %1$d of %2$d"
@@ -230,646 +230,646 @@ msgstr ""
 msgid "Configuration test finished. Check the log for details."
 msgstr ""
 
-#: includes/admin/views/blog.php:194
+#: includes/admin/views/blog.php:195
 #, php-format
 msgid ""
 "Images: %1$s / %2$s. Local configuration checked; no paid image was "
 "generated."
 msgstr ""
 
-#: includes/admin/views/blog.php:198 includes/engine/oldposts.php:2063
+#: includes/admin/views/blog.php:199 includes/engine/oldposts.php:2064
 #: includes/services/oldposts-service.php:317
 msgid "Stop enabled."
 msgstr ""
 
-#: includes/admin/views/blog.php:200
+#: includes/admin/views/blog.php:201
 msgid "Fill pending executed. Check the log."
 msgstr ""
 
-#: includes/admin/views/blog.php:202
+#: includes/admin/views/blog.php:203
 msgid "Checkpoint cleared and schedule reset."
 msgstr ""
 
-#: includes/admin/views/blog.php:204 includes/admin/views/costs.php:204
-#: includes/engine/oldposts.php:2069 includes/integrations/yoast-legacy.php:560
+#: includes/admin/views/blog.php:205 includes/admin/views/costs.php:204
+#: includes/engine/oldposts.php:2070 includes/integrations/yoast-legacy.php:560
 #: includes/services/oldposts-service.php:323
 msgid "Log cleared."
 msgstr ""
 
-#: includes/admin/views/blog.php:213
+#: includes/admin/views/blog.php:214
 msgid "Blog Operations Center"
 msgstr ""
 
-#: includes/admin/views/blog.php:214
+#: includes/admin/views/blog.php:215
 msgid ""
 "Use this tab to generate by titles, schedule batches, and monitor the queue. "
 "For single-post work, the main flow is in <strong>Posts &gt; Create with AI</"
 "strong>."
 msgstr ""
 
-#: includes/admin/views/blog.php:215
+#: includes/admin/views/blog.php:216
 msgid "Use this tab only for batch execution and queue monitoring."
 msgstr ""
 
-#: includes/admin/views/blog.php:219
+#: includes/admin/views/blog.php:220
 msgid "Generation by titles"
 msgstr ""
 
-#: includes/admin/views/blog.php:227
+#: includes/admin/views/blog.php:228
 msgid "Mode"
 msgstr ""
 
-#: includes/admin/views/blog.php:230
+#: includes/admin/views/blog.php:231
 msgid "Manual"
 msgstr ""
 
-#: includes/admin/views/blog.php:236
+#: includes/admin/views/blog.php:237
 msgid "Manual titles"
 msgstr ""
 
-#: includes/admin/views/blog.php:239
+#: includes/admin/views/blog.php:240
 msgid "One title per line"
 msgstr ""
 
-#: includes/admin/views/blog.php:240
+#: includes/admin/views/blog.php:241
 msgid "Save and then click \"Create Blogs (with resume)\"."
 msgstr ""
 
-#: includes/admin/views/blog.php:242
+#: includes/admin/views/blog.php:243
 msgid "Single title"
 msgstr ""
 
-#: includes/admin/views/blog.php:243
+#: includes/admin/views/blog.php:244
 msgid "Base mode:"
 msgstr ""
 
-#: includes/admin/views/blog.php:243
+#: includes/admin/views/blog.php:244
 msgid ""
 "manual mode accepts one title only. Batch queue and scheduling are available "
 "in Pro."
 msgstr ""
 
-#: includes/admin/views/blog.php:247 includes/admin/views/blog.php:269
-#: includes/admin/views/blog.php:576 includes/admin/views/blog.php:623
+#: includes/admin/views/blog.php:248 includes/admin/views/blog.php:270
+#: includes/admin/views/blog.php:577 includes/admin/views/blog.php:624
 msgid "Save"
 msgstr ""
 
-#: includes/admin/views/blog.php:252
+#: includes/admin/views/blog.php:253
 msgid "CSV URL"
 msgstr ""
 
-#: includes/admin/views/blog.php:257
+#: includes/admin/views/blog.php:258
 msgid "Use a CSV with one title per row (single column)."
 msgstr ""
 
-#: includes/admin/views/blog.php:260
+#: includes/admin/views/blog.php:261
 msgid "Download sample CSV"
 msgstr ""
 
-#: includes/admin/views/blog.php:263
+#: includes/admin/views/blog.php:264
 msgid "How to use CSV"
 msgstr ""
 
-#: includes/admin/views/blog.php:266
+#: includes/admin/views/blog.php:267
 msgid ""
 "Google Drive /file/d/... links are automatically converted to direct "
 "download format."
 msgstr ""
 
-#: includes/admin/views/blog.php:270
+#: includes/admin/views/blog.php:271
 msgid "Test CSV now"
 msgstr ""
 
-#: includes/admin/views/blog.php:277
+#: includes/admin/views/blog.php:278
 msgid "Could not read CSV:"
 msgstr ""
 
-#: includes/admin/views/blog.php:282
+#: includes/admin/views/blog.php:283
 msgid "Detected titles in CSV:"
 msgstr ""
 
-#: includes/admin/views/blog.php:293
+#: includes/admin/views/blog.php:294
 msgid "Showing first titles only."
 msgstr ""
 
-#: includes/admin/views/blog.php:297
+#: includes/admin/views/blog.php:298
 msgid ""
 "No titles found. Check CSV format: first column \"title\", one row per title."
 msgstr ""
 
-#: includes/admin/views/blog.php:305
+#: includes/admin/views/blog.php:306
 msgid "Blog content prompt"
 msgstr ""
 
-#: includes/admin/views/blog.php:308
+#: includes/admin/views/blog.php:309
 msgid ""
 "Editorial prompt optimized for Google Discover and image marker insertion. "
 "You can adjust style, but fixed rules prevent truncation and keep "
 "compatibility."
 msgstr ""
 
-#: includes/admin/views/blog.php:309
+#: includes/admin/views/blog.php:310
 msgid ""
 "Language is automatically applied from the language selector and is not "
 "edited in this prompt."
 msgstr ""
 
-#: includes/admin/views/blog.php:315
+#: includes/admin/views/blog.php:316
 msgid "Recommended prompts"
 msgstr ""
 
-#: includes/admin/views/blog.php:317
+#: includes/admin/views/blog.php:318
 msgid ""
 "Structured profiles for the normal workflow. Best balance between quality, "
 "stability and SEO control."
 msgstr ""
 
-#: includes/admin/views/blog.php:323
+#: includes/admin/views/blog.php:324
 msgid "Advanced / Legacy"
 msgstr ""
 
-#: includes/admin/views/blog.php:325
+#: includes/admin/views/blog.php:326
 msgid ""
 "Full manual control of the historical prompt. Use only when you need to "
 "override the protected recommended flow."
 msgstr ""
 
-#: includes/admin/views/blog.php:334
+#: includes/admin/views/blog.php:335
 msgid ""
 "This site is still using the historical recommended block. Saving this panel "
 "will migrate recommended mode to profile-based prompts while keeping the "
 "current runtime safe."
 msgstr ""
 
-#: includes/admin/views/blog.php:345 includes/admin/views/blog.php:1112
+#: includes/admin/views/blog.php:346 includes/admin/views/blog.php:1113
 msgid "FAQ On"
 msgstr ""
 
-#: includes/admin/views/blog.php:345 includes/admin/views/blog.php:1113
+#: includes/admin/views/blog.php:346 includes/admin/views/blog.php:1114
 msgid "FAQ Off"
 msgstr ""
 
-#: includes/admin/views/blog.php:346 includes/admin/views/blog.php:1114
+#: includes/admin/views/blog.php:347 includes/admin/views/blog.php:1115
 msgid "Examples On"
 msgstr ""
 
-#: includes/admin/views/blog.php:346 includes/admin/views/blog.php:1115
+#: includes/admin/views/blog.php:347 includes/admin/views/blog.php:1116
 msgid "Examples Off"
-msgstr ""
-
-#: includes/admin/views/blog.php:349 includes/admin/views/blog.php:397
-#: includes/admin/views/blog.php:1117
-msgid "Soft"
 msgstr ""
 
 #: includes/admin/views/blog.php:350 includes/admin/views/blog.php:398
 #: includes/admin/views/blog.php:1118
-msgid "Balanced"
+msgid "Soft"
 msgstr ""
 
 #: includes/admin/views/blog.php:351 includes/admin/views/blog.php:399
 #: includes/admin/views/blog.php:1119
+msgid "Balanced"
+msgstr ""
+
+#: includes/admin/views/blog.php:352 includes/admin/views/blog.php:400
+#: includes/admin/views/blog.php:1120
 msgid "Strong"
 msgstr ""
 
-#: includes/admin/views/blog.php:356
+#: includes/admin/views/blog.php:357
 #, php-format
 msgid "Preset: %1$s | %2$s | Intent %3$s"
 msgstr ""
 
-#: includes/admin/views/blog.php:369
+#: includes/admin/views/blog.php:370
 msgid "Loading profile preset status..."
 msgstr ""
 
-#: includes/admin/views/blog.php:370
+#: includes/admin/views/blog.php:371
 msgid "Use recommended preset"
 msgstr ""
 
-#: includes/admin/views/blog.php:378
+#: includes/admin/views/blog.php:379
 msgid "Text + FAQ"
 msgstr ""
 
-#: includes/admin/views/blog.php:379
+#: includes/admin/views/blog.php:380
 msgid "Keeps the FAQ block in the generated article."
 msgstr ""
 
-#: includes/admin/views/blog.php:386
+#: includes/admin/views/blog.php:387
 msgid "Practical examples"
 msgstr ""
 
-#: includes/admin/views/blog.php:387
+#: includes/admin/views/blog.php:388
 msgid "Adds scenarios, examples and practical angles when useful."
 msgstr ""
 
-#: includes/admin/views/blog.php:393
+#: includes/admin/views/blog.php:394
 msgid "Search intent strength"
 msgstr ""
 
-#: includes/admin/views/blog.php:394
+#: includes/admin/views/blog.php:395
 msgid ""
 "Controls how strongly the prompt prioritizes direct search answers vs "
 "editorial flow."
 msgstr ""
 
-#: includes/admin/views/blog.php:407
+#: includes/admin/views/blog.php:408
 msgid "Editable prompt block"
 msgstr ""
 
-#: includes/admin/views/blog.php:408
+#: includes/admin/views/blog.php:409
 msgid "Expand to review and edit the exact editorial block sent to the model."
 msgstr ""
 
-#: includes/admin/views/blog.php:415
+#: includes/admin/views/blog.php:416
 msgid ""
 "This is the editorial block sent inside the protected prompt template. You "
 "can adjust it without touching the fixed rules, HTML safeguards or image "
 "marker format."
 msgstr ""
 
-#: includes/admin/views/blog.php:417
+#: includes/admin/views/blog.php:418
 msgid "Reset to selected profile"
 msgstr ""
 
-#: includes/admin/views/blog.php:419
+#: includes/admin/views/blog.php:420
 msgid "The generated editorial block will appear here."
 msgstr ""
 
-#: includes/admin/views/blog.php:424
+#: includes/admin/views/blog.php:425
 msgid ""
 "Warning: legacy mode lets you replace the full prompt and can break "
 "structure, language or image markers if edited carelessly."
 msgstr ""
 
-#: includes/admin/views/blog.php:425
+#: includes/admin/views/blog.php:426
 msgid "Full legacy prompt"
 msgstr ""
 
-#: includes/admin/views/blog.php:426
+#: includes/admin/views/blog.php:427
 msgid "Advanced mode: uses the full historical prompt for compatibility."
 msgstr ""
 
-#: includes/admin/views/blog.php:430
+#: includes/admin/views/blog.php:431
 msgid "Save prompt settings"
 msgstr ""
 
-#: includes/admin/views/blog.php:441 includes/admin/views/config.php:471
+#: includes/admin/views/blog.php:442 includes/admin/views/config.php:471
 msgid "Close"
 msgstr ""
 
-#: includes/admin/views/blog.php:442
+#: includes/admin/views/blog.php:443
 msgid "CSV usage guide"
 msgstr ""
 
-#: includes/admin/views/blog.php:444
+#: includes/admin/views/blog.php:445
 msgid "Download the sample CSV and keep the first header as: title"
 msgstr ""
 
-#: includes/admin/views/blog.php:445
+#: includes/admin/views/blog.php:446
 msgid "Add one post title per row in the first column."
 msgstr ""
 
-#: includes/admin/views/blog.php:446
+#: includes/admin/views/blog.php:447
 msgid ""
 "Upload the CSV to a public URL (Google Drive, Dropbox, your site, etc.)."
 msgstr ""
 
-#: includes/admin/views/blog.php:447
+#: includes/admin/views/blog.php:448
 msgid "Paste a direct-download URL in CSV URL (not a preview page)."
 msgstr ""
 
-#: includes/admin/views/blog.php:449
+#: includes/admin/views/blog.php:450
 msgid "Google Drive direct URL"
 msgstr ""
 
-#: includes/admin/views/blog.php:451
+#: includes/admin/views/blog.php:452
 msgid ""
 "If your link looks like /file/d/FILE_ID/view, convert it to the direct URL "
 "format above."
 msgstr ""
 
-#: includes/admin/views/blog.php:468
+#: includes/admin/views/blog.php:469
 msgid "Editorial configuration and scheduling"
 msgstr ""
 
-#: includes/admin/views/blog.php:468
+#: includes/admin/views/blog.php:469
 msgid "Editorial configuration"
 msgstr ""
 
-#: includes/admin/views/blog.php:498
+#: includes/admin/views/blog.php:499
 msgid "Post language"
 msgstr ""
 
-#: includes/admin/views/blog.php:502 includes/core/hooks.php:3012
+#: includes/admin/views/blog.php:503 includes/core/hooks.php:3019
 msgid "Spanish"
 msgstr ""
 
-#: includes/admin/views/blog.php:503 includes/core/hooks.php:3013
+#: includes/admin/views/blog.php:504 includes/core/hooks.php:3020
 msgid "Portuguese"
 msgstr ""
 
-#: includes/admin/views/blog.php:504 includes/core/hooks.php:3014
+#: includes/admin/views/blog.php:505 includes/core/hooks.php:3021
 msgid "English"
 msgstr ""
 
-#: includes/admin/views/blog.php:505 includes/core/hooks.php:3015
+#: includes/admin/views/blog.php:506 includes/core/hooks.php:3022
 msgid "French"
 msgstr ""
 
-#: includes/admin/views/blog.php:506 includes/core/hooks.php:3016
+#: includes/admin/views/blog.php:507 includes/core/hooks.php:3023
 msgid "Italian"
 msgstr ""
 
-#: includes/admin/views/blog.php:507 includes/core/hooks.php:3017
+#: includes/admin/views/blog.php:508 includes/core/hooks.php:3024
 msgid "German"
 msgstr ""
 
-#: includes/admin/views/blog.php:508 includes/core/hooks.php:3018
+#: includes/admin/views/blog.php:509 includes/core/hooks.php:3025
 msgid "Dutch"
 msgstr ""
 
-#: includes/admin/views/blog.php:509 includes/core/hooks.php:3019
+#: includes/admin/views/blog.php:510 includes/core/hooks.php:3026
 msgid "Swedish"
 msgstr ""
 
-#: includes/admin/views/blog.php:510 includes/core/hooks.php:3020
+#: includes/admin/views/blog.php:511 includes/core/hooks.php:3027
 msgid "Danish"
 msgstr ""
 
-#: includes/admin/views/blog.php:511 includes/core/hooks.php:3021
+#: includes/admin/views/blog.php:512 includes/core/hooks.php:3028
 msgid "Norwegian"
 msgstr ""
 
-#: includes/admin/views/blog.php:512 includes/core/hooks.php:3022
+#: includes/admin/views/blog.php:513 includes/core/hooks.php:3029
 msgid "Finnish"
 msgstr ""
 
-#: includes/admin/views/blog.php:513 includes/core/hooks.php:3023
+#: includes/admin/views/blog.php:514 includes/core/hooks.php:3030
 msgid "Polish"
 msgstr ""
 
-#: includes/admin/views/blog.php:514 includes/core/hooks.php:3024
+#: includes/admin/views/blog.php:515 includes/core/hooks.php:3031
 msgid "Czech"
 msgstr ""
 
-#: includes/admin/views/blog.php:515 includes/core/hooks.php:3025
+#: includes/admin/views/blog.php:516 includes/core/hooks.php:3032
 msgid "Slovak"
 msgstr ""
 
-#: includes/admin/views/blog.php:516 includes/core/hooks.php:3026
+#: includes/admin/views/blog.php:517 includes/core/hooks.php:3033
 msgid "Hungarian"
 msgstr ""
 
-#: includes/admin/views/blog.php:517 includes/core/hooks.php:3027
+#: includes/admin/views/blog.php:518 includes/core/hooks.php:3034
 msgid "Romanian"
 msgstr ""
 
-#: includes/admin/views/blog.php:518 includes/core/hooks.php:3028
+#: includes/admin/views/blog.php:519 includes/core/hooks.php:3035
 msgid "Bulgarian"
 msgstr ""
 
-#: includes/admin/views/blog.php:519 includes/core/hooks.php:3029
+#: includes/admin/views/blog.php:520 includes/core/hooks.php:3036
 msgid "Greek"
 msgstr ""
 
-#: includes/admin/views/blog.php:520 includes/core/hooks.php:3030
+#: includes/admin/views/blog.php:521 includes/core/hooks.php:3037
 msgid "Croatian"
 msgstr ""
 
-#: includes/admin/views/blog.php:521 includes/core/hooks.php:3031
+#: includes/admin/views/blog.php:522 includes/core/hooks.php:3038
 msgid "Slovenian"
 msgstr ""
 
-#: includes/admin/views/blog.php:522 includes/core/hooks.php:3032
+#: includes/admin/views/blog.php:523 includes/core/hooks.php:3039
 msgid "Estonian"
 msgstr ""
 
-#: includes/admin/views/blog.php:523 includes/core/hooks.php:3033
+#: includes/admin/views/blog.php:524 includes/core/hooks.php:3040
 msgid "Latvian"
 msgstr ""
 
-#: includes/admin/views/blog.php:524 includes/core/hooks.php:3034
+#: includes/admin/views/blog.php:525 includes/core/hooks.php:3041
 msgid "Lithuanian"
 msgstr ""
 
-#: includes/admin/views/blog.php:525 includes/core/hooks.php:3035
+#: includes/admin/views/blog.php:526 includes/core/hooks.php:3042
 msgid "Irish"
 msgstr ""
 
-#: includes/admin/views/blog.php:526 includes/core/hooks.php:3036
+#: includes/admin/views/blog.php:527 includes/core/hooks.php:3043
 msgid "Maltese"
 msgstr ""
 
-#: includes/admin/views/blog.php:527 includes/core/hooks.php:3037
+#: includes/admin/views/blog.php:528 includes/core/hooks.php:3044
 msgid "Romansh"
 msgstr ""
 
-#: includes/admin/views/blog.php:551
+#: includes/admin/views/blog.php:552
 msgid ""
 "Used for {POST_LANGUAGE} and to normalize the \"Frequently asked questions\" "
 "heading."
 msgstr ""
 
-#: includes/admin/views/blog.php:555
+#: includes/admin/views/blog.php:556
 msgid "Default category"
 msgstr ""
 
-#: includes/admin/views/blog.php:561
+#: includes/admin/views/blog.php:562
 msgid "Rules: keywords -> categories"
 msgstr ""
 
-#: includes/admin/views/blog.php:564
+#: includes/admin/views/blog.php:565
 msgid ""
 "Line format: <code>Category: kw1, kw2, kw3</code>. Title relevance has the "
 "strongest weight; line order resolves categories with comparable scores."
 msgstr ""
 
-#: includes/admin/views/blog.php:568
+#: includes/admin/views/blog.php:569
 msgid "Allowed tags"
 msgstr ""
 
-#: includes/admin/views/blog.php:571
+#: includes/admin/views/blog.php:572
 msgid ""
 "Comma-separated. The engine can only use tags from this list (max 7 per "
 "post)."
 msgstr ""
 
-#: includes/admin/views/blog.php:581
+#: includes/admin/views/blog.php:582
 msgid "Scheduling"
 msgstr ""
 
-#: includes/admin/views/blog.php:588
+#: includes/admin/views/blog.php:589
 msgid "First date/time"
 msgstr ""
 
-#: includes/admin/views/blog.php:591
+#: includes/admin/views/blog.php:592
 msgid ""
 "If left empty, generation starts immediately. If you set a date/time, the "
 "first post is scheduled and the next ones follow the interval."
 msgstr ""
 
-#: includes/admin/views/blog.php:592
+#: includes/admin/views/blog.php:593
 msgid ""
 "Past dates are allowed: WordPress will publish immediately using the "
 "selected historical date."
 msgstr ""
 
-#: includes/admin/views/blog.php:596
+#: includes/admin/views/blog.php:597
 msgid "Interval between publications (days)"
 msgstr ""
 
-#: includes/admin/views/blog.php:602
+#: includes/admin/views/blog.php:603
 msgid "Posts per background chunk"
 msgstr ""
 
-#: includes/admin/views/blog.php:609
+#: includes/admin/views/blog.php:610
 msgid ""
 "Controls how many posts are generated before the checkpoint resumes. Higher "
 "values reduce resumes but increase timeout risk; use 1 on shared hosting and "
 "2-3 on stable servers."
 msgstr ""
 
-#: includes/admin/views/blog.php:614
+#: includes/admin/views/blog.php:615
 msgid "CRON: fill pending"
 msgstr ""
 
-#: includes/admin/views/blog.php:617
+#: includes/admin/views/blog.php:618
 msgid "Enable CRON for pending images"
 msgstr ""
 
-#: includes/admin/views/blog.php:617
+#: includes/admin/views/blog.php:618
 msgid "Runs hourly pending-image filling."
 msgstr ""
 
-#: includes/admin/views/blog.php:628
+#: includes/admin/views/blog.php:629
 msgid "Scheduling and queue checkpoint"
 msgstr ""
 
-#: includes/admin/views/blog.php:628
+#: includes/admin/views/blog.php:629
 msgid ""
 "Automatic scheduling, interval chaining and checkpoint status are available "
 "in Pro only."
 msgstr ""
 
-#: includes/admin/views/blog.php:639
+#: includes/admin/views/blog.php:640
 msgid ""
 "Use this block to control batch execution, checkpoint state, and process log."
 msgstr ""
 
-#: includes/admin/views/blog.php:640
+#: includes/admin/views/blog.php:641
 msgid ""
 "This is the operations center to generate, stop, resume, and review batch "
 "status."
 msgstr ""
 
-#: includes/admin/views/blog.php:645
+#: includes/admin/views/blog.php:646
 msgid "Checkpoint status"
 msgstr ""
 
-#: includes/admin/views/blog.php:647
+#: includes/admin/views/blog.php:648
 msgid "Last scheduled/published:"
 msgstr ""
 
-#: includes/admin/views/blog.php:651
+#: includes/admin/views/blog.php:652
 msgid "Recent results"
 msgstr ""
 
-#: includes/admin/views/blog.php:652
+#: includes/admin/views/blog.php:653
 msgid "Latest posts"
 msgstr ""
 
-#: includes/admin/views/blog.php:661 includes/admin/views/oldposts.php:214
+#: includes/admin/views/blog.php:662 includes/admin/views/oldposts.php:218
 msgid "(Untitled)"
 msgstr ""
 
-#: includes/admin/views/blog.php:679
+#: includes/admin/views/blog.php:680
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/views/blog.php:682
+#: includes/admin/views/blog.php:683
 msgid "View"
 msgstr ""
 
-#: includes/admin/views/blog.php:689
+#: includes/admin/views/blog.php:690
 msgid "There are no recent posts to display yet."
 msgstr ""
 
-#: includes/admin/views/blog.php:698
+#: includes/admin/views/blog.php:699
 msgid "Batch actions"
 msgstr ""
 
-#: includes/admin/views/blog.php:706
+#: includes/admin/views/blog.php:707
 msgid "Test configuration"
 msgstr ""
 
-#: includes/admin/views/blog.php:709
+#: includes/admin/views/blog.php:710
 msgid "Tests the saved configuration."
 msgstr ""
 
-#: includes/admin/views/blog.php:714
+#: includes/admin/views/blog.php:715
 msgid "Advanced thinking test"
 msgstr ""
 
-#: includes/admin/views/blog.php:717
+#: includes/admin/views/blog.php:718
 msgid ""
 "Optional: tests the saved DeepSeek thinking mode and may consume more tokens."
 msgstr ""
 
-#: includes/admin/views/blog.php:722
+#: includes/admin/views/blog.php:723
 msgid "Run batch (with resume)"
 msgstr ""
 
-#: includes/admin/views/blog.php:724
+#: includes/admin/views/blog.php:725
 msgid "Stop (STOP)"
 msgstr ""
 
-#: includes/admin/views/blog.php:725
+#: includes/admin/views/blog.php:726
 msgid "Fill pending"
 msgstr ""
 
-#: includes/admin/views/blog.php:727
+#: includes/admin/views/blog.php:728
 msgid "Clear checkpoint"
 msgstr ""
 
-#: includes/admin/views/blog.php:729 includes/admin/views/costs.php:560
-#: includes/admin/views/oldposts.php:635
+#: includes/admin/views/blog.php:730 includes/admin/views/costs.php:560
+#: includes/admin/views/oldposts.php:641
 msgid "Clear log"
 msgstr ""
 
-#: includes/admin/views/blog.php:735
+#: includes/admin/views/blog.php:736
 msgid "Operational log"
 msgstr ""
 
-#: includes/admin/views/blog.php:1014
+#: includes/admin/views/blog.php:1015
 msgid ""
 "The selected first publication date is in the past. The post will be "
 "published immediately but keep that historical date. Continue?"
 msgstr ""
 
-#: includes/admin/views/blog.php:1020
+#: includes/admin/views/blog.php:1021
 msgid "Starting..."
 msgstr ""
 
-#: includes/admin/views/blog.php:1029
+#: includes/admin/views/blog.php:1030
 msgid "Running (check log)..."
 msgstr ""
 
-#: includes/admin/views/blog.php:1045
+#: includes/admin/views/blog.php:1046
 msgid "network error or invalid response."
 msgstr ""
 
-#: includes/admin/views/blog.php:1116
+#: includes/admin/views/blog.php:1117
 msgid "Intent"
 msgstr ""
 
-#: includes/admin/views/blog.php:1120
+#: includes/admin/views/blog.php:1121
 msgid "Recommended preset"
 msgstr ""
 
-#: includes/admin/views/blog.php:1121
+#: includes/admin/views/blog.php:1122
 msgid "Preset active. You can still customize the options below."
 msgstr ""
 
-#: includes/admin/views/blog.php:1122
+#: includes/admin/views/blog.php:1123
 msgid ""
 "Customized options active. Prompt profile stays selected, but your overrides "
 "are being used."
@@ -890,28 +890,28 @@ msgstr ""
 #: includes/admin/views/config.php:138 includes/admin/views/config.php:139
 #: includes/admin/views/config.php:173 includes/admin/views/usage.php:193
 #: includes/admin/views/usage.php:315 includes/admin/views/usage.php:359
-#: includes/admin/views/usage.php:366 includes/core/hooks.php:611
-#: includes/core/hooks.php:1027 includes/core/hooks.php:2032
+#: includes/admin/views/usage.php:366 includes/core/hooks.php:613
+#: includes/core/hooks.php:1031 includes/core/hooks.php:2039
 msgid "Text"
 msgstr ""
 
-#: includes/admin/views/config.php:142 includes/core/hooks.php:3953
+#: includes/admin/views/config.php:142 includes/core/hooks.php:3960
 msgid "Not configured"
 msgstr ""
 
-#: includes/admin/views/config.php:143 includes/core/hooks.php:3954
+#: includes/admin/views/config.php:143 includes/core/hooks.php:3961
 msgid "Connection not checked"
 msgstr ""
 
-#: includes/admin/views/config.php:144 includes/core/hooks.php:3955
+#: includes/admin/views/config.php:144 includes/core/hooks.php:3962
 msgid "Connection verified"
 msgstr ""
 
-#: includes/admin/views/config.php:145 includes/core/hooks.php:3956
+#: includes/admin/views/config.php:145 includes/core/hooks.php:3963
 msgid "Key rejected"
 msgstr ""
 
-#: includes/admin/views/config.php:146 includes/core/hooks.php:3957
+#: includes/admin/views/config.php:146 includes/core/hooks.php:3964
 msgid "Provider URL must be corrected"
 msgstr ""
 
@@ -941,11 +941,11 @@ msgstr ""
 msgid "In use for images"
 msgstr ""
 
-#: includes/admin/views/config.php:168 includes/core/hooks.php:3974
+#: includes/admin/views/config.php:168 includes/core/hooks.php:3984
 msgid "Enter a new key to replace the current one"
 msgstr ""
 
-#: includes/admin/views/config.php:168 includes/core/hooks.php:3974
+#: includes/admin/views/config.php:168 includes/core/hooks.php:3984
 #, php-format
 msgid "Enter your %s API key"
 msgstr ""
@@ -957,12 +957,12 @@ msgid ""
 "settings will be preserved."
 msgstr ""
 
-#: includes/admin/views/config.php:178 includes/core/hooks.php:3972
+#: includes/admin/views/config.php:178 includes/core/hooks.php:3981
 msgid "Update key"
 msgstr ""
 
 #: includes/admin/views/config.php:178 includes/admin/views/config.php:184
-#: includes/core/hooks.php:3972
+#: includes/core/hooks.php:3981
 msgid "Connect"
 msgstr ""
 
@@ -979,7 +979,7 @@ msgstr ""
 msgid "Save new key"
 msgstr ""
 
-#: includes/admin/views/config.php:186 includes/core/hooks.php:3629
+#: includes/admin/views/config.php:186 includes/core/hooks.php:3636
 msgid "Test connection"
 msgstr ""
 
@@ -987,20 +987,20 @@ msgstr ""
 msgid "Get API key"
 msgstr ""
 
-#: includes/admin/views/config.php:188 includes/core/hooks.php:3973
+#: includes/admin/views/config.php:188 includes/core/hooks.php:3982
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/views/config.php:190 includes/core/hooks.php:4549
+#: includes/admin/views/config.php:190 includes/core/hooks.php:4562
 msgid "Technical details"
 msgstr ""
 
-#: includes/admin/views/config.php:192 includes/core/hooks.php:3969
+#: includes/admin/views/config.php:192 includes/core/hooks.php:3977
 #, php-format
 msgid "Last successful check: %s"
 msgstr ""
 
-#: includes/admin/views/config.php:194 includes/core/hooks.php:3971
+#: includes/admin/views/config.php:194 includes/core/hooks.php:3980
 #, php-format
 msgid "Models returned by the provider: %d"
 msgstr ""
@@ -1077,8 +1077,8 @@ msgstr ""
 msgid "Model (image)"
 msgstr ""
 
-#: includes/admin/views/config.php:375 includes/admin/views/oldposts.php:436
-#: includes/admin/views/oldposts.php:589 includes/admin/views/oldposts.php:592
+#: includes/admin/views/config.php:375 includes/admin/views/oldposts.php:442
+#: includes/admin/views/oldposts.php:595 includes/admin/views/oldposts.php:598
 msgid "Not available"
 msgstr ""
 
@@ -1093,7 +1093,7 @@ msgid "Low"
 msgstr ""
 
 #: includes/admin/views/config.php:389 includes/admin/views/usage.php:172
-#: includes/admin/views/usage.php:320 includes/core/hooks.php:3469
+#: includes/admin/views/usage.php:320 includes/core/hooks.php:3476
 msgid "Medium"
 msgstr ""
 
@@ -1740,580 +1740,580 @@ msgid ""
 "troubleshooting."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:387
+#: includes/admin/views/oldposts.php:393
 msgid "active"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:388
+#: includes/admin/views/oldposts.php:394
 msgid "(no models)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:389
+#: includes/admin/views/oldposts.php:395
 msgid "selected"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:390
+#: includes/admin/views/oldposts.php:396
 msgid "text"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:391
+#: includes/admin/views/oldposts.php:397
 msgid "image"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:392
+#: includes/admin/views/oldposts.php:398
 msgid "Missing API key for:"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:393
+#: includes/admin/views/oldposts.php:399
 msgid "Run batch is blocked until it is configured in Settings."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:394
+#: includes/admin/views/oldposts.php:400
 msgid "There is a provider without an API key:"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:395
+#: includes/admin/views/oldposts.php:401
 msgid "It does not block execution unless you enable actions that need it."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:396
+#: includes/admin/views/oldposts.php:402
 msgid "Summary:"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:397
+#: includes/admin/views/oldposts.php:403
 msgid "all posts"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:398
+#: includes/admin/views/oldposts.php:404
 msgid "IDs:"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:399
+#: includes/admin/views/oldposts.php:405
 msgid "category #"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:400
+#: includes/admin/views/oldposts.php:406
 msgid "author #"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:401
+#: includes/admin/views/oldposts.php:407
 msgid "DRY RUN"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:402
+#: includes/admin/views/oldposts.php:408
 msgid "template="
 msgstr ""
 
-#: includes/admin/views/oldposts.php:403
+#: includes/admin/views/oldposts.php:409
 msgid "text="
 msgstr ""
 
-#: includes/admin/views/oldposts.php:404
+#: includes/admin/views/oldposts.php:410
 msgid "image="
 msgstr ""
 
-#: includes/admin/views/oldposts.php:405
+#: includes/admin/views/oldposts.php:411
 msgid "no AI actions"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:406 includes/admin/views/oldposts.php:720
+#: includes/admin/views/oldposts.php:412 includes/admin/views/oldposts.php:726
 msgid "AI content"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:407
+#: includes/admin/views/oldposts.php:413
 msgid "AI content (no images)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:408 includes/admin/views/oldposts.php:725
+#: includes/admin/views/oldposts.php:414 includes/admin/views/oldposts.php:731
 msgid "AI title"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:409
+#: includes/admin/views/oldposts.php:415
 msgid "image reset"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:410
+#: includes/admin/views/oldposts.php:416
 msgid "content images only"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:411
+#: includes/admin/views/oldposts.php:417
 msgid "featured image only"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:412
+#: includes/admin/views/oldposts.php:418
 msgid "AI actions that may consume credits will run. Continue?"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:413
+#: includes/admin/views/oldposts.php:419
 msgid "Non-JSON response from AJAX"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:414
+#: includes/admin/views/oldposts.php:420
 msgid "AJAX timeout"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:415
+#: includes/admin/views/oldposts.php:421
 msgid "Preparing queue..."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:416
+#: includes/admin/views/oldposts.php:422
 msgid "There are no posts matching the current conditions."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:417
+#: includes/admin/views/oldposts.php:423
 msgid ""
 "Background queue created. Processing will continue even if you leave this "
 "tab."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:418
+#: includes/admin/views/oldposts.php:424
 msgid ""
 "Background batch running. Processed {processed}/{total} | ok={ok} | "
 "skip={skipped} | fail={fail}"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:419
+#: includes/admin/views/oldposts.php:425
 msgid ""
 "Background queue waiting to continue. Processed {processed}/{total} | "
 "ok={ok} | skip={skipped} | fail={fail}"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:420
+#: includes/admin/views/oldposts.php:426
 msgid ""
 "Batch completed. Processed={processed} | ok={ok} | skip={skipped} | "
 "fail={fail}"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:421
+#: includes/admin/views/oldposts.php:427
 msgid ""
 "Batch stopped. Processed={processed} | ok={ok} | skip={skipped} | fail={fail}"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:422
+#: includes/admin/views/oldposts.php:428
 msgid "Background batch error: {message}"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:423
+#: includes/admin/views/oldposts.php:429
 msgid "Stop requested. The current chunk will finish and the queue will stop."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:424
+#: includes/admin/views/oldposts.php:430
 msgid ""
 "There is already a background batch running. This tab has been reattached to "
 "it."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:425
+#: includes/admin/views/oldposts.php:431
 msgid "Unknown error"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:426
+#: includes/admin/views/oldposts.php:432
 msgid "Descending order (newest first)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:427
+#: includes/admin/views/oldposts.php:433
 msgid "Ascending order (oldest first)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:428 includes/admin/views/oldposts.php:582
+#: includes/admin/views/oldposts.php:434 includes/admin/views/oldposts.php:588
 msgid "No featured image"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:429 includes/admin/views/oldposts.php:607
+#: includes/admin/views/oldposts.php:435 includes/admin/views/oldposts.php:613
 msgid "featured"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:430 includes/admin/views/oldposts.php:607
+#: includes/admin/views/oldposts.php:436 includes/admin/views/oldposts.php:613
 msgid "no featured"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:431 includes/admin/views/oldposts.php:615
+#: includes/admin/views/oldposts.php:437 includes/admin/views/oldposts.php:621
 msgid "no internals"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:432
+#: includes/admin/views/oldposts.php:438
 msgid "{count} internal"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:433
+#: includes/admin/views/oldposts.php:439
 msgid "{count} internals"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:434 includes/admin/views/oldposts.php:589
+#: includes/admin/views/oldposts.php:440 includes/admin/views/oldposts.php:595
 msgid "SEO score"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:435 includes/admin/views/oldposts.php:592
+#: includes/admin/views/oldposts.php:441 includes/admin/views/oldposts.php:598
 msgid "Readability score"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:444
+#: includes/admin/views/oldposts.php:450
 msgid "Visual execution"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:445
+#: includes/admin/views/oldposts.php:451
 msgid ""
 "Select posts in cards, configure template/models and run only what you need."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:467
+#: includes/admin/views/oldposts.php:473
 msgid "Batch size"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:470
+#: includes/admin/views/oldposts.php:476
 msgid "Internal images (content, max 3)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:474
+#: includes/admin/views/oldposts.php:480
 msgid "No date filter"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:475
+#: includes/admin/views/oldposts.php:481
 msgid "Older than"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:477 includes/admin/views/usage.php:186
+#: includes/admin/views/oldposts.php:483 includes/admin/views/usage.php:186
 msgid "days"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:479
+#: includes/admin/views/oldposts.php:485
 msgid "Date range"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:488
+#: includes/admin/views/oldposts.php:494
 msgid "Search by title or ID..."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:489
+#: includes/admin/views/oldposts.php:495
 msgid "Filter by status"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:490
+#: includes/admin/views/oldposts.php:496
 msgid "All statuses"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:491
+#: includes/admin/views/oldposts.php:497
 msgid "Published"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:492
+#: includes/admin/views/oldposts.php:498
 msgid "Scheduled"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:493
+#: includes/admin/views/oldposts.php:499
 msgid "Drafts"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:494
+#: includes/admin/views/oldposts.php:500
 msgid "Pending"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:495
+#: includes/admin/views/oldposts.php:501
 msgid "Private"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:497
+#: includes/admin/views/oldposts.php:503
 msgid "Filter by category"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:498
+#: includes/admin/views/oldposts.php:504
 msgid "All categories"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:503
+#: includes/admin/views/oldposts.php:509
 msgid "Filter by author"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:504
+#: includes/admin/views/oldposts.php:510
 msgid "All authors"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:510
+#: includes/admin/views/oldposts.php:516
 msgid "Sort by"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:511 includes/admin/views/usage.php:235
+#: includes/admin/views/oldposts.php:517 includes/admin/views/usage.php:235
 #: includes/admin/views/usage.php:372
 msgid "Date"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:512 includes/core/hooks.php:3461
+#: includes/admin/views/oldposts.php:518 includes/core/hooks.php:3468
 msgid "Title"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:515
+#: includes/admin/views/oldposts.php:521
 msgid "Descending order (latest first)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:517
+#: includes/admin/views/oldposts.php:523
 msgid "Filter"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:521
+#: includes/admin/views/oldposts.php:527
 msgid "Select visible"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:522
+#: includes/admin/views/oldposts.php:528
 msgid "Clear selection"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:523
+#: includes/admin/views/oldposts.php:529
 msgid "0 selected"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:530
+#: includes/admin/views/oldposts.php:536
 msgid ""
 "Sort by date/title/ID with the asc/desc arrow and combine visual filters by "
 "status, category and author. Internal images do not filter cards: they only "
 "define how many internal images will be generated when you run the batch."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:534
+#: includes/admin/views/oldposts.php:540
 msgid "Specific IDs (synced with cards):"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:535
+#: includes/admin/views/oldposts.php:541
 msgid "123,456"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:588
+#: includes/admin/views/oldposts.php:594
 msgid "Yoast scores"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:593
+#: includes/admin/views/oldposts.php:599
 msgid "Readability"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:605
+#: includes/admin/views/oldposts.php:611
 msgid "Elementor"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:613
+#: includes/admin/views/oldposts.php:619
 #, php-format
 msgid "%d internal"
 msgid_plural "%d internals"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/views/oldposts.php:625
+#: includes/admin/views/oldposts.php:631
 msgid "No posts to display."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:633
+#: includes/admin/views/oldposts.php:639
 msgid "Run batch"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:634
+#: includes/admin/views/oldposts.php:640
 msgid "Stop"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:641
+#: includes/admin/views/oldposts.php:647
 msgid "Template and models"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:649
+#: includes/admin/views/oldposts.php:655
 msgid "Template"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:651
+#: includes/admin/views/oldposts.php:657
 msgid "Short (~1000)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:652
+#: includes/admin/views/oldposts.php:658
 msgid "Medium (1800-2000)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:653
+#: includes/admin/views/oldposts.php:659
 msgid "Long (2000-2200)"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:660
+#: includes/admin/views/oldposts.php:666
 msgid "AI text"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:665
+#: includes/admin/views/oldposts.php:671
 msgid "Text provider"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:673
+#: includes/admin/views/oldposts.php:679
 msgid "Text model"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:684
+#: includes/admin/views/oldposts.php:690
 msgid "AI image"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:689
+#: includes/admin/views/oldposts.php:695
 msgid "Image provider"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:697
+#: includes/admin/views/oldposts.php:703
 msgid "Image model"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:708
+#: includes/admin/views/oldposts.php:714
 msgid "Missing API key"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:710
+#: includes/admin/views/oldposts.php:716
 msgid "Open settings"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:716
+#: includes/admin/views/oldposts.php:722
 msgid "What to update"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:717
+#: includes/admin/views/oldposts.php:723
 msgid "0 active"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:720
+#: includes/admin/views/oldposts.php:726
 msgid ""
 "Regenerates the article body. It does not recalculate Yoast, categories or "
 "tags unless you enable them separately."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:720
+#: includes/admin/views/oldposts.php:726
 msgid ""
 "Body and structure only. Yoast, categories and tags are handled separately."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:721
+#: includes/admin/views/oldposts.php:727
 msgid "Text without images"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:721
+#: includes/admin/views/oldposts.php:727
 msgid "Regenerates only the text and keeps the current post images."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:721
+#: includes/admin/views/oldposts.php:727
 msgid "Text only, keeps current images."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:722
+#: includes/admin/views/oldposts.php:728
 msgid "Internal images"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:722
+#: includes/admin/views/oldposts.php:728
 msgid "Generates or regenerates only the images inside the content."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:722
+#: includes/admin/views/oldposts.php:728
 msgid "Regenerates internal slots only."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:723
+#: includes/admin/views/oldposts.php:729
 msgid "Featured image"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:723
+#: includes/admin/views/oldposts.php:729
 msgid "Generates or replaces only the featured image for the post."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:723
+#: includes/admin/views/oldposts.php:729
 msgid "Regenerates featured image only."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:724
+#: includes/admin/views/oldposts.php:730
 msgid "Prepare images for regeneration"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:724
+#: includes/admin/views/oldposts.php:730
 msgid ""
 "It does not generate new images by itself. It converts internal markers into "
 "pending images so they can be regenerated in this batch."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:724
+#: includes/admin/views/oldposts.php:730
 msgid "Reopens internal pending images for regeneration."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:725
+#: includes/admin/views/oldposts.php:731
 msgid "Optimizes the SEO title."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:726
+#: includes/admin/views/oldposts.php:732
 msgid "Yoast meta description"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:726
+#: includes/admin/views/oldposts.php:732
 msgid "Description used for the snippet."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:727
+#: includes/admin/views/oldposts.php:733
 msgid "Yoast keyphrase"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:727
+#: includes/admin/views/oldposts.php:733
 msgid "Target keyphrase."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:728
+#: includes/admin/views/oldposts.php:734
 msgid "Yoast title"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:728
+#: includes/admin/views/oldposts.php:734
 msgid "Yoast SEO title."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:729
+#: includes/admin/views/oldposts.php:735
 msgid "Yoast reindex"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:729
+#: includes/admin/views/oldposts.php:735
 msgid ""
 "Asks Yoast to rebuild its indexes and traffic lights after updating the post."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:729
+#: includes/admin/views/oldposts.php:735
 msgid "Reindexes Yoast metadata."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:730
+#: includes/admin/views/oldposts.php:736
 msgid "Categories"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:730
+#: includes/admin/views/oldposts.php:736
 msgid "Recalculates categories."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:731
+#: includes/admin/views/oldposts.php:737
 msgid "Tags"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:731
+#: includes/admin/views/oldposts.php:737
 msgid "Recalculates tags."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:732
+#: includes/admin/views/oldposts.php:738
 msgid "Update note"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:732
+#: includes/admin/views/oldposts.php:738
 msgid "Inserts or refreshes the update note."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:733
+#: includes/admin/views/oldposts.php:739
 msgid "Dry run"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:733
+#: includes/admin/views/oldposts.php:739
 msgid "Simulation only, no changes."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:1113
+#: includes/admin/views/oldposts.php:1119
 msgid "Attention:"
 msgstr ""
 
-#: includes/admin/views/oldposts.php:1114
+#: includes/admin/views/oldposts.php:1120
 msgid "entry selected uses Elementor."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:1115
+#: includes/admin/views/oldposts.php:1121
 msgid "entries selected use Elementor."
 msgstr ""
 
-#: includes/admin/views/oldposts.php:1116
+#: includes/admin/views/oldposts.php:1122
 msgid ""
 "In those cases, Update older posts may regenerate post_content, while the "
 "visible output still comes from the Elementor layout."
@@ -2356,7 +2356,7 @@ msgid "Cost not determined"
 msgstr ""
 
 #: includes/admin/views/usage.php:142 includes/admin/views/usage.php:313
-#: includes/core/hooks.php:3613
+#: includes/core/hooks.php:3620
 msgid "Provider"
 msgstr ""
 
@@ -2476,14 +2476,14 @@ msgid ""
 msgstr ""
 
 #: includes/admin/views/usage.php:176 includes/admin/views/usage.php:321
-#: includes/core/hooks.php:527 includes/core/hooks.php:990
-#: includes/core/hooks.php:1921 includes/core/hooks.php:3570
+#: includes/core/hooks.php:529 includes/core/hooks.php:994
+#: includes/core/hooks.php:1926 includes/core/hooks.php:3577
 msgid "Featured"
 msgstr ""
 
 #: includes/admin/views/usage.php:177 includes/admin/views/usage.php:321
-#: includes/core/hooks.php:530 includes/core/hooks.php:993
-#: includes/core/hooks.php:1924
+#: includes/core/hooks.php:532 includes/core/hooks.php:997
+#: includes/core/hooks.php:1929
 msgid "Internal"
 msgstr ""
 
@@ -2551,14 +2551,14 @@ msgstr ""
 
 #: includes/admin/views/usage.php:194 includes/admin/views/usage.php:315
 #: includes/admin/views/usage.php:359 includes/admin/views/usage.php:366
-#: includes/core/hooks.php:611 includes/core/hooks.php:1027
-#: includes/core/hooks.php:2032
+#: includes/core/hooks.php:613 includes/core/hooks.php:1031
+#: includes/core/hooks.php:2039
 msgid "Image"
 msgstr ""
 
 #: includes/admin/views/usage.php:195 includes/admin/views/usage.php:366
-#: includes/core/hooks.php:611 includes/core/hooks.php:1027
-#: includes/core/hooks.php:2032
+#: includes/core/hooks.php:613 includes/core/hooks.php:1031
+#: includes/core/hooks.php:2039
 msgid "SEO"
 msgstr ""
 
@@ -2724,7 +2724,7 @@ msgid "Selected event"
 msgstr ""
 
 #: includes/admin/views/usage.php:236 includes/admin/views/usage.php:314
-#: includes/admin/views/usage.php:372 includes/core/hooks.php:3621
+#: includes/admin/views/usage.php:372 includes/core/hooks.php:3628
 msgid "Model"
 msgstr ""
 
@@ -2754,13 +2754,13 @@ msgid "Success"
 msgstr ""
 
 #: includes/admin/views/usage.php:243 includes/admin/views/usage.php:323
-#: includes/core/hooks.php:624 includes/core/hooks.php:1073
-#: includes/core/hooks.php:2047
+#: includes/core/hooks.php:626 includes/core/hooks.php:1077
+#: includes/core/hooks.php:2054
 msgid "Error"
 msgstr ""
 
 #: includes/admin/views/usage.php:244 includes/admin/views/usage.php:323
-#: includes/core/hooks.php:1073
+#: includes/core/hooks.php:1077
 msgid "Timeout"
 msgstr ""
 
@@ -3051,384 +3051,384 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
-#: includes/core/hooks.php:307 includes/core/hooks.php:3768
-#: includes/core/hooks.php:3769 includes/core/hooks.php:4231
+#: includes/core/hooks.php:307 includes/core/hooks.php:3775
+#: includes/core/hooks.php:3776 includes/core/hooks.php:4244
 msgid "Unauthorized."
 msgstr ""
 
-#: includes/core/hooks.php:474 includes/core/hooks.php:936
-#: includes/core/hooks.php:1076 includes/core/hooks.php:1983
+#: includes/core/hooks.php:475 includes/core/hooks.php:939
+#: includes/core/hooks.php:1081 includes/core/hooks.php:1989
 #, php-format
 msgid "Post #%d"
 msgstr ""
 
-#: includes/core/hooks.php:480 includes/core/hooks.php:947
-#: includes/core/hooks.php:1988
+#: includes/core/hooks.php:482 includes/core/hooks.php:951
+#: includes/core/hooks.php:1995
 #, php-format
 msgid "User #%d"
 msgstr ""
 
-#: includes/core/hooks.php:624 includes/core/hooks.php:1073
-#: includes/core/hooks.php:2047
+#: includes/core/hooks.php:626 includes/core/hooks.php:1077
+#: includes/core/hooks.php:2054
 msgid "OK"
 msgstr ""
 
-#: includes/core/hooks.php:629 includes/core/hooks.php:1078
-#: includes/core/hooks.php:2052
+#: includes/core/hooks.php:631 includes/core/hooks.php:1083
+#: includes/core/hooks.php:2059
 msgid "Image generation"
 msgstr ""
 
-#: includes/core/hooks.php:630 includes/core/hooks.php:1079
-#: includes/core/hooks.php:2053
+#: includes/core/hooks.php:632 includes/core/hooks.php:1084
+#: includes/core/hooks.php:2060
 msgid "SEO / metadata process"
 msgstr ""
 
-#: includes/core/hooks.php:630 includes/core/hooks.php:1079
-#: includes/core/hooks.php:2053
+#: includes/core/hooks.php:632 includes/core/hooks.php:1084
+#: includes/core/hooks.php:2060
 msgid "Text generation"
 msgstr ""
 
-#: includes/core/hooks.php:1020 includes/core/hooks.php:1076
+#: includes/core/hooks.php:1024 includes/core/hooks.php:1081
 msgid "Unassigned API attempt"
 msgstr ""
 
-#: includes/core/hooks.php:2430 includes/core/hooks.php:3672
-#: includes/core/hooks.php:3852 includes/core/hooks.php:4021
-#: includes/core/hooks.php:4035 includes/core/hooks.php:4052
-#: includes/core/hooks.php:4064 includes/core/hooks.php:4126
-#: includes/core/hooks.php:4416 includes/core/hooks.php:4419
-#: includes/core/hooks.php:4464 includes/core/hooks.php:4467
-#: includes/core/hooks.php:4638 includes/core/hooks.php:4833
-#: includes/core/hooks.php:4994 includes/core/hooks.php:5011
-#: includes/core/hooks.php:5274 includes/core/hooks.php:5297
-#: includes/core/hooks.php:5335 includes/core/hooks.php:5347
-#: includes/core/hooks.php:5374 includes/core/hooks.php:5403
-#: includes/core/hooks.php:5480 includes/core/hooks.php:5690
-#: includes/core/hooks.php:6296 includes/core/hooks.php:6373
-#: includes/core/hooks.php:6436 includes/core/hooks.php:6453
-#: includes/core/hooks.php:6498 includes/core/hooks.php:6540
-#: includes/core/hooks.php:6564 includes/core/hooks.php:6618
-#: includes/core/hooks.php:6664 includes/core/hooks.php:6829
-#: includes/core/hooks.php:6868
+#: includes/core/hooks.php:2437 includes/core/hooks.php:3679
+#: includes/core/hooks.php:3859 includes/core/hooks.php:4032
+#: includes/core/hooks.php:4047 includes/core/hooks.php:4064
+#: includes/core/hooks.php:4077 includes/core/hooks.php:4139
+#: includes/core/hooks.php:4429 includes/core/hooks.php:4432
+#: includes/core/hooks.php:4477 includes/core/hooks.php:4480
+#: includes/core/hooks.php:4651 includes/core/hooks.php:4846
+#: includes/core/hooks.php:5007 includes/core/hooks.php:5024
+#: includes/core/hooks.php:5287 includes/core/hooks.php:5310
+#: includes/core/hooks.php:5348 includes/core/hooks.php:5360
+#: includes/core/hooks.php:5387 includes/core/hooks.php:5416
+#: includes/core/hooks.php:5493 includes/core/hooks.php:5703
+#: includes/core/hooks.php:6309 includes/core/hooks.php:6386
+#: includes/core/hooks.php:6449 includes/core/hooks.php:6466
+#: includes/core/hooks.php:6511 includes/core/hooks.php:6553
+#: includes/core/hooks.php:6577 includes/core/hooks.php:6631
+#: includes/core/hooks.php:6677 includes/core/hooks.php:6842
+#: includes/core/hooks.php:6881
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/core/hooks.php:2486
+#: includes/core/hooks.php:2493
 msgid "Yoast SEO detected and active."
 msgstr ""
 
-#: includes/core/hooks.php:3074 includes/core/hooks.php:3437
+#: includes/core/hooks.php:3081 includes/core/hooks.php:3444
 msgid "Create with AI"
 msgstr ""
 
-#: includes/core/hooks.php:3459
+#: includes/core/hooks.php:3466
 msgid "Generate content with AI and then insert it directly into this post."
 msgstr ""
 
-#: includes/core/hooks.php:3466
+#: includes/core/hooks.php:3473
 msgid "Blog text length"
 msgstr ""
 
-#: includes/core/hooks.php:3468
+#: includes/core/hooks.php:3475
 msgid "Short"
 msgstr ""
 
-#: includes/core/hooks.php:3470
+#: includes/core/hooks.php:3477
 msgid "Long"
 msgstr ""
 
-#: includes/core/hooks.php:3472
+#: includes/core/hooks.php:3479
 msgid "Target words will update based on selected length."
 msgstr ""
 
-#: includes/core/hooks.php:3475
+#: includes/core/hooks.php:3482
 msgid "Number of internal images"
 msgstr ""
 
-#: includes/core/hooks.php:3482 includes/core/hooks.php:4475
+#: includes/core/hooks.php:3489 includes/core/hooks.php:4488
 msgid "Internal images are available in Pro only."
 msgstr ""
 
-#: includes/core/hooks.php:3489
+#: includes/core/hooks.php:3496
 msgid "Article goal"
 msgstr ""
 
-#: includes/core/hooks.php:3493
+#: includes/core/hooks.php:3500
 msgid "Auto by title"
 msgstr ""
 
-#: includes/core/hooks.php:3495
+#: includes/core/hooks.php:3502
 msgid "Discover / Editorial"
 msgstr ""
 
-#: includes/core/hooks.php:3496
+#: includes/core/hooks.php:3503
 msgid "SEO Standard"
 msgstr ""
 
-#: includes/core/hooks.php:3497
+#: includes/core/hooks.php:3504
 msgid "How-to / Practical Guide"
 msgstr ""
 
-#: includes/core/hooks.php:3499
+#: includes/core/hooks.php:3506
 msgid ""
 "Automatically chooses Editorial, SEO Balanced or How-to from each title."
 msgstr ""
 
-#: includes/core/hooks.php:3499
+#: includes/core/hooks.php:3506
 msgid ""
 "Defines the writing objective. Recommended for most posts: SEO Standard."
 msgstr ""
 
-#: includes/core/hooks.php:3506
+#: includes/core/hooks.php:3513
 msgid "Include FAQ"
 msgstr ""
 
-#: includes/core/hooks.php:3507
+#: includes/core/hooks.php:3514
 msgid "Adds a final FAQ block with Q&A."
 msgstr ""
 
-#: includes/core/hooks.php:3516
+#: includes/core/hooks.php:3523
 msgid "Include practical examples"
 msgstr ""
 
-#: includes/core/hooks.php:3517
+#: includes/core/hooks.php:3524
 msgid "Adds realistic scenarios and actionable examples."
 msgstr ""
 
-#: includes/core/hooks.php:3522
+#: includes/core/hooks.php:3529
 msgid "Language"
 msgstr ""
 
-#: includes/core/hooks.php:3530
+#: includes/core/hooks.php:3537
 msgid "Internal images style"
 msgstr ""
 
-#: includes/core/hooks.php:3537
+#: includes/core/hooks.php:3544
 msgid "Temperature (global)"
 msgstr ""
 
-#: includes/core/hooks.php:3539
+#: includes/core/hooks.php:3546
 msgid ""
 "Applied to this generation (0 = more deterministic, 1+ = more creative)."
 msgstr ""
 
-#: includes/core/hooks.php:3543
+#: includes/core/hooks.php:3550
 msgid "Generate with AI"
 msgstr ""
 
-#: includes/core/hooks.php:3544
+#: includes/core/hooks.php:3551
 msgid "Improve text with AI"
 msgstr ""
 
-#: includes/core/hooks.php:3545
+#: includes/core/hooks.php:3552
 msgid "Insert into editor"
 msgstr ""
 
-#: includes/core/hooks.php:3546
+#: includes/core/hooks.php:3553
 msgid "Configure text API"
 msgstr ""
 
-#: includes/core/hooks.php:3547
+#: includes/core/hooks.php:3554
 msgid "Configure image API"
 msgstr ""
 
-#: includes/core/hooks.php:3548
+#: includes/core/hooks.php:3555
 msgid "Go to CBIA Settings"
 msgstr ""
 
-#: includes/core/hooks.php:3549
+#: includes/core/hooks.php:3556
 msgid "Ready to generate. Enter a title and click \"Generate with AI\"."
 msgstr ""
 
-#: includes/core/hooks.php:3550
+#: includes/core/hooks.php:3557
 msgid "0 words"
 msgstr ""
 
-#: includes/core/hooks.php:3554
+#: includes/core/hooks.php:3561
 msgid "Images: -"
 msgstr ""
 
-#: includes/core/hooks.php:3556
+#: includes/core/hooks.php:3563
 msgid "Generate without images if the image API is missing."
 msgstr ""
 
-#: includes/core/hooks.php:3564
+#: includes/core/hooks.php:3571
 msgid "Preview images (featured + internal)"
 msgstr ""
 
-#: includes/core/hooks.php:3568
+#: includes/core/hooks.php:3575
 msgid "Featured pending"
 msgstr ""
 
-#: includes/core/hooks.php:3571
+#: includes/core/hooks.php:3578
 msgid "Regenerate image"
 msgstr ""
 
-#: includes/core/hooks.php:3576
+#: includes/core/hooks.php:3583
 msgid "Complete missing"
 msgstr ""
 
-#: includes/core/hooks.php:3577
+#: includes/core/hooks.php:3584
 msgid "Generates only missing images/metadata and applies them to the post."
 msgstr ""
 
-#: includes/core/hooks.php:3581
+#: includes/core/hooks.php:3588
 msgid "No preview yet."
 msgstr ""
 
-#: includes/core/hooks.php:3589
+#: includes/core/hooks.php:3596
 msgid "Regenerate AI image"
 msgstr ""
 
-#: includes/core/hooks.php:3592
+#: includes/core/hooks.php:3599
 msgid "Enter a prompt to regenerate only this slot."
 msgstr ""
 
-#: includes/core/hooks.php:3594
+#: includes/core/hooks.php:3601
 msgid "Image prompt"
 msgstr ""
 
-#: includes/core/hooks.php:3598
+#: includes/core/hooks.php:3605
 msgid "Regenerate with AI"
 msgstr ""
 
-#: includes/core/hooks.php:3599
+#: includes/core/hooks.php:3606
 msgid "Use from library"
 msgstr ""
 
-#: includes/core/hooks.php:3600 includes/core/hooks.php:3631
+#: includes/core/hooks.php:3607 includes/core/hooks.php:3638
 msgid "Cancel"
 msgstr ""
 
-#: includes/core/hooks.php:3608
+#: includes/core/hooks.php:3615
 msgid "Configure API key"
 msgstr ""
 
-#: includes/core/hooks.php:3630
+#: includes/core/hooks.php:3637
 msgid "Save key"
 msgstr ""
 
-#: includes/core/hooks.php:3716 includes/core/hooks.php:3868
-#: includes/core/hooks.php:5320
+#: includes/core/hooks.php:3723 includes/core/hooks.php:3875
+#: includes/core/hooks.php:5333
 msgid "Preview service unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:3816 includes/core/hooks.php:3817
+#: includes/core/hooks.php:3823 includes/core/hooks.php:3824
 msgid "Preview service unavailable."
 msgstr ""
 
-#: includes/core/hooks.php:3821
+#: includes/core/hooks.php:3828
 msgid "Starting preview..."
 msgstr ""
 
-#: includes/core/hooks.php:3856 includes/core/hooks.php:5302
+#: includes/core/hooks.php:3863 includes/core/hooks.php:5315
 msgid "Preview token is required."
 msgstr ""
 
-#: includes/core/hooks.php:3982 includes/core/hooks.php:4025
-#: includes/core/hooks.php:4037 includes/core/hooks.php:4054
-#: includes/core/hooks.php:4072 includes/core/hooks.php:4133
+#: includes/core/hooks.php:3992 includes/core/hooks.php:4036
+#: includes/core/hooks.php:4049 includes/core/hooks.php:4066
+#: includes/core/hooks.php:4085 includes/core/hooks.php:4146
 msgid "Invalid provider."
 msgstr ""
 
-#: includes/core/hooks.php:3984 includes/core/hooks.php:4094
+#: includes/core/hooks.php:3994 includes/core/hooks.php:4107
 msgid "That provider has no saved API key."
 msgstr ""
 
-#: includes/core/hooks.php:4009
+#: includes/core/hooks.php:4020
 #, php-format
 msgid "%s rejected the configured API key."
 msgstr ""
 
-#: includes/core/hooks.php:4009
+#: includes/core/hooks.php:4020
 #, php-format
 msgid "The provider connection failed with HTTP %d."
 msgstr ""
 
-#: includes/core/hooks.php:4012
+#: includes/core/hooks.php:4023
 msgid "The provider returned an invalid response."
 msgstr ""
 
-#: includes/core/hooks.php:4014 includes/core/hooks.php:4214
+#: includes/core/hooks.php:4025 includes/core/hooks.php:4227
 msgid "Connection verified."
 msgstr ""
 
-#: includes/core/hooks.php:4023
+#: includes/core/hooks.php:4034
 msgid "API key is required."
 msgstr ""
 
-#: includes/core/hooks.php:4028
+#: includes/core/hooks.php:4040
 #, php-format
 msgid "The %s API key was saved successfully."
 msgstr ""
 
-#: includes/core/hooks.php:4056
+#: includes/core/hooks.php:4069
 #, php-format
 msgid "%s was disconnected."
 msgstr ""
 
-#: includes/core/hooks.php:4075 includes/core/hooks.php:4136
+#: includes/core/hooks.php:4088 includes/core/hooks.php:4149
 msgid "The image provider does not support image generation."
 msgstr ""
 
-#: includes/core/hooks.php:4087 includes/core/hooks.php:4163
+#: includes/core/hooks.php:4100 includes/core/hooks.php:4176
 msgid "API key cannot be empty."
 msgstr ""
 
-#: includes/core/hooks.php:4108
+#: includes/core/hooks.php:4121
 msgid "API key saved."
 msgstr ""
 
-#: includes/core/hooks.php:4187
+#: includes/core/hooks.php:4200
 msgid "Could not build provider validation URL."
 msgstr ""
 
-#: includes/core/hooks.php:4228
+#: includes/core/hooks.php:4241
 msgid "Invalid post."
 msgstr ""
 
-#: includes/core/hooks.php:4425
+#: includes/core/hooks.php:4438
 msgid "Empty snapshot."
 msgstr ""
 
-#: includes/core/hooks.php:4430
+#: includes/core/hooks.php:4443
 msgid "Invalid snapshot."
 msgstr ""
 
-#: includes/core/hooks.php:4452
+#: includes/core/hooks.php:4465
 msgid "The Google Gemini image quota has been temporarily exhausted."
 msgstr ""
 
-#: includes/core/hooks.php:4453
+#: includes/core/hooks.php:4466
 msgid "Try again later or change the image provider or model in Settings."
 msgstr ""
 
-#: includes/core/hooks.php:4472
+#: includes/core/hooks.php:4485
 msgid "Invalid slot."
 msgstr ""
 
-#: includes/core/hooks.php:4940 includes/core/hooks.php:4989
+#: includes/core/hooks.php:4953 includes/core/hooks.php:5002
 msgid "Title or content is missing."
 msgstr ""
 
-#: includes/core/hooks.php:5021
+#: includes/core/hooks.php:5034
 msgid "Could not create draft."
 msgstr ""
 
-#: includes/core/hooks.php:5440 includes/services/blog-service.php:368
+#: includes/core/hooks.php:5453 includes/services/blog-service.php:368
 #, php-format
 msgid "PAUSED | idx %1$d of %2$d | %3$s"
 msgstr ""
 
-#: includes/core/hooks.php:5484
+#: includes/core/hooks.php:5497
 msgid "cbia_set_stop_flag unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:5653
+#: includes/core/hooks.php:5666
 msgid "cbia_run_generate_blogs unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:5913
+#: includes/core/hooks.php:5926
 #, php-format
 msgid ""
 "START v3 AJAX | batch=%1$d | scope=%2$s | filter=%3$s | older_than_days=%4$d "
@@ -3436,7 +3436,7 @@ msgid ""
 "author=%10$d | dry_run=%11$s"
 msgstr ""
 
-#: includes/core/hooks.php:5930 includes/engine/oldposts.php:1393
+#: includes/core/hooks.php:5943 includes/engine/oldposts.php:1393
 #, php-format
 msgid ""
 "ACTIONS | note=%1$s(force=%2$s) | "
@@ -3449,49 +3449,49 @@ msgid ""
 "categories=%22$s(force=%23$s) | tags=%24$s(force=%25$s)"
 msgstr ""
 
-#: includes/core/hooks.php:5959 includes/engine/oldposts.php:1423
+#: includes/core/hooks.php:5972 includes/engine/oldposts.php:1423
 msgid ""
 "NOTE: specific IDs were provided. Date/category/author filters are ignored."
 msgstr ""
 
-#: includes/core/hooks.php:6217 includes/core/hooks.php:6404
+#: includes/core/hooks.php:6230 includes/core/hooks.php:6417
 #, php-format
 msgid "TRAMO AJAX | ids=%1$s | size=%2$d"
 msgstr ""
 
-#: includes/core/hooks.php:6235 includes/core/hooks.php:6410
+#: includes/core/hooks.php:6248 includes/core/hooks.php:6423
 #, php-format
 msgid ""
 "FIN TRAMO AJAX | ids=%1$s | processed=%2$d | ok=%3$d | skip=%4$d | fail=%5$d"
 msgstr ""
 
-#: includes/core/hooks.php:6303
+#: includes/core/hooks.php:6316
 msgid "Unsupported action"
 msgstr ""
 
-#: includes/core/hooks.php:6309
+#: includes/core/hooks.php:6322
 msgid ""
 "There is already an old posts batch running. Wait for it to finish or stop "
 "it first."
 msgstr ""
 
-#: includes/core/hooks.php:6375
+#: includes/core/hooks.php:6388
 msgid "Old posts runner unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:6395
+#: includes/core/hooks.php:6408
 msgid "Chunk without valid IDs"
 msgstr ""
 
-#: includes/core/hooks.php:6838
+#: includes/core/hooks.php:6851
 msgid "Invalid provider"
 msgstr ""
 
-#: includes/core/hooks.php:6869
+#: includes/core/hooks.php:6882
 msgid "Recalculation unavailable."
 msgstr ""
 
-#: includes/core/hooks.php:6871
+#: includes/core/hooks.php:6884
 msgid "Explicit confirmation is required."
 msgstr ""
 
@@ -3503,7 +3503,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2068
+#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2069
 #: includes/services/oldposts-service.php:322
 msgid "Log cleared manually."
 msgstr ""
@@ -3586,71 +3586,71 @@ msgstr ""
 msgid "The OpenAI API key was rejected. Save it again in Settings."
 msgstr ""
 
-#: includes/engine/base.php:91
+#: includes/engine/base.php:92
 #, php-format
 msgid "The %s API key was rejected. Save it again in Settings."
 msgstr ""
 
-#: includes/engine/base.php:95
+#: includes/engine/base.php:96
 msgid "The provider returned an error."
 msgstr ""
 
-#: includes/engine/base.php:306
+#: includes/engine/base.php:307
 msgid ""
 "The visual mask was not saved as an API key. The previous key was preserved."
 msgstr ""
 
-#: includes/engine/base.php:307
+#: includes/engine/base.php:308
 msgid "The API key field was empty. The previous key was preserved."
 msgstr ""
 
-#: includes/engine/base.php:308
+#: includes/engine/base.php:310
 #, php-format
 msgid ""
 "The %s API key contains spaces, control characters or a mask. The previous "
 "key was preserved."
 msgstr ""
 
-#: includes/engine/base.php:780
+#: includes/engine/base.php:783
 #, php-format
 msgid "Missing %s API key."
 msgstr ""
 
-#: includes/engine/base.php:781
+#: includes/engine/base.php:784
 msgid "The selected text configuration is not valid."
 msgstr ""
 
-#: includes/engine/base.php:798
+#: includes/engine/base.php:801
 msgid "DeepSeek connection or authentication test failed."
 msgstr ""
 
-#: includes/engine/base.php:801
+#: includes/engine/base.php:804
 msgid ""
 "DeepSeek connection and authentication are valid, but the selected model is "
 "not available."
 msgstr ""
 
-#: includes/engine/base.php:812
+#: includes/engine/base.php:815
 msgid "Reply only with OK."
 msgstr ""
 
-#: includes/engine/base.php:847
+#: includes/engine/base.php:851
 #, php-format
 msgid "%1$s configured correctly. Model tested: %2$s."
 msgstr ""
 
-#: includes/engine/base.php:851
+#: includes/engine/base.php:855
 msgid ""
 "DeepSeek responded correctly, but the reasoning test did not produce final "
 "content. The connection and API key are valid."
 msgstr ""
 
-#: includes/engine/base.php:853
+#: includes/engine/base.php:858
 #, php-format
 msgid "%s rejected the API key."
 msgstr ""
 
-#: includes/engine/base.php:854
+#: includes/engine/base.php:860
 #, php-format
 msgid "Could not validate %s."
 msgstr ""
@@ -3863,114 +3863,114 @@ msgstr ""
 msgid "Image generation was blocked by local credential validation."
 msgstr ""
 
-#: includes/engine/oldposts.php:1498
+#: includes/engine/oldposts.php:1499
 #, php-format
 msgid "[BLOCKED] Image actions on post %1$d: %2$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1579
+#: includes/engine/oldposts.php:1580
 #, php-format
 msgid ""
 "[INFO] Internal images will use the freshly regenerated content for post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1620
+#: includes/engine/oldposts.php:1621
 #, php-format
 msgid ""
 "[INFO] Featured image will use the freshly regenerated content for post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1639
+#: includes/engine/oldposts.php:1640
 #, php-format
 msgid "[OK] Categories applied on post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1644
+#: includes/engine/oldposts.php:1645
 #, php-format
 msgid "[WARN] Categories were not applied on post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1655
+#: includes/engine/oldposts.php:1656
 #, php-format
 msgid "[OK] Tags applied on post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1660
+#: includes/engine/oldposts.php:1661
 #, php-format
 msgid "[WARN] Tags were not applied on post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1686
+#: includes/engine/oldposts.php:1687
 #, php-format
 msgid "[OK] Yoast updated on post %1$d | fields=%2$s%3$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1690
+#: includes/engine/oldposts.php:1691
 #, php-format
 msgid "[SKIP] Yoast unchanged on post %1$d | already_exists=%2$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1693
+#: includes/engine/oldposts.php:1694
 #, php-format
 msgid "[SKIP] Yoast unchanged on post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1703 includes/engine/oldposts.php:1717
+#: includes/engine/oldposts.php:1704 includes/engine/oldposts.php:1718
 #, php-format
 msgid "[OK] Yoast traffic lights updated post %1$d | SEO=%2$d | READ=%3$d%4$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1726
+#: includes/engine/oldposts.php:1727
 #, php-format
 msgid "[OK] Yoast reindex applied post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1729
+#: includes/engine/oldposts.php:1730
 #, php-format
 msgid "[SKIP] Yoast reindex skipped post %d | reason=callback_false"
 msgstr ""
 
-#: includes/engine/oldposts.php:1733
+#: includes/engine/oldposts.php:1734
 #, php-format
 msgid "[SKIP] Yoast reindex skipped post %d | reason=function_not_available"
 msgstr ""
 
-#: includes/engine/oldposts.php:1743
+#: includes/engine/oldposts.php:1744
 #, php-format
 msgid ""
 "RESULT post %1$d: PARTIAL FAILURE (some changes were applied, but some "
 "actions failed).%2$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1746
+#: includes/engine/oldposts.php:1747
 #, php-format
 msgid "RESULT post %1$d: FULL FAILURE (no main action was completed).%2$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1751
+#: includes/engine/oldposts.php:1752
 #, php-format
 msgid "RESULT post %d: SKIP (nothing to do / already done)."
 msgstr ""
 
-#: includes/engine/oldposts.php:1755
+#: includes/engine/oldposts.php:1756
 #, php-format
 msgid "RESULT post %d: OK (changes applied)."
 msgstr ""
 
-#: includes/engine/oldposts.php:1762
+#: includes/engine/oldposts.php:1763
 #, php-format
 msgid "END v3 | processed=%1$d | ok=%2$d | skipped=%3$d | fail=%4$d"
 msgstr ""
 
-#: includes/engine/oldposts.php:1936 includes/services/oldposts-service.php:205
+#: includes/engine/oldposts.php:1937 includes/services/oldposts-service.php:205
 msgid "Filter applied to the visual selector."
 msgstr ""
 
-#: includes/engine/oldposts.php:2009 includes/services/oldposts-service.php:271
+#: includes/engine/oldposts.php:2010 includes/services/oldposts-service.php:271
 msgid "Batch executed. Check the log."
 msgstr ""
 
-#: includes/engine/oldposts.php:2058 includes/services/oldposts-service.php:312
+#: includes/engine/oldposts.php:2059 includes/services/oldposts-service.php:312
 msgid "Quick action executed. Check the log."
 msgstr ""
 

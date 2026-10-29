@@ -198,6 +198,10 @@ $picker_query_args = function_exists('cbia_oldposts_build_query_args')
 $picker_query_args['fields'] = 'ids';
 $picker_query_args['no_found_rows'] = true;
 $picker_query = new WP_Query($picker_query_args);
+// Load the posts, meta and terms of the list in a few queries instead of three queries per post.
+if (!empty($picker_query->posts) && is_array($picker_query->posts) && function_exists('_prime_post_caches')) {
+    _prime_post_caches(array_map('absint', $picker_query->posts), true, true);
+}
 $picker_rows = array();
 $picker_category_options = array();
 $picker_author_options = array();
@@ -251,7 +255,9 @@ if (!empty($picker_query->posts) && is_array($picker_query->posts)) {
         if ($picker_author_id > 0 && $picker_author_label !== '') {
             $picker_author_options[$picker_author_id] = $picker_author_label;
         }
-        $picker_category_ids = wp_get_post_categories($picker_post_id, array('fields' => 'ids'));
+        // Categories from the primed term cache (wp_get_post_categories() queries the database for every post).
+        $picker_category_terms = get_the_terms($picker_post_id, 'category');
+        $picker_category_ids = is_array($picker_category_terms) ? wp_list_pluck($picker_category_terms, 'term_id') : array();
         $picker_category_ids = is_array($picker_category_ids) ? array_values(array_filter(array_map('absint', $picker_category_ids))) : array();
         foreach ($picker_category_ids as $cat_id) {
             if ($cat_id <= 0) continue;

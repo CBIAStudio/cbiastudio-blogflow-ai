@@ -471,12 +471,14 @@ if (!function_exists('cbia_get_usage_dashboard_payload')) {
             $post_id = (int) $post_id;
             $post_title = get_the_title($post_id);
             if ($post_title === '') {
+                /* translators: %d: post ID. */
                 $post_title = sprintf(__('Post #%d', 'cbiastudio-blogflow-ai'), $post_id);
             }
 
             $author_id = (int) get_post_field('post_author', $post_id);
             if (!isset($author_names[$author_id])) {
                 $user_obj = $author_id > 0 ? get_user_by('id', $author_id) : false;
+                /* translators: %d: user ID. */
                 $author_names[$author_id] = $user_obj ? (string) $user_obj->display_name : sprintf(__('User #%d', 'cbiastudio-blogflow-ai'), $author_id);
             }
 
@@ -933,6 +935,7 @@ if (!function_exists('cbia_usage_dashboard_format_row')) {
             if (!isset($post_titles[$post_id])) {
                 $title = get_the_title($post_id);
                 if ($title === '') {
+                    /* translators: %d: post ID. */
                     $title = sprintf(__('Post #%d', 'cbiastudio-blogflow-ai'), $post_id);
                 }
                 $post_titles[$post_id] = (string) $title;
@@ -944,6 +947,7 @@ if (!function_exists('cbia_usage_dashboard_format_row')) {
             $author_id = (int) $author_ids[$post_id];
             if (!isset($author_names[$author_id])) {
                 $user_obj = $author_id > 0 ? get_user_by('id', $author_id) : false;
+                /* translators: %d: user ID. */
                 $author_names[$author_id] = $user_obj ? (string) $user_obj->display_name : sprintf(__('User #%d', 'cbiastudio-blogflow-ai'), $author_id);
             }
             $author_name = (string) ($author_names[$author_id] ?? '');
@@ -1073,6 +1077,7 @@ if (!function_exists('cbia_usage_dashboard_format_row')) {
             'status_label' => !empty($row['ok']) ? __('OK', 'cbiastudio-blogflow-ai') : (sanitize_key((string)($row['status'] ?? 'error')) === 'timeout' ? __('Timeout', 'cbiastudio-blogflow-ai') : __('Error', 'cbiastudio-blogflow-ai')),
             'user_id' => $author_id,
             'user_name' => $author_name,
+            /* translators: %d: post ID. */
             'source_label' => $post_title !== '' ? $post_title : ($post_id > 0 ? sprintf(__('Post #%d', 'cbiastudio-blogflow-ai'), $post_id) : __('Unassigned API attempt', 'cbiastudio-blogflow-ai')),
             'message_preview' => $type === 'image'
                 ? __('Image generation', 'cbiastudio-blogflow-ai') . ($section_detail !== '' ? ' (' . $section_detail . ')' : '')
@@ -1980,11 +1985,13 @@ if (!function_exists('cbia_get_usage_dashboard_payload_fast')) {
                     if (!$post_context_loaded) {
                         $post_title = get_the_title($post_id);
                         if ($post_title === '') {
+                            /* translators: %d: post ID. */
                             $post_title = sprintf(__('Post #%d', 'cbiastudio-blogflow-ai'), $post_id);
                         }
                         $author_id = (int) get_post_field('post_author', $post_id);
                         if (!isset($author_names[$author_id])) {
                             $user_obj = $author_id > 0 ? get_user_by('id', $author_id) : false;
+                            /* translators: %d: user ID. */
                             $author_names[$author_id] = $user_obj ? (string) $user_obj->display_name : sprintf(__('User #%d', 'cbiastudio-blogflow-ai'), $author_id);
                         }
                         $post_context_loaded = true;
@@ -2534,7 +2541,7 @@ if (!function_exists('cbia_admin_enqueue_inline')) {
                 'heartbeat',
                 includes_url('js/heartbeat' . $suffix . '.js'),
                 $heartbeat_deps,
-                false,
+                get_bloginfo('version'),
                 true
             );
         }
@@ -3966,11 +3973,14 @@ if (!function_exists('cbia_provider_connection_public_state')) {
             'status' => $state,
             'statusLabel' => $labels[$state],
             'lastSuccess' => (string)($status['last_success'] ?? ''),
+            /* translators: %s: date and time of the last successful check. */
             'lastSuccessLabel' => !empty($status['last_success']) ? sprintf(__('Last successful check: %s', 'cbiastudio-blogflow-ai'), (string)$status['last_success']) : '',
             'modelsCount' => isset($status['models_count']) ? (int)$status['models_count'] : null,
+            /* translators: %d: number of models. */
             'modelsCountLabel' => isset($status['models_count']) ? sprintf(__('Models returned by the provider: %d', 'cbiastudio-blogflow-ai'), (int)$status['models_count']) : '',
             'connectLabel' => !empty($status['configured']) ? __('Update key', 'cbiastudio-blogflow-ai') : __('Connect', 'cbiastudio-blogflow-ai'),
             'disconnectLabel' => __('Disconnect', 'cbiastudio-blogflow-ai'),
+            /* translators: %s: provider name. */
             'placeholder' => !empty($status['configured']) ? __('Enter a new key to replace the current one', 'cbiastudio-blogflow-ai') : sprintf(__('Enter your %s API key', 'cbiastudio-blogflow-ai'), cbia_provider_connection_label($provider)),
         );
     }
@@ -4006,6 +4016,7 @@ if (!function_exists('cbia_test_provider_connection')) {
             return array(
                 'ok' => false,
                 'code' => $auth_error ? 'authentication_error' : 'http_error',
+                /* translators: %s: provider name; %d: HTTP status code. */
                 'message' => $auth_error ? sprintf(__('%s rejected the configured API key.', 'cbiastudio-blogflow-ai'), cbia_provider_connection_label($provider)) : sprintf(__('The provider connection failed with HTTP %d.', 'cbiastudio-blogflow-ai'), $http_code),
             );
         }
@@ -4025,6 +4036,7 @@ if (!function_exists('cbia_ajax_provider_connection_save')) {
         if (!in_array($provider, cbia_supported_credential_providers(), true)) wp_send_json_error(array('message' => __('Invalid provider.', 'cbiastudio-blogflow-ai')), 400);
         $result = cbia_save_provider_api_key($provider, $candidate);
         if (empty($result['valid'])) wp_send_json_error(array('message' => cbia_provider_api_key_error_message($provider, (string)$result['code'])), 400);
+        /* translators: %s: provider name. */
         wp_send_json_success(array('message' => sprintf(__('The %s API key was saved successfully.', 'cbiastudio-blogflow-ai'), cbia_provider_connection_label($provider)), 'connection' => cbia_provider_connection_public_state($provider)));
     }
 }
@@ -4053,6 +4065,7 @@ if (!function_exists('cbia_ajax_provider_connection_disconnect')) {
         $provider = isset($_POST['provider']) ? sanitize_key((string)wp_unslash($_POST['provider'])) : '';
         if (!in_array($provider, cbia_supported_credential_providers(), true)) wp_send_json_error(array('message' => __('Invalid provider.', 'cbiastudio-blogflow-ai')), 400);
         cbia_delete_provider_api_key($provider);
+        /* translators: %s: provider name. */
         wp_send_json_success(array('message' => sprintf(__('%s was disconnected.', 'cbiastudio-blogflow-ai'), cbia_provider_connection_label($provider)), 'connection' => cbia_provider_connection_public_state($provider)));
     }
 }

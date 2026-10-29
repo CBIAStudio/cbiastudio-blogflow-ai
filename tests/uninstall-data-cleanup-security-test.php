@@ -6,6 +6,7 @@
  */
 
 define('WP_UNINSTALL_PLUGIN', true);
+define('ABSPATH', __DIR__ . '/'); // WordPress always defines ABSPATH before running uninstall.php.
 
 $cbia_test_root = dirname(__DIR__);
 $cbia_test_is_pro = file_exists($cbia_test_root . '/ai-blog-builder-pro.php');

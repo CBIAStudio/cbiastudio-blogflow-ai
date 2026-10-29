@@ -191,6 +191,7 @@ if ($saved_notice === 'saved' || $saved_notice === 'guardado') {
     $test_message = sanitize_text_field((string)($test_result['message'] ?? __('Configuration test finished. Check the log for details.', 'cbiastudio-blogflow-ai')));
     echo '<div class="notice ' . esc_attr($notice_class) . ' is-dismissible"><p>' . esc_html($test_message) . '</p>';
     if (!empty($test_result['image']) && is_array($test_result['image'])) {
+        /* translators: 1: image provider name, 2: image model. */
         printf('<p>%s</p>', esc_html(sprintf(__('Images: %1$s / %2$s. Local configuration checked; no paid image was generated.', 'cbiastudio-blogflow-ai'), ucfirst((string)($test_result['image']['provider'] ?? '')), (string)($test_result['image']['model'] ?? ''))));
     }
     echo '</div>';

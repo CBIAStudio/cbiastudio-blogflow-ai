@@ -95,7 +95,7 @@ if ( ! function_exists( 'cbia_validate_provider_url' ) ) {
 		if ( '' === $url || preg_match( '/[\x00-\x20\x7f]/', $url ) ) return $invalid( 'invalid_url' );
 		if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) return $invalid( 'invalid_url' );
 
-		$parts = function_exists( 'wp_parse_url' ) ? wp_parse_url( $url ) : parse_url( $url );
+		$parts = function_exists( 'wp_parse_url' ) ? wp_parse_url( $url ) : parse_url( $url ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- Fallback only when this file runs outside WordPress (unit tests).
 		if ( ! is_array( $parts ) ) return $invalid( 'invalid_url' );
 		if ( 'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) ) ) return $invalid( 'https_required' );
 		if ( array_key_exists( 'user', $parts ) || array_key_exists( 'pass', $parts ) ) return $invalid( 'userinfo_forbidden' );
