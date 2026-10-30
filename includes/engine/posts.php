@@ -726,6 +726,12 @@ if (!function_exists('cbia_add_inbound_link_for_new_post')) {
 		if ($post_id <= 0) return false;
 		$target = get_post($post_id);
 		if (!$target || $target->post_type !== 'post') return false;
+		// Published posts only link to published posts: a draft never gets an inbound link and a scheduled post gets it
+		// when WordPress publishes it (cbia_add_inbound_link_on_scheduled_publish).
+		if ($target->post_status !== 'publish') {
+			if ($target->post_status === 'future') update_post_meta($post_id, '_cbia_inbound_link_pending', '1');
+			return false;
+		}
 
 		$permalink = get_permalink($post_id);
 		if (!$permalink) return false;
@@ -797,6 +803,19 @@ if (!function_exists('cbia_add_inbound_link_for_new_post')) {
 	}
 }
 
+if (!function_exists('cbia_add_inbound_link_on_scheduled_publish')) {
+	/** A scheduled post of the engine receives its inbound link when WordPress publishes it (cron or by hand). */
+	function cbia_add_inbound_link_on_scheduled_publish($post): void {
+		$post_id = is_object($post) ? (int)$post->ID : (int)$post;
+		if ($post_id <= 0 || get_post_meta($post_id, '_cbia_inbound_link_pending', true) !== '1') return;
+		delete_post_meta($post_id, '_cbia_inbound_link_pending');
+		cbia_add_inbound_link_for_new_post($post_id);
+	}
+}
+if (function_exists('add_action')) {
+	add_action('future_to_publish', 'cbia_add_inbound_link_on_scheduled_publish', 20);
+}
+
 /* =========================================================
    =============== MAIN: CREATE SINGLE BLOG POST ============
    ========================================================= */
@@ -822,6 +841,8 @@ if (!function_exists('cbia_create_single_blog_post')) {
 
 		$s = cbia_get_settings();
 		$images_limit = (int)($s['images_limit'] ?? 3);
+		// 0 only arrives as a runtime override (an editorial draft without images); saved settings are always 1-4.
+		$no_images = isset($s['images_limit']) && $images_limit <= 0;
 		if ($images_limit < 1) $images_limit = 1;
 		if ($images_limit > 4) $images_limit = 4;
 
@@ -1194,35 +1215,37 @@ if (!function_exists('cbia_create_single_blog_post')) {
 			return ['ok'=>false,'post_id'=>0,'error'=>'STOP enabled'];
 		}
 
-        // Destacada siempre
-        $featured_desc = $title;
-        $img_descs['featured'] = array(
-            'desc' => $featured_desc,
-            'section' => 'intro',
-            'attach_id' => 0,
-        );
-        $prompt_featured = cbia_build_image_prompt_for_post(0, 'featured', $featured_desc, 0);
-        $alt_featured = cbia_sanitize_alt_from_desc($featured_desc);
-        if ($alt_featured === '') $alt_featured = cbia_sanitize_alt_from_desc($title);
+        // Destacada siempre, salvo en un borrador sin imágenes
+        if (!$no_images) {
+            $featured_desc = $title;
+            $img_descs['featured'] = array(
+                'desc' => $featured_desc,
+                'section' => 'intro',
+                'attach_id' => 0,
+            );
+            $prompt_featured = cbia_build_image_prompt_for_post(0, 'featured', $featured_desc, 0);
+            $alt_featured = cbia_sanitize_alt_from_desc($featured_desc);
+            if ($alt_featured === '') $alt_featured = cbia_sanitize_alt_from_desc($title);
 
-        list($ok, $attach_id, $m, $e, $featured_meta) = cbia_generate_image_openai_with_prompt($prompt_featured, 'intro', $title, $alt_featured);
-        $image_calls[] = [
-            'context' => 'blog_image',
-            'section' => 'intro',
-            'model'   => (string)$m,
-            'ok'      => $ok ? 1 : 0,
-            'error'   => (string)($e ?: ''),
-            'attach_id' => (int)$attach_id,
-            'attempts' => function_exists('cbia_costes_get_attempts_from_meta') ? cbia_costes_get_attempts_from_meta($featured_meta) : array(),
-			'meta' => is_array($featured_meta) ? $featured_meta : array(),
-            'prompt' => $prompt_featured,
-        ];
-        if ($ok && $attach_id) {
-            $featured_attach_id = (int)$attach_id;
-            $img_descs['featured']['attach_id'] = (int)$featured_attach_id;
-	            cbia_log(sprintf("Featured image OK: attach_id=%d", (int)$featured_attach_id), 'INFO');
-        } else {
-	            cbia_log(sprintf("Failed to generate featured image for '%s': %s", (string)$title, (string)($e ?: '')), 'ERROR');
+            list($ok, $attach_id, $m, $e, $featured_meta) = cbia_generate_image_openai_with_prompt($prompt_featured, 'intro', $title, $alt_featured);
+            $image_calls[] = [
+                'context' => 'blog_image',
+                'section' => 'intro',
+                'model'   => (string)$m,
+                'ok'      => $ok ? 1 : 0,
+                'error'   => (string)($e ?: ''),
+                'attach_id' => (int)$attach_id,
+                'attempts' => function_exists('cbia_costes_get_attempts_from_meta') ? cbia_costes_get_attempts_from_meta($featured_meta) : array(),
+				'meta' => is_array($featured_meta) ? $featured_meta : array(),
+                'prompt' => $prompt_featured,
+            ];
+            if ($ok && $attach_id) {
+                $featured_attach_id = (int)$attach_id;
+                $img_descs['featured']['attach_id'] = (int)$featured_attach_id;
+		            cbia_log(sprintf("Featured image OK: attach_id=%d", (int)$featured_attach_id), 'INFO');
+            } else {
+		            cbia_log(sprintf("Failed to generate featured image for '%s': %s", (string)$title, (string)($e ?: '')), 'ERROR');
+            }
         }
 
 		// Limpieza de artefactos antes de guardar
