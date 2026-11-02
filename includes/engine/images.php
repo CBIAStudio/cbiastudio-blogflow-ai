@@ -301,7 +301,8 @@ if (!function_exists('cbia_format_image_prompt')) {
         if (stripos($formatted, 'warped anatomy') === false && stripos($formatted, 'natural human proportions') === false) {
             $formatted .= $safety;
         }
-        return $formatted;
+        // Extensions may refine the prompt (for example, ask each image of an article for a different scene).
+        return (string) apply_filters('cbia_image_prompt', $formatted, array('type' => $type, 'section' => $section, 'title' => $title, 'desc' => $desc));
     }
 }
 

@@ -3121,6 +3121,23 @@ body.cbia-hide-external-notices #wpbody-content .cbia-shell #message{
 @media (max-width: 980px){
   .cbia-layout{
     flex-direction:column;
+    align-items:stretch;
+  }
+
+  .cbia-main .regular-text{
+    width:100%;
+    max-width:100%;
+  }
+
+  .cbia-main .form-table{
+    table-layout:fixed;
+    width:100%;
+  }
+
+  .cbia-main .form-table td input,
+  .cbia-main .form-table td select,
+  .cbia-main .form-table td textarea{
+    max-width:100% !important;
   }
 
   .cbia-sidebar{
