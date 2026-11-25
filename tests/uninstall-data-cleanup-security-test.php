@@ -33,6 +33,7 @@ function cbia_uninstall_assert($condition, $message)
 
 $cbia_test_common_options = array(
     'cbia_settings',
+    'cbia_connectivity',
     'cbia_activity_log',
     'cbia_log_counter',
     'cbia_stop_generation',
@@ -137,6 +138,15 @@ $cbia_test_user_meta = array(
 class Cbia_Uninstall_Test_Wpdb
 {
     public $options = 'wp_options';
+    public $prefix = 'wp_';
+    public $dropped_tables = array();
+
+    public function query($sql)
+    {
+        cbia_uninstall_assert('DROP TABLE IF EXISTS wp_cbia_connectivity_log' === $sql, 'uninstall can only drop the site connectivity journal');
+        $this->dropped_tables[] = $sql;
+        return true;
+    }
     public $escaped_prefixes = array();
     public $queried_prefixes = array();
     private $pending_prefix = '';
@@ -149,6 +159,10 @@ class Cbia_Uninstall_Test_Wpdb
 
     public function prepare($query, $value)
     {
+        if ('DROP TABLE IF EXISTS %i' === $query) {
+            cbia_uninstall_assert($this->prefix . 'cbia_connectivity_log' === $value, 'only the site connectivity journal can be dropped through this query');
+            return 'DROP TABLE IF EXISTS ' . $value;
+        }
         cbia_uninstall_assert(
             false !== strpos($query, 'SELECT option_name FROM wp_options WHERE option_name LIKE %s'),
             'dynamic cleanup must use a prepared, read-only option-name lookup'
@@ -328,7 +342,7 @@ cbia_uninstall_assert(false !== $cbia_test_guard_position && $cbia_test_guard_po
 cbia_uninstall_assert(false !== strpos($cbia_test_source, "'cbia_provider_api_keys'"), 'credential vault must be explicitly covered');
 cbia_uninstall_assert($cbia_test_is_pro === (false !== strpos($cbia_test_source, "'cbia_pro_license'")), 'license cleanup must exist only in Pro');
 cbia_uninstall_assert(false === stripos($cbia_test_source, 'DELETE FROM'), 'uninstall must not issue direct DELETE SQL');
-cbia_uninstall_assert(false === stripos($cbia_test_source, 'DROP TABLE'), 'uninstall must not drop tables');
+cbia_uninstall_assert(array('DROP TABLE IF EXISTS wp_cbia_connectivity_log') === $wpdb->dropped_tables, 'uninstall drops the site connectivity journal only');
 
 foreach (array(
     'delete_post(',

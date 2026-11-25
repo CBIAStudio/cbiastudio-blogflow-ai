@@ -55,6 +55,12 @@ $cbia_new_files = array(
     CBIA_INCLUDES_DIR . 'integrations/openai.php',
     CBIA_INCLUDES_DIR . 'jobs/oldposts-job.php',
     CBIA_INCLUDES_DIR . 'jobs/scheduler.php',
+    __DIR__ . '/../connectivity/class-cbia-connectivity-operations.php',
+    __DIR__ . '/../connectivity/class-cbia-connectivity-composer.php',
+    __DIR__ . '/../connectivity/class-cbia-connectivity-journal.php',
+    __DIR__ . '/../connectivity/class-cbia-connectivity.php',
+    __DIR__ . '/../connectivity/class-cbia-connectivity-adapters.php',
+    __DIR__ . '/../connectivity/class-cbia-connectivity-admin.php',
 );
 
 foreach ($cbia_new_files as $f) {
@@ -62,3 +68,6 @@ foreach ($cbia_new_files as $f) {
         require_once $f;
     }
 }
+
+CBIA_Connectivity_Adapters::register();
+CBIA_Connectivity_Admin::register();

@@ -659,7 +659,7 @@ if (!function_exists('cbia_blog_get_posts_per_event')) {
    =================== ACTION: RUN GENERATION ===============
    ========================================================= */
 if (!function_exists('cbia_run_generate_blogs')) {
-    function cbia_run_generate_blogs($max_per_run = 1){
+    function cbia_run_generate_blogs($max_per_run = 1, ?array $incoming_titles = null, bool $explicit_queue = false){
         cbia_log_message("[DEBUG] cbia_run_generate_blogs called.");
         cbia_log_message("[INFO] Starting blog generation (checkpoint)...");
 
@@ -692,8 +692,17 @@ if (!function_exists('cbia_run_generate_blogs')) {
         }
 
         try {
+            if ($explicit_queue) {
+                $checkpoint = cbia_checkpoint_get();
+                $pending = !empty($checkpoint['queue']) && (int) ($checkpoint['idx'] ?? 0) < count((array) $checkpoint['queue']);
+                $resumable = $pending && (!empty($checkpoint['running']) || !empty($checkpoint['paused_error']));
+                if ($resumable !== ($incoming_titles === null)) {
+                    return array('done' => true, 'processed' => 0, 'blocked' => true);
+                }
+                cbia_set_stop_flag(false);
+            }
             $GLOBALS['cbia_usage_batch_id'] = $run_id;
-            $result = cbia_create_all_posts_checkpointed(null, $max_per_run);
+            $result = cbia_create_all_posts_checkpointed($incoming_titles, $max_per_run);
         } finally {
             unset($GLOBALS['cbia_usage_batch_id']);
             cbia_blog_generation_release_lock($run_id);

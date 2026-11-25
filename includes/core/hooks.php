@@ -3890,7 +3890,7 @@ if (!function_exists('cbia_ajax_parse_csv_titles')) {
         foreach ((array)$lines as $idx => $line) {
             $line = trim((string)$line);
             if ($line === '') continue;
-            $row = str_getcsv($line);
+            $row = str_getcsv($line, ',', '"', '\\');
             $first = trim((string)($row[0] ?? ''));
             if ($first === '') continue;
             $first_l = strtolower($first);
@@ -4041,17 +4041,24 @@ if (!function_exists('cbia_ajax_provider_connection_save')) {
     }
 }
 
+if (!function_exists('cbia_check_and_record_provider_connection')) {
+    function cbia_check_and_record_provider_connection(string $provider): array {
+        $result = cbia_test_provider_connection($provider);
+        cbia_mark_provider_test_result($provider, array(
+            'status' => !empty($result['ok']) ? 'verified' : (($result['code'] ?? '') === 'authentication_error' ? 'authentication_error' : 'not_tested'),
+            'models_count' => $result['models_count'] ?? null,
+        ));
+        return $result;
+    }
+}
+
 if (!function_exists('cbia_ajax_provider_connection_test')) {
     function cbia_ajax_provider_connection_test() {
         check_ajax_referer('cbia_ajax_nonce');
         if (!current_user_can('manage_options')) wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
         $provider = isset($_POST['provider']) ? sanitize_key((string)wp_unslash($_POST['provider'])) : '';
         if (!in_array($provider, cbia_supported_credential_providers(), true)) wp_send_json_error(array('message' => __('Invalid provider.', 'cbiastudio-blogflow-ai')), 400);
-        $result = cbia_test_provider_connection($provider);
-        cbia_mark_provider_test_result($provider, array(
-            'status' => !empty($result['ok']) ? 'verified' : (($result['code'] ?? '') === 'authentication_error' ? 'authentication_error' : 'not_tested'),
-            'models_count' => $result['models_count'] ?? null,
-        ));
+        $result = cbia_check_and_record_provider_connection($provider);
         $payload = array('message' => (string)$result['message'], 'connection' => cbia_provider_connection_public_state($provider));
         if (empty($result['ok'])) wp_send_json_error($payload, 400);
         wp_send_json_success($payload);
@@ -4232,16 +4239,36 @@ if (!function_exists('cbia_ajax_ai_composer_test_api_key')) {
     }
 }
 
+if (!function_exists('cbia_ai_composer_operation_error')) {
+    function cbia_ai_composer_operation_error(array $data, int $status): WP_Error {
+        return new WP_Error('cbia_composer_operation_failed', (string)$data['message'], array('status' => $status, 'payload' => $data));
+    }
+}
+
 if (!function_exists('cbia_ajax_ai_composer_load_snapshot')) {
     function cbia_ajax_ai_composer_load_snapshot() {
         check_ajax_referer('cbia_ajax_nonce');
+        $fields = array_fill_keys(array('post_id'), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The shared operation validates and sanitizes each allowed field.
+        $input = wp_unslash(array_intersect_key($_POST, $fields));
+        $result = cbia_ai_composer_load_snapshot($input);
+        if (is_wp_error($result)) {
+            $error = $result->get_error_data();
+            wp_send_json_error($error['payload'], $error['status']);
+        }
+        wp_send_json_success($result);
+    }
+}
 
-        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+if (!function_exists('cbia_ai_composer_load_snapshot')) {
+    function cbia_ai_composer_load_snapshot(array $input, bool $persist = true) {
+
+        $post_id = isset($input['post_id']) ? absint($input['post_id']) : 0;
         if ($post_id <= 0) {
-            wp_send_json_error(array('message' => __('Invalid post.', 'cbiastudio-blogflow-ai')), 400);
+            return cbia_ai_composer_operation_error(array('message' => __('Invalid post.', 'cbiastudio-blogflow-ai')), 400);
         }
         if (!current_user_can('edit_post', $post_id)) {
-            wp_send_json_error(array('message' => __('Unauthorized.', 'cbiastudio-blogflow-ai')), 403);
+            return cbia_ai_composer_operation_error(array('message' => __('Unauthorized.', 'cbiastudio-blogflow-ai')), 403);
         }
 
         $settings = function_exists('cbia_get_settings') ? cbia_get_settings() : array();
@@ -4283,20 +4310,20 @@ if (!function_exists('cbia_ajax_ai_composer_load_snapshot')) {
         if (!empty($snapshot)) {
             $snapshot = cbia_ai_composer_sanitize_snapshot($snapshot);
 
-            if ($snapshot_built_from_post) {
+            if ($snapshot_built_from_post && $persist) {
                 update_post_meta($post_id, '_cbia_ai_composer_snapshot', $snapshot);
             }
         }
 
         if (empty($snapshot)) {
-            wp_send_json_error(array('message' => 'Could not load snapshot.'), 500);
+            return cbia_ai_composer_operation_error(array('message' => 'Could not load snapshot.'), 500);
         }
 
-        wp_send_json_success(array(
+        return array(
             'snapshot' => $snapshot,
             'source' => 'server',
             'post_id' => $post_id,
-        ));
+        );
     }
 }
 
@@ -4422,25 +4449,38 @@ if (!function_exists('cbia_ai_composer_sanitize_snapshot')) {
 if (!function_exists('cbia_ajax_ai_composer_save_snapshot')) {
     function cbia_ajax_ai_composer_save_snapshot() {
         check_ajax_referer('cbia_ajax_nonce');
+        $fields = array_fill_keys(array('post_id', 'snapshot'), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The shared operation validates and sanitizes each allowed field.
+        $input = wp_unslash(array_intersect_key($_POST, $fields));
+        $result = cbia_ai_composer_save_snapshot($input);
+        if (is_wp_error($result)) {
+            $error = $result->get_error_data();
+            wp_send_json_error($error['payload'], $error['status']);
+        }
+        wp_send_json_success($result);
+    }
+}
 
-        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+if (!function_exists('cbia_ai_composer_save_snapshot')) {
+    function cbia_ai_composer_save_snapshot(array $input) {
+
+        $post_id = isset($input['post_id']) ? absint($input['post_id']) : 0;
         if ($post_id > 0) {
             if (!current_user_can('edit_post', $post_id)) {
-                wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+                return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
             }
         } elseif (!current_user_can('edit_posts')) {
-            wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+            return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
         }
 
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Snapshot is sanitized by cbia_ai_composer_sanitize_snapshot() below.
-        $snapshot_raw = isset($_POST['snapshot']) ? wp_unslash($_POST['snapshot']) : '';
+        $snapshot_raw = isset($input['snapshot']) ? $input['snapshot'] : '';
         if (!is_string($snapshot_raw) || trim($snapshot_raw) === '') {
-            wp_send_json_error(array('message' => __('Empty snapshot.', 'cbiastudio-blogflow-ai')), 400);
+            return cbia_ai_composer_operation_error(array('message' => __('Empty snapshot.', 'cbiastudio-blogflow-ai')), 400);
         }
 
         $snapshot = cbia_ai_composer_sanitize_snapshot($snapshot_raw);
         if (empty($snapshot)) {
-            wp_send_json_error(array('message' => __('Invalid snapshot.', 'cbiastudio-blogflow-ai')), 400);
+            return cbia_ai_composer_operation_error(array('message' => __('Invalid snapshot.', 'cbiastudio-blogflow-ai')), 400);
         }
         $snapshot['post_id'] = $post_id > 0 ? $post_id : 0;
 
@@ -4448,10 +4488,10 @@ if (!function_exists('cbia_ajax_ai_composer_save_snapshot')) {
             update_post_meta($post_id, '_cbia_ai_composer_snapshot', $snapshot);
         }
 
-        wp_send_json_success(array(
+        return array(
             'saved' => 1,
             'post_id' => $post_id,
-        ));
+        );
     }
 }
 
@@ -4470,25 +4510,39 @@ if (!function_exists('cbia_ai_composer_image_quota_message')) {
 if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
     function cbia_ajax_ai_composer_regenerate_image_slot() {
         check_ajax_referer('cbia_ajax_nonce');
+        $fields = array_fill_keys(array('post_id', 'slot_type', 'slot_idx', 'prompt', 'title', 'section', 'internal_image_style'), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The shared operation validates and sanitizes each allowed field.
+        $input = wp_unslash(array_intersect_key($_POST, $fields));
+        $result = cbia_ai_composer_regenerate_image_slot($input);
+        if (is_wp_error($result)) {
+            $error = $result->get_error_data();
+            wp_send_json_error($error['payload'], $error['status']);
+        }
+        wp_send_json_success($result);
+    }
+}
 
-        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+if (!function_exists('cbia_ai_composer_regenerate_image_slot')) {
+    function cbia_ai_composer_regenerate_image_slot(array $input) {
+
+        $post_id = isset($input['post_id']) ? absint($input['post_id']) : 0;
         if ($post_id > 0) {
             if (!current_user_can('edit_post', $post_id)) {
-                wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+                return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
             }
         } elseif (!current_user_can('edit_posts')) {
-            wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+            return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
         }
 
-        $slot_type = isset($_POST['slot_type']) ? sanitize_key((string)wp_unslash($_POST['slot_type'])) : '';
+        $slot_type = isset($input['slot_type']) ? sanitize_key((string)$input['slot_type']) : '';
         if (!in_array($slot_type, array('featured', 'internal'), true)) {
-            wp_send_json_error(array('message' => __('Invalid slot.', 'cbiastudio-blogflow-ai')), 400);
+            return cbia_ai_composer_operation_error(array('message' => __('Invalid slot.', 'cbiastudio-blogflow-ai')), 400);
         }
         if ($slot_type === 'internal' && !cbia_cap_enabled('internal_images')) {
-            wp_send_json_error(array('message' => __('Internal images are available in Pro only.', 'cbiastudio-blogflow-ai')), 403);
+            return cbia_ai_composer_operation_error(array('message' => __('Internal images are available in Pro only.', 'cbiastudio-blogflow-ai')), 403);
         }
 
-        $slot_idx = isset($_POST['slot_idx']) ? absint(wp_unslash($_POST['slot_idx'])) : 0;
+        $slot_idx = isset($input['slot_idx']) ? absint($input['slot_idx']) : 0;
         if ($slot_type === 'internal') {
             if ($slot_idx < 1) $slot_idx = 1;
             if ($slot_idx > 3) $slot_idx = 3;
@@ -4496,13 +4550,13 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
             $slot_idx = 0;
         }
 
-        $prompt = isset($_POST['prompt']) ? sanitize_textarea_field((string)wp_unslash($_POST['prompt'])) : '';
+        $prompt = isset($input['prompt']) ? sanitize_textarea_field((string)$input['prompt']) : '';
         $prompt = trim($prompt);
         if ($prompt === '') {
-            wp_send_json_error(array('message' => 'Empty prompt.'), 400);
+            return cbia_ai_composer_operation_error(array('message' => 'Empty prompt.'), 400);
         }
 
-        $title = isset($_POST['title']) ? sanitize_text_field((string)wp_unslash($_POST['title'])) : '';
+        $title = isset($input['title']) ? sanitize_text_field((string)$input['title']) : '';
         if ($title === '' && $post_id > 0) {
             $title = sanitize_text_field((string)get_the_title($post_id));
         }
@@ -4510,7 +4564,7 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
             $title = 'Generated image';
         }
 
-        $section = isset($_POST['section']) ? sanitize_key((string)wp_unslash($_POST['section'])) : '';
+        $section = isset($input['section']) ? sanitize_key((string)$input['section']) : '';
         if ($slot_type === 'featured') {
             $section = 'intro';
         }
@@ -4521,13 +4575,13 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
             $section = ($slot_type === 'featured') ? 'intro' : 'body';
         }
 
-        $internal_image_style = isset($_POST['internal_image_style']) ? sanitize_key((string)wp_unslash($_POST['internal_image_style'])) : 'banner';
+        $internal_image_style = isset($input['internal_image_style']) ? sanitize_key((string)$input['internal_image_style']) : 'banner';
         if (!in_array($internal_image_style, array('banner', 'normal'), true)) {
             $internal_image_style = 'banner';
         }
 
         if (!function_exists('cbia_generate_image_openai_with_prompt')) {
-            wp_send_json_error(array('message' => 'Image engine unavailable.'), 500);
+            return cbia_ai_composer_operation_error(array('message' => 'Image engine unavailable.'), 500);
         }
 
         $alt = ($slot_type === 'featured')
@@ -4556,13 +4610,13 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
             }
             $quota_message = cbia_ai_composer_image_quota_message(function_exists('cbia_get_image_provider') ? (string)cbia_get_image_provider() : '', (string)$err);
             if ($quota_message !== '') {
-                wp_send_json_error(array(
+                return cbia_ai_composer_operation_error(array(
                     'message' => $quota_message,
                     'detail' => (string)$err,
                     'detail_label' => __('Technical details', 'cbiastudio-blogflow-ai'),
                 ), 500);
             }
-            wp_send_json_error(array(
+            return cbia_ai_composer_operation_error(array(
                 'message' => $err !== '' ? $err : 'Could not regenerate image.',
             ), 500);
         }
@@ -4579,7 +4633,7 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
         }
         $url = wp_get_attachment_url($attach_id);
         if (!$url) {
-            wp_send_json_error(array('message' => 'Generated image has no valid URL.'), 500);
+            return cbia_ai_composer_operation_error(array('message' => 'Generated image has no valid URL.'), 500);
         }
 
         if ($post_id > 0) {
@@ -4611,7 +4665,7 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
             ), 'INFO');
         }
 
-        wp_send_json_success(array(
+        return array(
             'slot_type' => $slot_type,
             'idx' => (int)$slot_idx,
             'section' => (string)$section,
@@ -4621,7 +4675,7 @@ if (!function_exists('cbia_ajax_ai_composer_regenerate_image_slot')) {
             'prompt' => (string)$prompt,
             'model' => (string)$model_used,
             'html' => (string)$html,
-        ));
+        );
     }
 }
 
@@ -4646,27 +4700,41 @@ if (!function_exists('cbia_trim_metadesc')) {
 if (!function_exists('cbia_ajax_ai_composer_apply_yoast_meta')) {
     function cbia_ajax_ai_composer_apply_yoast_meta() {
         check_ajax_referer('cbia_ajax_nonce');
-        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
-        if (!$post_id || !current_user_can('edit_post', $post_id)) {
-            wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+        $fields = array_fill_keys(array('post_id', 'featured_attach_id', 'focus_keyphrase', 'meta_description', 'post_title_hint', 'content_html', 'seo_title', 'og_title', 'og_description', 'tw_title', 'tw_description', 'primary_category'), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The shared operation validates and sanitizes each allowed field.
+        $input = wp_unslash(array_intersect_key($_POST, $fields));
+        $result = cbia_ai_composer_apply_yoast_meta($input);
+        if (is_wp_error($result)) {
+            $error = $result->get_error_data();
+            wp_send_json_error($error['payload'], $error['status']);
         }
-        $featured_attach_id = isset($_POST['featured_attach_id']) ? absint(wp_unslash($_POST['featured_attach_id'])) : 0;
+        wp_send_json_success($result);
+    }
+}
 
-        $focus = isset($_POST['focus_keyphrase']) ? sanitize_text_field((string)wp_unslash($_POST['focus_keyphrase'])) : '';
-        $metad = isset($_POST['meta_description']) ? sanitize_text_field((string)wp_unslash($_POST['meta_description'])) : '';
-        $post_title_hint = isset($_POST['post_title_hint']) ? sanitize_text_field((string)wp_unslash($_POST['post_title_hint'])) : '';
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized with wp_kses_post() in the next line.
-        $content_html_raw = isset($_POST['content_html']) ? (string)wp_unslash($_POST['content_html']) : '';
+if (!function_exists('cbia_ai_composer_apply_yoast_meta')) {
+    function cbia_ai_composer_apply_yoast_meta(array $input) {
+        $post_id = isset($input['post_id']) ? absint($input['post_id']) : 0;
+        if (!$post_id || !current_user_can('edit_post', $post_id)) {
+            return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+        }
+        $featured_attach_id = isset($input['featured_attach_id']) ? absint($input['featured_attach_id']) : 0;
+
+        $focus = isset($input['focus_keyphrase']) ? sanitize_text_field((string)$input['focus_keyphrase']) : '';
+        $metad = isset($input['meta_description']) ? sanitize_text_field((string)$input['meta_description']) : '';
+        $post_title_hint = isset($input['post_title_hint']) ? sanitize_text_field((string)$input['post_title_hint']) : '';
+
+        $content_html_raw = isset($input['content_html']) ? (string)$input['content_html'] : '';
         $content_html = wp_kses_post($content_html_raw);
         if ($metad !== '') {
             $metad = cbia_trim_metadesc($metad, 139);
         }
-        $seo_title = isset($_POST['seo_title']) ? sanitize_text_field((string)wp_unslash($_POST['seo_title'])) : '';
-        $og_title = isset($_POST['og_title']) ? sanitize_text_field((string)wp_unslash($_POST['og_title'])) : '';
-        $og_desc = isset($_POST['og_description']) ? sanitize_text_field((string)wp_unslash($_POST['og_description'])) : '';
-        $tw_title = isset($_POST['tw_title']) ? sanitize_text_field((string)wp_unslash($_POST['tw_title'])) : '';
-        $tw_desc = isset($_POST['tw_description']) ? sanitize_text_field((string)wp_unslash($_POST['tw_description'])) : '';
-        $primary_category = isset($_POST['primary_category']) ? absint(wp_unslash($_POST['primary_category'])) : 0;
+        $seo_title = isset($input['seo_title']) ? sanitize_text_field((string)$input['seo_title']) : '';
+        $og_title = isset($input['og_title']) ? sanitize_text_field((string)$input['og_title']) : '';
+        $og_desc = isset($input['og_description']) ? sanitize_text_field((string)$input['og_description']) : '';
+        $tw_title = isset($input['tw_title']) ? sanitize_text_field((string)$input['tw_title']) : '';
+        $tw_desc = isset($input['tw_description']) ? sanitize_text_field((string)$input['tw_description']) : '';
+        $primary_category = isset($input['primary_category']) ? absint($input['primary_category']) : 0;
 
         // Server-side fallback to avoid empty Yoast metadesc when editor payload misses it.
         if ($metad === '') {
@@ -4830,26 +4898,40 @@ if (!function_exists('cbia_ajax_ai_composer_apply_yoast_meta')) {
             }
         }
 
-        wp_send_json_success(array(
+        return array(
             'post_id' => $post_id,
             'status' => $meta_ok ? 'ok' : 'partial',
             'meta_report' => $meta_report,
-        ));
+        );
     }
 }
 
 if (!function_exists('cbia_ajax_ai_composer_apply_terms')) {
     function cbia_ajax_ai_composer_apply_terms() {
         check_ajax_referer('cbia_ajax_nonce');
-        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+        $fields = array_fill_keys(array('post_id', 'category_ids', 'tag_ids', 'tag_names', 'featured_attach_id'), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The shared operation validates and sanitizes each allowed field.
+        $input = wp_unslash(array_intersect_key($_POST, $fields));
+        $result = cbia_ai_composer_apply_terms($input);
+        if (is_wp_error($result)) {
+            $error = $result->get_error_data();
+            wp_send_json_error($error['payload'], $error['status']);
+        }
+        wp_send_json_success($result);
+    }
+}
+
+if (!function_exists('cbia_ai_composer_apply_terms')) {
+    function cbia_ai_composer_apply_terms(array $input) {
+        $post_id = isset($input['post_id']) ? absint($input['post_id']) : 0;
         if (!$post_id || !current_user_can('edit_post', $post_id)) {
-            wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+            return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
         }
 
         $cat_ids = array();
-        if (isset($_POST['category_ids']) && is_array($_POST['category_ids'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every element is sanitized with absint() below.
-            $raw = wp_unslash($_POST['category_ids']);
+        if (isset($input['category_ids']) && is_array($input['category_ids'])) {
+
+            $raw = $input['category_ids'];
             foreach ($raw as $v) {
                 $id = absint($v);
                 if ($id > 0) $cat_ids[] = $id;
@@ -4858,9 +4940,9 @@ if (!function_exists('cbia_ajax_ai_composer_apply_terms')) {
         $cat_ids = array_values(array_unique($cat_ids));
 
         $tag_ids = array();
-        if (isset($_POST['tag_ids']) && is_array($_POST['tag_ids'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every element is sanitized with absint() below.
-            $raw = wp_unslash($_POST['tag_ids']);
+        if (isset($input['tag_ids']) && is_array($input['tag_ids'])) {
+
+            $raw = $input['tag_ids'];
             foreach ($raw as $v) {
                 $id = absint($v);
                 if ($id > 0) $tag_ids[] = $id;
@@ -4869,16 +4951,16 @@ if (!function_exists('cbia_ajax_ai_composer_apply_terms')) {
         $tag_ids = array_values(array_unique($tag_ids));
 
         $tag_names = array();
-        if (isset($_POST['tag_names']) && is_array($_POST['tag_names'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every element is sanitized with sanitize_text_field() below.
-            $raw = wp_unslash($_POST['tag_names']);
+        if (isset($input['tag_names']) && is_array($input['tag_names'])) {
+
+            $raw = $input['tag_names'];
             foreach ($raw as $name_raw) {
                 $name = sanitize_text_field((string)$name_raw);
                 if ($name !== '') $tag_names[] = $name;
             }
         }
         $tag_names = array_values(array_unique($tag_names));
-        $featured_attach_id = isset($_POST['featured_attach_id']) ? absint(wp_unslash($_POST['featured_attach_id'])) : 0;
+        $featured_attach_id = isset($input['featured_attach_id']) ? absint($input['featured_attach_id']) : 0;
 
         if (!empty($cat_ids)) {
             wp_set_post_categories($post_id, $cat_ids, false);
@@ -4921,36 +5003,50 @@ if (!function_exists('cbia_ajax_ai_composer_apply_terms')) {
             }
         }
 
-        wp_send_json_success(array(
+        return array(
             'post_id' => (int)$post_id,
             'categories' => array_values(array_map('intval', wp_get_post_categories($post_id, array('fields' => 'ids')))),
             'tags' => array_values(array_map('intval', wp_get_post_terms($post_id, 'post_tag', array('fields' => 'ids')))),
             'tag_names' => array_values(array_map('sanitize_text_field', wp_get_post_terms($post_id, 'post_tag', array('fields' => 'names')))),
             'featured_attach_id' => (int)get_post_thumbnail_id($post_id),
-        ));
+        );
     }
 }
 
 if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
     function cbia_ajax_ai_composer_apply_full_post() {
         check_ajax_referer('cbia_ajax_nonce');
+        $fields = array_fill_keys(array('post_id', 'title', 'content_html', 'featured_attach_id', 'focus_keyphrase', 'meta_description', 'post_language', 'include_faq', 'internal_image_style', 'category_ids', 'tag_ids', 'tag_names'), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The shared operation validates and sanitizes each allowed field.
+        $input = wp_unslash(array_intersect_key($_POST, $fields));
+        $result = cbia_ai_composer_apply_full_post($input);
+        if (is_wp_error($result)) {
+            $error = $result->get_error_data();
+            wp_send_json_error($error['payload'], $error['status']);
+        }
+        wp_send_json_success($result);
+    }
+}
 
-        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
-        $title = isset($_POST['title']) ? (string)wp_unslash($_POST['title']) : '';
-        $html = isset($_POST['content_html']) ? (string)wp_unslash($_POST['content_html']) : '';
-        $featured_attach_id = isset($_POST['featured_attach_id']) ? absint(wp_unslash($_POST['featured_attach_id'])) : 0;
-        $focus = isset($_POST['focus_keyphrase']) ? sanitize_text_field((string)wp_unslash($_POST['focus_keyphrase'])) : '';
-        $metad = isset($_POST['meta_description']) ? sanitize_text_field((string)wp_unslash($_POST['meta_description'])) : '';
-        $post_language = isset($_POST['post_language']) ? sanitize_text_field((string)wp_unslash($_POST['post_language'])) : '';
-        $include_faq = isset($_POST['include_faq']) ? absint(wp_unslash($_POST['include_faq'])) : 1;
-        $internal_image_style = isset($_POST['internal_image_style']) ? sanitize_key((string)wp_unslash($_POST['internal_image_style'])) : '';
+if (!function_exists('cbia_ai_composer_apply_full_post')) {
+    function cbia_ai_composer_apply_full_post(array $input, bool $infer_attachments = true) {
+
+        $post_id = isset($input['post_id']) ? absint($input['post_id']) : 0;
+        $title = isset($input['title']) ? (string)$input['title'] : '';
+        $html = isset($input['content_html']) ? (string)$input['content_html'] : '';
+        $featured_attach_id = isset($input['featured_attach_id']) ? absint($input['featured_attach_id']) : 0;
+        $focus = isset($input['focus_keyphrase']) ? sanitize_text_field((string)$input['focus_keyphrase']) : '';
+        $metad = isset($input['meta_description']) ? sanitize_text_field((string)$input['meta_description']) : '';
+        $post_language = isset($input['post_language']) ? sanitize_text_field((string)$input['post_language']) : '';
+        $include_faq = isset($input['include_faq']) ? absint($input['include_faq']) : 1;
+        $internal_image_style = isset($input['internal_image_style']) ? sanitize_key((string)$input['internal_image_style']) : '';
         if (!in_array($internal_image_style, array('banner', 'normal'), true)) {
             $internal_image_style = '';
         }
         $internal_images_enabled = cbia_cap_enabled('internal_images');
 
         if ($title === '' || $html === '') {
-            wp_send_json_error(array('message' => __('Title or content is missing.', 'cbiastudio-blogflow-ai')), 400);
+            return cbia_ai_composer_operation_error(array('message' => __('Title or content is missing.', 'cbiastudio-blogflow-ai')), 400);
         }
 
         if ($post_language !== '' && function_exists('cbia_normalize_faq_heading_for_language')) {
@@ -4999,12 +5095,12 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
         $title = $safe_fields['post_title'];
         $html = $safe_fields['post_content'];
         if ($title === '' || $html === '') {
-            wp_send_json_error(array('message' => __('Title or content is missing.', 'cbiastudio-blogflow-ai')), 400);
+            return cbia_ai_composer_operation_error(array('message' => __('Title or content is missing.', 'cbiastudio-blogflow-ai')), 400);
         }
 
         if ($post_id > 0) {
             if (!current_user_can('edit_post', $post_id)) {
-                wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+                return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
             }
             $update_postarr = array(
                 'ID' => $post_id,
@@ -5017,11 +5113,11 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
             }
             $result = wp_update_post($update_postarr, true);
             if (is_wp_error($result)) {
-                wp_send_json_error(array('message' => $result->get_error_message()), 500);
+                return cbia_ai_composer_operation_error(array('message' => $result->get_error_message()), 500);
             }
         } else {
             if (!current_user_can('edit_posts')) {
-                wp_send_json_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
+                return cbia_ai_composer_operation_error(array('message' => __('Unauthorized', 'cbiastudio-blogflow-ai')), 403);
             }
             $created = wp_insert_post(array(
                 'post_type' => 'post',
@@ -5032,7 +5128,7 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
             ), true);
             if (is_wp_error($created) || !$created) {
                 $err = is_wp_error($created) ? $created->get_error_message() : __('Could not create draft.', 'cbiastudio-blogflow-ai');
-                wp_send_json_error(array('message' => $err), 500);
+                return cbia_ai_composer_operation_error(array('message' => $err), 500);
             }
             $post_id = (int)$created;
         }
@@ -5061,7 +5157,7 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
             }
         }
 
-        if ($featured_attach_id <= 0 && preg_match('/<img[^>]+src=("|\')([^"\']+)\\1/i', (string)$html, $featured_match)) {
+        if ($infer_attachments && $featured_attach_id <= 0 && preg_match('/<img[^>]+src=("|\')([^"\']+)\\1/i', (string)$html, $featured_match)) {
             $fallback_src = esc_url_raw((string)($featured_match[2] ?? ''));
             if ($fallback_src !== '') {
                 $fallback_src = preg_replace('/\\?.*$/', '', (string)$fallback_src);
@@ -5079,7 +5175,7 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
         }
 
         // Persist internal preview images as real media attachments attached to this post.
-        if ($internal_images_enabled && preg_match_all('/<img[^>]+src=("|\')([^"\']+)\\1/i', (string)$html, $img_matches) && !empty($img_matches[2])) {
+        if ($infer_attachments && $internal_images_enabled && preg_match_all('/<img[^>]+src=("|\')([^"\']+)\\1/i', (string)$html, $img_matches) && !empty($img_matches[2])) {
             foreach ((array)$img_matches[2] as $src_url) {
                 $src = esc_url_raw((string)$src_url);
                 if ($src !== '') {
@@ -5097,9 +5193,9 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
         }
 
         $cat_ids = array();
-        if (isset($_POST['category_ids']) && is_array($_POST['category_ids'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every element is sanitized with absint() below.
-            foreach (wp_unslash($_POST['category_ids']) as $v) {
+        if (isset($input['category_ids']) && is_array($input['category_ids'])) {
+
+            foreach ($input['category_ids'] as $v) {
                 $id = absint($v);
                 if ($id > 0) $cat_ids[] = $id;
             }
@@ -5110,18 +5206,18 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
         }
 
         $tag_ids = array();
-        if (isset($_POST['tag_ids']) && is_array($_POST['tag_ids'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every element is sanitized with absint() below.
-            foreach (wp_unslash($_POST['tag_ids']) as $v) {
+        if (isset($input['tag_ids']) && is_array($input['tag_ids'])) {
+
+            foreach ($input['tag_ids'] as $v) {
                 $id = absint($v);
                 if ($id > 0) $tag_ids[] = $id;
             }
             $tag_ids = array_values(array_unique($tag_ids));
         }
         $tag_names = array();
-        if (isset($_POST['tag_names']) && is_array($_POST['tag_names'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every element is sanitized with sanitize_text_field() below.
-            foreach (wp_unslash($_POST['tag_names']) as $name_raw) {
+        if (isset($input['tag_names']) && is_array($input['tag_names'])) {
+
+            foreach ($input['tag_names'] as $name_raw) {
                 $name = sanitize_text_field((string)$name_raw);
                 if ($name !== '') $tag_names[] = $name;
             }
@@ -5264,7 +5360,7 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
             }
         }
 
-        wp_send_json_success(array(
+        return array(
             'post_id' => (int)$post_id,
             'title' => function_exists('cbia_ai_composer_normalize_title_value')
                 ? cbia_ai_composer_normalize_title_value((string)get_the_title((int)$post_id), get_post((int)$post_id))
@@ -5277,7 +5373,7 @@ if (!function_exists('cbia_ajax_ai_composer_apply_full_post')) {
             'category_ids' => array_values(array_map('intval', wp_get_post_categories($post_id, array('fields' => 'ids')))),
             'tag_ids' => array_values(array_map('intval', wp_get_post_terms($post_id, 'post_tag', array('fields' => 'ids')))),
             'tag_names' => array_values(array_map('sanitize_text_field', wp_get_post_terms($post_id, 'post_tag', array('fields' => 'names')))),
-        ));
+        );
     }
 }
 
@@ -5387,10 +5483,17 @@ if (!function_exists('cbia_ajax_set_stop')) {
         if (!current_user_can('manage_options')) wp_send_json_error(['msg' => __('Unauthorized', 'cbiastudio-blogflow-ai')], 403);
 
         $stop = isset($_POST['stop']) ? (int) $_POST['stop'] : 0;
+        cbia_set_generation_paused($stop === 1);
+        wp_send_json_success(['stop' => $stop === 1 ? 1 : 0]);
+    }
+}
+
+if (!function_exists('cbia_set_generation_paused')) {
+    function cbia_set_generation_paused(bool $paused): void {
         if (function_exists('cbia_set_stop_flag')) {
-            cbia_set_stop_flag($stop === 1);
+            cbia_set_stop_flag($paused);
         }
-        if ($stop === 1) {
+        if ($paused) {
             $state = function_exists('cbia_oldposts_get_active_run_state') ? cbia_oldposts_get_active_run_state() : array();
             if (!empty($state) && !empty($state['run_id']) && function_exists('cbia_oldposts_is_state_active') && cbia_oldposts_is_state_active($state)) {
                 $state['status'] = 'stopping';
@@ -5404,9 +5507,8 @@ if (!function_exists('cbia_ajax_set_stop')) {
             wp_clear_scheduled_hook('cbia_generation_event');
         }
         if (function_exists('cbia_log')) {
-            cbia_log($stop === 1 ? 'STOP enabled (generation paused).' : 'STOP disabled (generation resumed).', 'INFO');
+            cbia_log($paused ? 'STOP enabled (generation paused).' : 'STOP disabled (generation resumed).', 'INFO');
         }
-        wp_send_json_success(['stop' => $stop === 1 ? 1 : 0]);
     }
 }
 
@@ -6703,13 +6805,23 @@ if (!function_exists('cbia_ajax_regen_image')) {
         $type = isset($_POST['type']) ? sanitize_key((string)$_POST['type']) : '';
         $idx = isset($_POST['idx']) ? (int)$_POST['idx'] : 0;
 
+        $result = cbia_regenerate_post_image($post_id, $type, $idx);
+        if (is_wp_error($result)) {
+            wp_send_json_error(['message' => $result->get_error_message()], (int) $result->get_error_data()['status']);
+        }
+        wp_send_json_success($result);
+    }
+}
+
+if (!function_exists('cbia_regenerate_post_image')) {
+    function cbia_regenerate_post_image(int $post_id, string $type, int $idx) {
         if ($post_id <= 0 || ($type !== 'featured' && $type !== 'internal')) {
-            wp_send_json_error(['message' => 'Invalid parameters'], 400);
+            return new WP_Error('invalid_image_parameters', 'Invalid parameters', array('status' => 400));
         }
 
         $post = get_post($post_id);
         if (!$post) {
-            wp_send_json_error(['message' => 'Post not found'], 404);
+            return new WP_Error('image_post_not_found', 'Post not found', array('status' => 404));
         }
 
         $title = get_the_title($post_id);
@@ -6749,7 +6861,7 @@ if (!function_exists('cbia_ajax_regen_image')) {
                 cbia_costes_record_failed_attempts($post_id, $attempts, array('type' => 'image', 'prompt' => $prompt, 'section' => $section));
             }
             cbia_log(sprintf('Regenerate image: failed post %d (%s %d): %s', (int)$post_id, (string)$type, (int)$idx, (string)($err ?: '')), 'ERROR');
-            wp_send_json_error(['message' => $err ?: 'Could not generate image'], 500);
+            return new WP_Error('image_generation_failed', $err ?: 'Could not generate image', array('status' => 500));
         }
 
         if (!empty($attempts) && function_exists('cbia_costes_record_failed_attempts')) {
@@ -6786,7 +6898,7 @@ if (!function_exists('cbia_ajax_regen_image')) {
             cbia_set_post_image_descs($post_id, $img_descs);
 
             cbia_log(sprintf('Regenerate image: featured OK post %d attach_id=%d', (int)$post_id, (int)$attach_id), 'INFO');
-            wp_send_json_success(['ok' => 1, 'attach_id' => (int)$attach_id]);
+            return ['ok' => 1, 'attach_id' => (int)$attach_id];
         }
 
         // Interna: reemplazar en contenido
@@ -6851,11 +6963,11 @@ if (!function_exists('cbia_ajax_regen_image')) {
         }
 
         cbia_log(sprintf('Regenerate image: internal OK post %d idx=%d attach_id=%d', (int)$post_id, (int)$idx, (int)$attach_id), 'INFO');
-        wp_send_json_success([
+        return [
             'ok' => 1,
             'attach_id' => (int)$attach_id,
             'replaced' => $replaced ? 1 : 0,
-        ]);
+        ];
     }
 }
 

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CBIAStudio BlogFlow AI 3.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-10-29 21:53+0100\n"
+"POT-Creation-Date: 2026-11-25 11:08+0100\n"
 "PO-Revision-Date: 2026-08-24 11:15+0200\n"
 "Last-Translator: CBIAStudio\n"
 "Language-Team: Spanish\n"
@@ -201,21 +201,21 @@ msgid "Could not load Usage."
 msgstr "No se pudo cargar Uso."
 
 #: includes/admin/views/blog.php:152 includes/admin/views/blog.php:169
-#: includes/core/hooks.php:5421 includes/core/hooks.php:5466
+#: includes/core/hooks.php:5523 includes/core/hooks.php:5568
 #: includes/services/blog-service.php:348
 #: includes/services/blog-service.php:381
 msgid "idle"
 msgstr "inactivo"
 
 #: includes/admin/views/blog.php:153 includes/admin/views/blog.php:171
-#: includes/admin/views/blog.php:172 includes/core/hooks.php:5422
-#: includes/core/hooks.php:5469 includes/core/hooks.php:5470
+#: includes/admin/views/blog.php:172 includes/core/hooks.php:5524
+#: includes/core/hooks.php:5571 includes/core/hooks.php:5572
 #: includes/services/blog-service.php:349
 #: includes/services/blog-service.php:384
 msgid "(no records)"
 msgstr "(sin registros)"
 
-#: includes/admin/views/blog.php:165 includes/core/hooks.php:5462
+#: includes/admin/views/blog.php:165 includes/core/hooks.php:5564
 #: includes/services/blog-service.php:377
 #, php-format
 msgid "RUNNING | idx %1$d of %2$d"
@@ -1069,7 +1069,7 @@ msgstr "Obtener clave API"
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: includes/admin/views/config.php:190 includes/core/hooks.php:4562
+#: includes/admin/views/config.php:190 includes/core/hooks.php:4616
 msgid "Technical details"
 msgstr "Detalles técnicos"
 
@@ -1478,6 +1478,7 @@ msgstr ""
 "De forma predeterminada, se prueba el siguiente modelo si hay un error."
 
 #: includes/admin/views/config.php:582
+#: includes/connectivity/class-cbia-connectivity-admin.php:92
 msgid "Integrations"
 msgstr "Integraciones"
 
@@ -2938,6 +2939,7 @@ msgid "Section"
 msgstr "Sección"
 
 #: includes/admin/views/usage.php:241 includes/admin/views/usage.php:372
+#: includes/connectivity/class-cbia-connectivity-admin.php:126
 msgid "Status"
 msgstr "Estado"
 
@@ -3248,6 +3250,89 @@ msgstr "Aplicar recálculo"
 msgid "Could not load Yoast."
 msgstr "No se pudo cargar Yoast."
 
+#: includes/connectivity/class-cbia-connectivity-admin.php:16
+#: includes/connectivity/class-cbia-connectivity-admin.php:88
+msgid "AI Connectivity"
+msgstr "Conectividad con IA"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:56
+msgid "Enter comma-separated WordPress user IDs."
+msgstr "Introduce los ID de usuario de WordPress separados por comas."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:61
+msgid "Each user ID must belong to a member of this site."
+msgstr "Cada ID de usuario debe pertenecer a un miembro de este sitio."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:70
+msgid "The operation journal could not be created."
+msgstr "No se pudo crear el registro de operaciones."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:93
+msgid ""
+"Enable each integration and grant specific tools to WordPress users. Write "
+"access is a separate switch for each integration."
+msgstr ""
+"Activa cada integración y concede herramientas específicas a usuarios de "
+"WordPress. Cada integración tiene su propio control de escritura."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:99
+msgid "Enabled"
+msgstr "Activado"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:103
+msgid "Allow write and paid operations"
+msgstr "Permitir escritura y operaciones de pago"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:107
+msgid "Tool permissions"
+msgstr "Permisos de herramientas"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:108
+msgid ""
+"Enter comma-separated WordPress user IDs. Empty fields deny the tool to "
+"everyone. Existing WordPress permissions still apply."
+msgstr ""
+"Introduce los ID de usuario de WordPress separados por comas. Si el campo "
+"queda vacío, nadie podrá usar la herramienta. Se mantienen los permisos de "
+"WordPress."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:110
+#: includes/connectivity/class-cbia-connectivity-admin.php:126
+msgid "Tool"
+msgstr "Herramienta"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:110
+msgid "Access"
+msgstr "Acceso"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:110
+msgid "Allowed user IDs"
+msgstr "ID de usuarios autorizados"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:115
+msgid "Read"
+msgstr "Lectura"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:115
+msgid "Write / paid"
+msgstr "Escritura o pago"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:124
+msgid "Recent operations"
+msgstr "Operaciones recientes"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:126
+msgid "UTC time"
+msgstr "Hora UTC"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:126
+msgid "User ID"
+msgstr "ID de usuario"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:126
+msgid "Integration"
+msgstr "Integración"
+
 #: includes/core/hooks.php:87 includes/core/hooks.php:91
 msgid "Blog profile"
 msgstr "Perfil del blog"
@@ -3257,7 +3342,7 @@ msgid "Auto"
 msgstr "Automático"
 
 #: includes/core/hooks.php:307 includes/core/hooks.php:3775
-#: includes/core/hooks.php:3776 includes/core/hooks.php:4244
+#: includes/core/hooks.php:3776 includes/core/hooks.php:4271
 msgid "Unauthorized."
 msgstr "No autorizado."
 
@@ -3299,22 +3384,22 @@ msgstr "Intento de API no asignado"
 
 #: includes/core/hooks.php:2437 includes/core/hooks.php:3679
 #: includes/core/hooks.php:3859 includes/core/hooks.php:4032
-#: includes/core/hooks.php:4047 includes/core/hooks.php:4064
-#: includes/core/hooks.php:4077 includes/core/hooks.php:4139
-#: includes/core/hooks.php:4429 includes/core/hooks.php:4432
-#: includes/core/hooks.php:4477 includes/core/hooks.php:4480
-#: includes/core/hooks.php:4651 includes/core/hooks.php:4846
-#: includes/core/hooks.php:5007 includes/core/hooks.php:5024
-#: includes/core/hooks.php:5287 includes/core/hooks.php:5310
-#: includes/core/hooks.php:5348 includes/core/hooks.php:5360
-#: includes/core/hooks.php:5387 includes/core/hooks.php:5416
-#: includes/core/hooks.php:5493 includes/core/hooks.php:5703
-#: includes/core/hooks.php:6318 includes/core/hooks.php:6402
-#: includes/core/hooks.php:6472 includes/core/hooks.php:6489
-#: includes/core/hooks.php:6534 includes/core/hooks.php:6576
-#: includes/core/hooks.php:6600 includes/core/hooks.php:6654
-#: includes/core/hooks.php:6700 includes/core/hooks.php:6865
-#: includes/core/hooks.php:6904
+#: includes/core/hooks.php:4058 includes/core/hooks.php:4071
+#: includes/core/hooks.php:4084 includes/core/hooks.php:4146
+#: includes/core/hooks.php:4470 includes/core/hooks.php:4473
+#: includes/core/hooks.php:4531 includes/core/hooks.php:4534
+#: includes/core/hooks.php:4719 includes/core/hooks.php:4928
+#: includes/core/hooks.php:5103 includes/core/hooks.php:5120
+#: includes/core/hooks.php:5383 includes/core/hooks.php:5406
+#: includes/core/hooks.php:5444 includes/core/hooks.php:5456
+#: includes/core/hooks.php:5483 includes/core/hooks.php:5518
+#: includes/core/hooks.php:5595 includes/core/hooks.php:5805
+#: includes/core/hooks.php:6420 includes/core/hooks.php:6504
+#: includes/core/hooks.php:6574 includes/core/hooks.php:6591
+#: includes/core/hooks.php:6636 includes/core/hooks.php:6678
+#: includes/core/hooks.php:6702 includes/core/hooks.php:6756
+#: includes/core/hooks.php:6802 includes/core/hooks.php:6977
+#: includes/core/hooks.php:7016
 msgid "Unauthorized"
 msgstr "No autorizado"
 
@@ -3351,7 +3436,7 @@ msgstr "Las palabras objetivo se actualizarán según la longitud seleccionada."
 msgid "Number of internal images"
 msgstr "Número de imágenes internas"
 
-#: includes/core/hooks.php:3489 includes/core/hooks.php:4488
+#: includes/core/hooks.php:3489 includes/core/hooks.php:4542
 msgid "Internal images are available in Pro only."
 msgstr "Las imágenes internas solo están disponibles en Pro."
 
@@ -3522,7 +3607,7 @@ msgid "Save key"
 msgstr "Guardar clave"
 
 #: includes/core/hooks.php:3723 includes/core/hooks.php:3875
-#: includes/core/hooks.php:5333
+#: includes/core/hooks.php:5429
 msgid "Preview service unavailable"
 msgstr "Servicio de vista previa no disponible"
 
@@ -3534,17 +3619,17 @@ msgstr "Servicio de vista previa no disponible."
 msgid "Starting preview..."
 msgstr "Iniciando vista previa..."
 
-#: includes/core/hooks.php:3863 includes/core/hooks.php:5315
+#: includes/core/hooks.php:3863 includes/core/hooks.php:5411
 msgid "Preview token is required."
 msgstr "Se requiere token de vista previa."
 
 #: includes/core/hooks.php:3992 includes/core/hooks.php:4036
-#: includes/core/hooks.php:4049 includes/core/hooks.php:4066
-#: includes/core/hooks.php:4085 includes/core/hooks.php:4146
+#: includes/core/hooks.php:4060 includes/core/hooks.php:4073
+#: includes/core/hooks.php:4092 includes/core/hooks.php:4153
 msgid "Invalid provider."
 msgstr "Proveedor no válido."
 
-#: includes/core/hooks.php:3994 includes/core/hooks.php:4107
+#: includes/core/hooks.php:3994 includes/core/hooks.php:4114
 msgid "That provider has no saved API key."
 msgstr "Ese proveedor no tiene una clave API guardada."
 
@@ -3562,7 +3647,7 @@ msgstr "La conexión con el proveedor falló con HTTP %d."
 msgid "The provider returned an invalid response."
 msgstr "El proveedor devolvió una respuesta no válida."
 
-#: includes/core/hooks.php:4025 includes/core/hooks.php:4227
+#: includes/core/hooks.php:4025 includes/core/hooks.php:4234
 msgid "Connection verified."
 msgstr "Conexión verificada."
 
@@ -3575,75 +3660,75 @@ msgstr "La clave API es obligatoria."
 msgid "The %s API key was saved successfully."
 msgstr "La clave API de %s se ha guardado correctamente."
 
-#: includes/core/hooks.php:4069
+#: includes/core/hooks.php:4076
 #, php-format
 msgid "%s was disconnected."
 msgstr "%s se ha desconectado."
 
-#: includes/core/hooks.php:4088 includes/core/hooks.php:4149
+#: includes/core/hooks.php:4095 includes/core/hooks.php:4156
 msgid "The image provider does not support image generation."
 msgstr "El proveedor de imágenes no admite la generación de imágenes."
 
-#: includes/core/hooks.php:4100 includes/core/hooks.php:4176
+#: includes/core/hooks.php:4107 includes/core/hooks.php:4183
 msgid "API key cannot be empty."
 msgstr "La clave API no puede estar vacía."
 
-#: includes/core/hooks.php:4121
+#: includes/core/hooks.php:4128
 msgid "API key saved."
 msgstr "Clave API guardada."
 
-#: includes/core/hooks.php:4200
+#: includes/core/hooks.php:4207
 msgid "Could not build provider validation URL."
 msgstr "No se pudo crear la URL de validación del proveedor."
 
-#: includes/core/hooks.php:4241
+#: includes/core/hooks.php:4268
 msgid "Invalid post."
 msgstr "Publicación no válida."
 
-#: includes/core/hooks.php:4438
+#: includes/core/hooks.php:4478
 msgid "Empty snapshot."
 msgstr "Instantánea vacía."
 
-#: includes/core/hooks.php:4443
+#: includes/core/hooks.php:4483
 msgid "Invalid snapshot."
 msgstr "Instantánea no válida."
 
-#: includes/core/hooks.php:4465
+#: includes/core/hooks.php:4505
 msgid "The Google Gemini image quota has been temporarily exhausted."
 msgstr "La cuota de Google Gemini para imágenes se ha agotado temporalmente."
 
-#: includes/core/hooks.php:4466
+#: includes/core/hooks.php:4506
 msgid "Try again later or change the image provider or model in Settings."
 msgstr ""
 "Prueba de nuevo más tarde o cambia el proveedor o el modelo de imagen en "
 "Ajustes."
 
-#: includes/core/hooks.php:4485
+#: includes/core/hooks.php:4539
 msgid "Invalid slot."
 msgstr "Ranura no válida."
 
-#: includes/core/hooks.php:4953 includes/core/hooks.php:5002
+#: includes/core/hooks.php:5049 includes/core/hooks.php:5098
 msgid "Title or content is missing."
 msgstr "Falta título o contenido."
 
-#: includes/core/hooks.php:5034
+#: includes/core/hooks.php:5130
 msgid "Could not create draft."
 msgstr "No se pudo crear el borrador."
 
-#: includes/core/hooks.php:5453 includes/services/blog-service.php:368
+#: includes/core/hooks.php:5555 includes/services/blog-service.php:368
 #, php-format
 msgid "PAUSED | idx %1$d of %2$d | %3$s"
 msgstr "EN PAUSA | idx %1$d de %2$d | %3$s"
 
-#: includes/core/hooks.php:5497
+#: includes/core/hooks.php:5599
 msgid "cbia_set_stop_flag unavailable"
 msgstr "cbia_set_stop_flag no disponible"
 
-#: includes/core/hooks.php:5666
+#: includes/core/hooks.php:5768
 msgid "cbia_run_generate_blogs unavailable"
 msgstr "cbia_run_generate_blogs no disponible"
 
-#: includes/core/hooks.php:5917
+#: includes/core/hooks.php:6019
 #, php-format
 msgid ""
 "START v3 AJAX | batch=%1$d | scope=%2$s | filter=%3$s | older_than_days=%4$d "
@@ -3654,7 +3739,7 @@ msgstr ""
 "older_than_days=%4$d | de=%5$s | a=%6$s | images_limit=%7$d | ids=%8$s | "
 "categoría=%9$d | autor=%10$d | dry_run=%11$s"
 
-#: includes/core/hooks.php:5934 includes/engine/oldposts.php:1465
+#: includes/core/hooks.php:6036 includes/engine/oldposts.php:1465
 #, php-format
 msgid ""
 "ACTIONS | note=%1$s(force=%2$s) | "
@@ -3675,19 +3760,19 @@ msgstr ""
 "featured_only=%19$s(fuerza=%20$s,remove_old=%21$s) | "
 "categorías=%22$s(fuerza=%23$s) | etiquetas=%24$s(fuerza=%25$s)"
 
-#: includes/core/hooks.php:5963 includes/engine/oldposts.php:1495
+#: includes/core/hooks.php:6065 includes/engine/oldposts.php:1495
 msgid ""
 "NOTE: specific IDs were provided. Date/category/author filters are ignored."
 msgstr ""
 "NOTA: se proporcionaron identificaciones específicas. Se ignoran los filtros "
 "de fecha/categoría/autor."
 
-#: includes/core/hooks.php:6239 includes/core/hooks.php:6440
+#: includes/core/hooks.php:6341 includes/core/hooks.php:6542
 #, php-format
 msgid "TRAMO AJAX | ids=%1$s | size=%2$d"
 msgstr "TRAMO AJAX | ids=%1$s | tamaño = %2$d"
 
-#: includes/core/hooks.php:6257 includes/core/hooks.php:6446
+#: includes/core/hooks.php:6359 includes/core/hooks.php:6548
 #, php-format
 msgid ""
 "FIN TRAMO AJAX | ids=%1$s | processed=%2$d | ok=%3$d | skip=%4$d | fail=%5$d"
@@ -3695,11 +3780,11 @@ msgstr ""
 "FIN TRAMO AJAX | ids=%1$s | procesado=%2$d | ok=%3$d | saltar=%4$d | "
 "falla=%5$d"
 
-#: includes/core/hooks.php:6325
+#: includes/core/hooks.php:6427
 msgid "Unsupported action"
 msgstr "Acción no admitida"
 
-#: includes/core/hooks.php:6331
+#: includes/core/hooks.php:6433
 msgid ""
 "There is already an old posts batch running. Wait for it to finish or stop "
 "it first."
@@ -3707,23 +3792,23 @@ msgstr ""
 "Ya hay un lote de publicaciones antiguas en ejecución. Espere a que termine "
 "o deténgalo primero."
 
-#: includes/core/hooks.php:6404
+#: includes/core/hooks.php:6506
 msgid "Old posts runner unavailable"
 msgstr "Corredor de publicaciones antiguas no disponible"
 
-#: includes/core/hooks.php:6431
+#: includes/core/hooks.php:6533
 msgid "Chunk without valid IDs"
 msgstr "Fragmento sin ID válidos"
 
-#: includes/core/hooks.php:6874
+#: includes/core/hooks.php:6986
 msgid "Invalid provider"
 msgstr "Proveedor no válido"
 
-#: includes/core/hooks.php:6905
+#: includes/core/hooks.php:7017
 msgid "Recalculation unavailable."
 msgstr "Nuevo cálculo no disponible."
 
-#: includes/core/hooks.php:6907
+#: includes/core/hooks.php:7019
 msgid "Explicit confirmation is required."
 msgstr "Se requiere confirmación explícita."
 

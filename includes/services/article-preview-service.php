@@ -615,9 +615,9 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 if (!$dt) {
                     $dt = date_create($raw_date, wp_timezone());
                 }
-                if (!$dt) {
+                if (!$dt || $dt->getTimestamp() <= time() + MINUTE_IN_SECONDS) {
                     delete_transient($create_lock_key);
-                    return new WP_Error('invalid_schedule_date', 'Invalid schedule date/time.');
+                    return new WP_Error('invalid_schedule_date', 'Choose a schedule date more than one minute in the future.');
                 }
                 $post_date_mysql = $dt->format('Y-m-d H:i:s');
             }
@@ -635,6 +635,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 if ($post_status === 'future') {
                     $update['post_date'] = $post_date_mysql;
                     $update['post_date_gmt'] = get_gmt_from_date($post_date_mysql);
+                    $update['edit_date'] = true;
                 }
                 $updated_id = wp_update_post($update, true);
                 if (is_wp_error($updated_id) || !$updated_id) {
@@ -655,18 +656,12 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     delete_transient($create_lock_key);
                     return new WP_Error('duplicate_title', "Post '{$title}' already exists.");
                 }
-                list($ok_post, $created_id, $post_err) = cbia_create_post_in_wp_engine($title, $html, $featured_attach_id, $post_date_mysql);
+                list($ok_post, $created_id, $post_err) = cbia_create_post_in_wp_engine($title, $html, $featured_attach_id, $post_date_mysql, $post_status);
                 if (!$ok_post || !$created_id) {
                     delete_transient($create_lock_key);
                     return new WP_Error('create_post_failed', $post_err ?: 'Could not create post from preview.');
                 }
                 $post_id = (int)$created_id;
-                if ($post_status === 'draft') {
-                    wp_update_post(array(
-                        'ID' => $post_id,
-                        'post_status' => 'draft',
-                    ));
-                }
                 $this->persist_preview_usage($post_id, $payload);
             }
             $this->delete_preview_payload($user_id, $token);

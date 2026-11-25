@@ -1,4 +1,4 @@
-# CBIAStudio BlogFlow with AI (WordPress) v3.0.0
+# CBIAStudio BlogFlow with AI (WordPress) v3.1.0
 
 CBIAStudio BlogFlow with AI provides a controlled AI workflow for WordPress posts:
 

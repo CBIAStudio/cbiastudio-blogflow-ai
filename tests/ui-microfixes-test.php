@@ -27,6 +27,11 @@ function sanitize_key($value) { return preg_replace('/[^a-z0-9_\-]/', '', strtol
 function sanitize_text_field($value) { return trim(strip_tags((string)$value)); }
 function sanitize_textarea_field($value) { return trim(strip_tags((string)$value)); }
 function wp_unslash($value) { return $value; }
+class WP_Error {
+    public function __construct($code, $message, private array $data) {}
+    public function get_error_data(): array { return $this->data; }
+}
+function is_wp_error($value) { return $value instanceof WP_Error; }
 function __($text, $domain = null) { return (string)$text; }
 function check_ajax_referer($action) { return true; }
 function current_user_can($capability) { return true; }
@@ -83,6 +88,8 @@ function ui_fix_regenerate($provider, $error) {
 
 $hooks = file_get_contents($root . '/includes/core/hooks.php');
 eval(ui_fix_extract_function($hooks, 'cbia_ai_composer_image_quota_message') . ';');
+eval(ui_fix_extract_function($hooks, 'cbia_ai_composer_operation_error') . ';');
+eval(ui_fix_extract_function($hooks, 'cbia_ai_composer_regenerate_image_slot') . ';');
 eval(ui_fix_extract_function($hooks, 'cbia_ajax_ai_composer_regenerate_image_slot') . ';');
 
 // 1. Google image quota errors get a short, actionable message.

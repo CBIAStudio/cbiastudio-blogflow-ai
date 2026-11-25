@@ -21,6 +21,7 @@ if (CBIA_Lifecycle::pro_plugin_installed()) {
 $cbia_options = array(
     // Core configuration, state, and legacy data.
     'cbia_settings',
+    'cbia_connectivity',
     'cbia_activity_log',
     'cbia_log_counter',
     'cbia_stop_generation',
@@ -57,6 +58,12 @@ $cbia_options = array(
 
 foreach ($cbia_options as $cbia_option) {
     delete_option($cbia_option);
+}
+
+$cbia_connectivity_db = $GLOBALS['wpdb'] ?? null;
+if (isset($cbia_connectivity_db->prefix) && is_callable(array($cbia_connectivity_db, 'query')) && is_callable(array($cbia_connectivity_db, 'prepare'))) {
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Drop the shared journal on final uninstall.
+    $cbia_connectivity_db->query($cbia_connectivity_db->prepare('DROP TABLE IF EXISTS %i', $cbia_connectivity_db->prefix . 'cbia_connectivity_log'));
 }
 
 // Deterministic per-site transients.

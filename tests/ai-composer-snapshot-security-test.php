@@ -205,6 +205,8 @@ $load_source = snapshot_test_extract_function($hooks_source, 'cbia_ajax_ai_compo
 eval($sanitizer_source);
 eval($builder_source);
 eval($load_source);
+$shared_load_source = snapshot_test_extract_function($hooks_source, 'cbia_ai_composer_load_snapshot');
+eval($shared_load_source);
 
 $legitimate_html = '<p>Contenido legitimo <strong>Cafe Tokyo</strong>.</p>'
     . '<h2>Seccion</h2><ul><li>Uno</li><li>Dos</li></ul>'
@@ -305,13 +307,13 @@ snapshot_test_check(strpos($builder_source, "function_exists('cbia_ai_composer_s
 $initial_sanitize_pos = strpos($hooks_source, '$initial_snapshot = cbia_ai_composer_sanitize_snapshot($initial_snapshot);');
 $initial_json_pos = strpos($hooks_source, '$initial_snapshot_json = (string) wp_json_encode($initial_snapshot);');
 snapshot_test_check($initial_sanitize_pos !== false && $initial_json_pos !== false && $initial_sanitize_pos < $initial_json_pos, 'metabox initial snapshot is sanitized before JSON serialization');
-$load_build_pos = strpos($load_source, '$snapshot = cbia_ai_composer_build_snapshot_from_post(');
-$load_sanitize_pos = strpos($load_source, '$snapshot = cbia_ai_composer_sanitize_snapshot($snapshot);');
-$load_send_pos = strpos($load_source, 'wp_send_json_success(array(');
-snapshot_test_check(strpos($load_source, '$snapshot_built_from_post = empty($snapshot);') !== false, 'load endpoint explicitly tracks rebuilt snapshots');
+$load_build_pos = strpos($shared_load_source, '$snapshot = cbia_ai_composer_build_snapshot_from_post(');
+$load_sanitize_pos = strpos($shared_load_source, '$snapshot = cbia_ai_composer_sanitize_snapshot($snapshot);');
+$load_send_pos = strpos($shared_load_source, 'return array(');
+snapshot_test_check(strpos($shared_load_source, '$snapshot_built_from_post = empty($snapshot);') !== false, 'load endpoint explicitly tracks rebuilt snapshots');
 snapshot_test_check($load_build_pos !== false && $load_sanitize_pos > $load_build_pos && $load_send_pos > $load_sanitize_pos, 'load endpoint converges on the sanitizer before JSON output');
 snapshot_test_check(strpos($load_source, "check_ajax_referer('cbia_ajax_nonce');") !== false, 'load endpoint keeps its nonce check');
-snapshot_test_check(strpos($load_source, "current_user_can('edit_post', \$post_id)") !== false, 'load endpoint keeps its object capability check');
+snapshot_test_check(strpos($shared_load_source, "current_user_can('edit_post', \$post_id)") !== false, 'load endpoint keeps its object capability check');
 snapshot_test_check(strpos($admin_js_source, 'applyComposerSnapshot') !== false && strpos($admin_js_source, '.innerHTML =') !== false, 'client innerHTML sink remains downstream of the protected server snapshot');
 
 echo "ai-composer-snapshot-security: {$snapshot_test_count}/{$snapshot_test_count} OK\n";

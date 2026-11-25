@@ -2,7 +2,7 @@
 Contributors: webgoh
 Requires at least: 6.9.2
 Tested up to: 7.1
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 Requires PHP: 8.2
 Network: true
 License: GPLv2 or later
@@ -143,6 +143,10 @@ The content sent depends on the selected action. Connection tests use authentica
 * Privacy: https://www.anthropic.com/legal/privacy
 
 == Changelog ==
+
+= 3.1.0 =
+* Adds opt-in AI Connectivity with authenticated REST, WordPress Abilities API and native Royal MCP tools, plus per-user grants and write idempotency.
+* Keeps existing plugin settings and content during upgrade.
 
 Older entries are retained as release history. Current free-plugin availability is described above; historical references to gated or Pro-compatible code do not make those capabilities available in the free plugin.
 
