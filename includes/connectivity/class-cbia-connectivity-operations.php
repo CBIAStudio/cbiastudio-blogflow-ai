@@ -45,12 +45,12 @@ final class CBIA_Connectivity_Operations {
 
     public static function all(): array {
         $admin = 'manage_options';
-        $post = array( 'post_id' => self::integer( 1, PHP_INT_MAX ) + array( 'description' => 'WordPress post ID.' ) );
+        $post = array( 'post_id' => self::integer( 1, PHP_INT_MAX ) + array( 'description' => __( 'WordPress post ID.', 'cbiastudio-blogflow-ai' ) ) );
         $read_post = array( 'guard' => static fn( $p ) => self::post_access( $p['post_id'], false ) );
         $edit_post = array( 'guard' => static fn( $p ) => self::post_access( $p['post_id'], true ) );
         $paid = array( 'external' => true );
         $pro = array( 'available' => static fn() => cbia_cap_enabled( 'oldposts' ) );
-        $preview = array( 'preview_token' => self::text( 128, 'Token returned by generation-preview for this user.' ) );
+        $preview = array( 'preview_token' => self::text( 128, __( 'Token returned by generation-preview for this user.', 'cbiastudio-blogflow-ai' ) ) );
         $provider = array( 'provider' => self::choice( array( 'openai', 'google', 'anthropic', 'deepseek' ) ) );
         $image = $post + array( 'type' => self::choice( array( 'featured', 'internal' ) ), 'index' => self::integer( 1, 4, 1 ) );
         $write_image = array( 'guard' => static function ( $p ) {
@@ -64,30 +64,72 @@ final class CBIA_Connectivity_Operations {
         $queue_guard = array( 'guard' => array( self::class, 'queue_access' ) );
         $confirmed = array( 'confirmed' => array( 'type' => 'boolean', 'enum' => array( true ) ) );
         $publishing = $paid + $queue_guard + array( 'destructive' => true );
-        $local_date = array( 'type' => 'string', 'maxLength' => 16, 'pattern' => '^(?:\d{4}-\d{2}-\d{2}T\d{2}:\d{2})?$', 'description' => 'YYYY-MM-DDTHH:MM in the site time zone.' );
+        $local_date = array( 'type' => 'string', 'maxLength' => 16, 'pattern' => '^(?:\d{4}-\d{2}-\d{2}T\d{2}:\d{2})?$', 'description' => __( 'YYYY-MM-DDTHH:MM in the site time zone.', 'cbiastudio-blogflow-ai' ) );
 
         return array(
-            'diagnostics' => self::tool( 'Connectivity diagnostics', 'Report edition and connector status.', 'read', true, array(), array(), static fn() => array(
+            'diagnostics' => self::tool( __( 'Connectivity diagnostics', 'cbiastudio-blogflow-ai' ), __( 'Report edition and connector status.', 'cbiastudio-blogflow-ai' ), 'read', true, array(), array(), static fn() => array(
                 'edition' => cbia_cap_enabled( 'oldposts' ) ? 'pro' : 'base',
                 'version' => CBIA_VERSION,
                 'abilities_api' => function_exists( 'wp_register_ability' ),
                 'integrations' => array_intersect_key( CBIA_Connectivity::config()['channels'] ?? array(), array_flip( CBIA_Connectivity::CHANNELS ) ),
             ) ),
-            'title-parse-csv' => self::tool( 'Parse CSV titles', 'Parse the first column of inline CSV with an optional header.', $admin, true,
+            'post-find' => self::tool(
+                __( 'Find editable posts', 'cbiastudio-blogflow-ai' ),
+                __( 'Search WordPress posts by title and status. Results contain only posts you can edit.', 'cbiastudio-blogflow-ai' ),
+                'edit_posts', true, array(
+                    'query' => self::text( 160 ),
+                    'status' => self::choice( array( 'draft', 'pending', 'publish', 'future', 'private' ), 'draft' ),
+                    'page' => self::integer( 1, 100, 1 ),
+                ), array(), array( self::class, 'find_posts' )
+            ),
+            'post-read' => self::tool(
+                __( 'Read an editable post', 'cbiastudio-blogflow-ai' ),
+                __( 'Read the current post content, status and revision for editing.', 'cbiastudio-blogflow-ai' ),
+                'edit_posts', true, $post, array( 'post_id' ), static function ( $input ) {
+                    $post = get_post( $input['post_id'] );
+                    return self::post_summary( $post ) + array( 'html' => (string) $post->post_content, 'excerpt' => (string) $post->post_excerpt );
+                }, $edit_post
+            ),
+            'post-update' => self::tool(
+                __( 'Edit, publish or schedule a post', 'cbiastudio-blogflow-ai' ),
+                __( 'Apply selected content fields to a post you can edit. Include the current revision and confirm the update.', 'cbiastudio-blogflow-ai' ),
+                'edit_posts', false, $post + $confirmed + array(
+                    'revision' => array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$', 'maxLength' => 64 ),
+                    'title' => self::text( 250 ),
+                    'html' => array( 'type' => 'string', 'maxLength' => 50000 ),
+                    'excerpt' => array( 'type' => 'string', 'maxLength' => 1000 ),
+                    'post_status' => self::choice( array( 'publish', 'future' ) ),
+                    'post_date_local' => $local_date,
+                ), array( 'post_id', 'revision', 'confirmed' ), array( self::class, 'update_post' ), $edit_post
+            ),
+            'usage-summary' => self::tool(
+                __( 'Read AI usage totals', 'cbiastudio-blogflow-ai' ),
+                __( 'Read aggregate provider usage. Detailed cost totals are available in Pro.', 'cbiastudio-blogflow-ai' ),
+                $admin, true, array( 'days' => self::integer( 1, 90, 30 ) ), array(), static function ( $p ) {
+                    $usage = cbia_get_usage_dashboard_payload_fast( $p['days'] );
+                    $summary = $usage['summariesByModel']['__all__'] ?? array();
+                    $keys = array( 'totalCalls', 'uniquePosts', 'totalTokens', 'typeCounts' );
+                    if ( cbia_cap_enabled( 'costs_advanced' ) ) {
+                        $keys = array_merge( $keys, array( 'totalCost', 'knownCostEvents', 'unknownCostEvents', 'costCoveragePercent' ) );
+                    }
+                    return array( 'days' => $p['days'], 'summary' => array_intersect_key( $summary, array_flip( $keys ) ) );
+                }
+            ),
+            'title-parse-csv' => self::tool( __( 'Parse CSV titles', 'cbiastudio-blogflow-ai' ), __( 'Parse the first column of inline CSV with an optional header.', 'cbiastudio-blogflow-ai' ), $admin, true,
                 array( 'csv' => self::text( 20000 ) ), array( 'csv' ), static fn( $p ) => array(
                     'titles' => array_slice( array_values( array_filter( array_map( 'sanitize_text_field', cbia_ajax_parse_csv_titles( $p['csv'] ) ) ) ), 0, cbia_cap_enabled( 'runtime_advanced' ) ? 100 : 1 ),
                 )
             ),
-            'title-check' => self::tool( 'Check a title', 'Check whether a title exists and resolve its current prompt profile.', $admin, true, array( 'title' => self::text( 250 ) ), array( 'title' ), static function ( $p ) {
+            'title-check' => self::tool( __( 'Check a title', 'cbiastudio-blogflow-ai' ), __( 'Check whether a title exists and resolve its current prompt profile.', 'cbiastudio-blogflow-ai' ), $admin, true, array( 'title' => self::text( 250 ) ), array( 'title' ), static function ( $p ) {
                 $title = sanitize_text_field( $p['title'] );
                 return array( 'exists' => (bool) cbia_post_exists_by_title( $title ), 'profile' => cbia_get_prompt_profile( cbia_get_settings(), $title ) );
             } ),
-            'prompt-profiles' => self::tool( 'List prompt profiles', 'Return available profiles and the current prompt mode.', $admin, true, array(), array(), static function () {
+            'prompt-profiles' => self::tool( __( 'List prompt profiles', 'cbiastudio-blogflow-ai' ), __( 'Return available profiles and the current prompt mode.', 'cbiastudio-blogflow-ai' ), $admin, true, array(), array(), static function () {
                 $settings = cbia_get_settings();
                 return array( 'profiles' => cbia_prompt_get_profile_options(), 'mode' => cbia_prompt_get_mode( $settings ), 'profile' => (string) ( $settings['blog_prompt_profile'] ?? '' ) );
             } ),
-            'prompt-settings' => self::tool( 'Update prompt settings', 'Set the default profile and custom instructions. Empty instructions clear them.', $admin, false, array(
-                'profile' => self::text( 64, 'Profile key from prompt-profiles.' ),
+            'prompt-settings' => self::tool( __( 'Update prompt settings', 'cbiastudio-blogflow-ai' ), __( 'Set the default profile and custom instructions. Empty instructions clear them.', 'cbiastudio-blogflow-ai' ), $admin, false, array(
+                'profile' => self::text( 64, __( 'Profile key from prompt-profiles.', 'cbiastudio-blogflow-ai' ) ),
                 'instructions' => array( 'type' => 'string', 'maxLength' => 6000 ),
             ), array( 'profile', 'instructions' ), static function ( $p ) {
                 if ( ! array_key_exists( $p['profile'], cbia_prompt_get_profile_options() ) ) {
@@ -99,57 +141,57 @@ final class CBIA_Connectivity_Operations {
                 ) );
                 return array( 'profile' => $p['profile'] );
             } ),
-            'generation-preview' => self::tool( 'Generate article preview', 'Generate article HTML and SEO fields with a user-scoped token. May incur provider costs.', $admin, false, array(
+            'generation-preview' => self::tool( __( 'Generate article preview', 'cbiastudio-blogflow-ai' ), __( 'Generate article HTML and SEO fields with a user-scoped token. May incur provider costs.', 'cbiastudio-blogflow-ai' ), $admin, false, array(
                 'title' => self::text( 250 ),
                 'post_language' => self::text( 60 ),
                 'post_length_variant' => self::choice( array( 'short', 'medium', 'long' ) ),
-                'blog_prompt_profile' => self::text( 64, 'Profile key from prompt-profiles.' ),
+                'blog_prompt_profile' => self::text( 64, __( 'Profile key from prompt-profiles.', 'cbiastudio-blogflow-ai' ) ),
                 'blog_prompt_custom_instructions' => self::text( 6000 ),
                 'include_faq' => array( 'type' => 'boolean' ),
                 'include_practical_examples' => array( 'type' => 'boolean' ),
                 'skip_images' => array( 'type' => 'boolean', 'default' => true ),
                 'images_limit' => self::integer( 1, 4 ),
             ), array( 'title' ), array( self::class, 'preview' ), $paid ),
-            'preview-create-post' => self::tool( 'Save, publish or schedule a preview', 'Consume a preview token and save a post. Defaults to draft.', $admin, false, $preview + array(
-                'title' => self::text( 250, 'Optional edited title.' ),
-                'html' => self::text( 50000, 'Optional edited HTML.' ),
+            'preview-create-post' => self::tool( __( 'Save, publish or schedule a preview', 'cbiastudio-blogflow-ai' ), __( 'Consume a preview token and save a post. Defaults to draft.', 'cbiastudio-blogflow-ai' ), $admin, false, $preview + array(
+                'title' => self::text( 250, __( 'Optional edited title.', 'cbiastudio-blogflow-ai' ) ),
+                'html' => self::text( 50000, __( 'Optional edited HTML.', 'cbiastudio-blogflow-ai' ) ),
                 'post_status' => self::choice( array( 'draft', 'publish', 'future' ), 'draft' ),
-                'confirmed' => array( 'type' => 'boolean', 'default' => false, 'description' => 'Required when publishing or scheduling a post.' ),
+                'confirmed' => array( 'type' => 'boolean', 'default' => false, 'description' => __( 'Required when publishing or scheduling a post.', 'cbiastudio-blogflow-ai' ) ),
                 'post_date_local' => $local_date,
             ), array( 'preview_token' ), array( self::class, 'save_preview' ), array( 'guard' => array( self::class, 'preview_access' ) ) ),
-            'preview-cancel' => self::tool( 'Cancel preview', 'Discard this user’s preview and its temporary media.', $admin, false, $preview, array( 'preview_token' ), static function ( $p ) {
+            'preview-cancel' => self::tool( __( 'Cancel preview', 'cbiastudio-blogflow-ai' ), __( 'Discard this user’s preview and its temporary media.', 'cbiastudio-blogflow-ai' ), $admin, false, $preview, array( 'preview_token' ), static function ( $p ) {
                 $result = cbia_container()->get( 'article_preview_service' )->cancel_preview( $p['preview_token'] );
                 return is_wp_error( $result ) ? $result : (array) $result;
             }, array( 'destructive' => true ) ),
-            'queue-status' => self::tool( 'Read generation queue', 'Read checkpoint counts and the next generation event.', $admin, true, array(), array(), array( self::class, 'queue_status' ) ),
-            'queue-start' => self::tool( 'Start generation batch', 'Start generation for explicit titles using the site’s Blog settings. May publish posts and incur costs.', $admin, false,
+            'queue-status' => self::tool( __( 'Read generation queue', 'cbiastudio-blogflow-ai' ), __( 'Read checkpoint counts and the next generation event.', 'cbiastudio-blogflow-ai' ), $admin, true, array(), array(), array( self::class, 'queue_status' ) ),
+            'queue-start' => self::tool( __( 'Start generation batch', 'cbiastudio-blogflow-ai' ), __( 'Start generation for explicit titles using the site’s Blog settings. May publish posts and incur costs.', 'cbiastudio-blogflow-ai' ), $admin, false,
                 $confirmed + array( 'titles' => self::items( self::text( 250 ), 50 ) ), array( 'titles', 'confirmed' ), static fn( $p ) => self::run_queue( array_map( 'sanitize_text_field', $p['titles'] ) ), $publishing
             ),
-            'queue-resume' => self::tool( 'Resume generation batch', 'Resume an existing checkpoint. May publish posts and incur costs.', $admin, false, $confirmed, array( 'confirmed' ), static fn() => self::run_queue( null ), $publishing ),
-            'queue-stop' => self::tool( 'Pause generation', 'Pause active runs and clear pending generation events. In-flight requests may finish.', $admin, false, array(), array(), static function () {
+            'queue-resume' => self::tool( __( 'Resume generation batch', 'cbiastudio-blogflow-ai' ), __( 'Resume an existing checkpoint. May publish posts and incur costs.', 'cbiastudio-blogflow-ai' ), $admin, false, $confirmed, array( 'confirmed' ), static fn() => self::run_queue( null ), $publishing ),
+            'queue-stop' => self::tool( __( 'Pause generation', 'cbiastudio-blogflow-ai' ), __( 'Pause active runs and clear pending generation events. In-flight requests may finish.', 'cbiastudio-blogflow-ai' ), $admin, false, array(), array(), static function () {
                 cbia_set_generation_paused( true );
                 return self::queue_status();
             } ),
-            'schedule-get' => self::tool( 'Read publication schedule', 'Read scheduling and image-fill settings.', $admin, true, array(), array(), array( self::class, 'schedule' ) ),
-            'schedule-set' => self::tool( 'Update publication schedule', 'Set interval, first publication time and automatic pending image fill.', $admin, false, array(
+            'schedule-get' => self::tool( __( 'Read publication schedule', 'cbiastudio-blogflow-ai' ), __( 'Read scheduling and image-fill settings.', 'cbiastudio-blogflow-ai' ), $admin, true, array(), array(), array( self::class, 'schedule' ) ),
+            'schedule-set' => self::tool( __( 'Update publication schedule', 'cbiastudio-blogflow-ai' ), __( 'Set interval, first publication time and automatic pending image fill.', 'cbiastudio-blogflow-ai' ), $admin, false, array(
                 'interval_days' => self::integer( 1, 365 ),
                 'first_local' => $local_date,
                 'image_fill' => array( 'type' => 'boolean' ),
             ), array( 'interval_days' ), array( self::class, 'update_schedule' ), $queue_guard ),
-            'image-prompt-get' => self::tool( 'Read image prompt', 'Return a post image override and the configured template.', $admin, true, $image, array( 'post_id', 'type' ), static fn( $p ) => array(
+            'image-prompt-get' => self::tool( __( 'Read image prompt', 'cbiastudio-blogflow-ai' ), __( 'Return a post image override and the configured template.', 'cbiastudio-blogflow-ai' ), $admin, true, $image, array( 'post_id', 'type' ), static fn( $p ) => array(
                 'template' => cbia_get_image_prompt_template( $p['type'], $p['index'] ),
                 'override' => cbia_get_img_prompt_override( $p['post_id'], $p['type'], $p['index'] ),
             ), $read_post ),
-            'image-prompt-set' => self::tool( 'Update image prompt', 'Set or clear a specific post image override.', $admin, false, $image + array( 'prompt' => array( 'type' => 'string', 'maxLength' => 6000 ) ), array( 'post_id', 'type', 'prompt' ), static function ( $p ) {
+            'image-prompt-set' => self::tool( __( 'Update image prompt', 'cbiastudio-blogflow-ai' ), __( 'Set or clear a specific post image override.', 'cbiastudio-blogflow-ai' ), $admin, false, $image + array( 'prompt' => array( 'type' => 'string', 'maxLength' => 6000 ) ), array( 'post_id', 'type', 'prompt' ), static function ( $p ) {
                 cbia_set_img_prompt_override( $p['post_id'], $p['type'], $p['index'], sanitize_textarea_field( $p['prompt'] ) );
                 return array( 'updated' => true );
             }, $write_image ),
-            'image-regenerate' => self::tool( 'Regenerate post image', 'Replace an existing post image slot. May incur costs.', $admin, false, $image, array( 'post_id', 'type' ), static function ( $p ) {
+            'image-regenerate' => self::tool( __( 'Regenerate post image', 'cbiastudio-blogflow-ai' ), __( 'Replace an existing post image slot. May incur costs.', 'cbiastudio-blogflow-ai' ), $admin, false, $image, array( 'post_id', 'type' ), static function ( $p ) {
                 return current_user_can( 'upload_files' )
                     ? cbia_regenerate_post_image( $p['post_id'], $p['type'], $p['index'] )
                     : CBIA_Connectivity::error( 'operation_forbidden', 403 );
             }, $write_image + $paid ),
-            'image-fill-pending' => self::tool( 'Fill pending images', 'Fill pending image slots on a Pro post. May incur costs.', $admin, false, $post + array(
+            'image-fill-pending' => self::tool( __( 'Fill pending images', 'cbiastudio-blogflow-ai' ), __( 'Fill pending image slots on a Pro post. May incur costs.', 'cbiastudio-blogflow-ai' ), $admin, false, $post + array(
                 'limit' => self::integer( 1, 4, 1 ),
             ), array( 'post_id' ), static function ( $p ) {
                 if ( ! current_user_can( 'upload_files' ) ) {
@@ -157,22 +199,22 @@ final class CBIA_Connectivity_Operations {
                 }
                 return array( 'filled' => cbia_fill_pending_images_for_post( $p['post_id'], $p['limit'] ) );
             }, $edit_post + $paid + array( 'available' => static fn() => cbia_cap_enabled( 'internal_images' ) ) ),
-            'seo-preview' => self::tool( 'Preview SEO metadata', 'Compute focus keyphrase and meta description locally.', 'edit_posts', true, $post, array( 'post_id' ), static function ( $p ) {
+            'seo-preview' => self::tool( __( 'Preview SEO metadata', 'cbiastudio-blogflow-ai' ), __( 'Compute focus keyphrase and meta description locally.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, $post, array( 'post_id' ), static function ( $p ) {
                 $post = get_post( $p['post_id'] );
                 return array(
                     'focus_keyphrase' => cbia_generate_focus_keyphrase( $post->post_title, $post->post_content ),
                     'meta_description' => cbia_generate_meta_description( $post->post_title, $post->post_content ),
                 );
             }, $read_post ),
-            'seo-reindex' => self::tool( 'Reindex post in Yoast', 'Refresh Yoast’s index for one post.', $admin, false, $post, array( 'post_id' ), static fn( $p ) => array(
+            'seo-reindex' => self::tool( __( 'Reindex post in Yoast', 'cbiastudio-blogflow-ai' ), __( 'Refresh Yoast’s index for one post.', 'cbiastudio-blogflow-ai' ), $admin, false, $post, array( 'post_id' ), static fn( $p ) => array(
                 'reindexed' => (bool) cbia_container()->get( 'yoast_service' )->reindex_post( $p['post_id'] ),
             ), $edit_post ),
-            'provider-status' => self::tool( 'Read provider status', 'Read configuration status and model IDs for one provider.', $admin, true, $provider, array( 'provider' ), array( self::class, 'provider_status' ) ),
-            'provider-models' => self::tool( 'List provider models', 'Read up to 100 model IDs per capability from the local catalog.', $admin, true, $provider, array( 'provider' ), static fn( $p ) => array(
+            'provider-status' => self::tool( __( 'Read provider status', 'cbiastudio-blogflow-ai' ), __( 'Read configuration status and model IDs for one provider.', 'cbiastudio-blogflow-ai' ), $admin, true, $provider, array( 'provider' ), array( self::class, 'provider_status' ) ),
+            'provider-models' => self::tool( __( 'List provider models', 'cbiastudio-blogflow-ai' ), __( 'Read up to 100 model IDs per capability from the local catalog.', 'cbiastudio-blogflow-ai' ), $admin, true, $provider, array( 'provider' ), static fn( $p ) => array(
                 'text' => array_slice( array_values( cbia_providers_get_text_model_list( $p['provider'] ) ), 0, 100 ),
                 'image' => array_slice( array_values( cbia_providers_get_image_model_list( $p['provider'] ) ), 0, 100 ),
             ) ),
-            'provider-select' => self::tool( 'Select provider and model', 'Set the active text or image provider using an ID from provider-models.', $admin, false, $provider + array(
+            'provider-select' => self::tool( __( 'Select provider and model', 'cbiastudio-blogflow-ai' ), __( 'Set the active text or image provider using an ID from provider-models.', 'cbiastudio-blogflow-ai' ), $admin, false, $provider + array(
                 'model' => self::text( 160 ),
                 'kind' => self::choice( array( 'text', 'image' ), 'text' ),
             ), array( 'provider', 'model' ), static function ( $p ) {
@@ -186,21 +228,21 @@ final class CBIA_Connectivity_Operations {
                 ) );
                 return self::provider_status( $p );
             } ),
-            'provider-test' => self::tool( 'Test provider connection', 'Test the saved provider connection and return its public state.', $admin, false, $provider, array( 'provider' ), static function ( $p ) {
+            'provider-test' => self::tool( __( 'Test provider connection', 'cbiastudio-blogflow-ai' ), __( 'Test the saved provider connection and return its public state.', 'cbiastudio-blogflow-ai' ), $admin, false, $provider, array( 'provider' ), static function ( $p ) {
                 $result = cbia_check_and_record_provider_connection( $p['provider'] );
                 return self::provider_status( $p ) + array( 'verified' => ! empty( $result['ok'] ) );
             }, $paid ),
-            'provider-sync-models' => self::tool( 'Refresh provider models', 'Refresh the model list from BlogFlow’s local catalog.', $admin, false, $provider, array( 'provider' ), static function ( $p ) {
+            'provider-sync-models' => self::tool( __( 'Refresh provider models', 'cbiastudio-blogflow-ai' ), __( 'Refresh the model list from BlogFlow’s local catalog.', 'cbiastudio-blogflow-ai' ), $admin, false, $provider, array( 'provider' ), static function ( $p ) {
                 $result = cbia_providers_sync_models( $p['provider'] );
                 return empty( $result['ok'] ) ? CBIA_Connectivity::error( 'provider_sync_failed', 422 ) : array( 'status' => 'synced', 'count' => (int) $result['count'] );
             } ),
-            'oldposts-refresh-seo' => self::tool( 'Update SEO of an older post', 'Refresh SEO fields on an existing post using Pro Oldposts.', $admin, false,
+            'oldposts-refresh-seo' => self::tool( __( 'Update SEO of an older post', 'cbiastudio-blogflow-ai' ), __( 'Refresh SEO fields on an existing post using Pro Oldposts.', 'cbiastudio-blogflow-ai' ), $admin, false,
                 $post + array( 'overwrite' => array( 'type' => 'boolean', 'default' => false ) ), array( 'post_id' ), static function ( $p ) {
                     cbia_oldposts_recalc_yoast_fields( $p['post_id'], true, true, true, $p['overwrite'] );
                     return array( 'post_id' => $p['post_id'] );
                 }, $pro + $edit_post
             ),
-            'oldposts-status' => self::tool( 'Read Oldposts progress', 'Read aggregate progress for the current Oldposts run.', $admin, true, array(), array(), static function () {
+            'oldposts-status' => self::tool( __( 'Read Oldposts progress', 'cbiastudio-blogflow-ai' ), __( 'Read aggregate progress for the current Oldposts run.', 'cbiastudio-blogflow-ai' ), $admin, true, array(), array(), static function () {
                 $state = cbia_oldposts_get_active_run_state();
                 return array(
                     'status' => (string) ( $state['status'] ?? 'idle' ),
@@ -209,11 +251,69 @@ final class CBIA_Connectivity_Operations {
                     'failed' => (int) ( $state['fail'] ?? 0 ),
                 );
             }, $pro ),
-            'oldposts-optimize-title' => self::tool( 'Optimize an older post title', 'Use the Pro Oldposts title optimizer on an edited post. May incur costs.', $admin, false, $post, array( 'post_id' ), static function ( $p ) {
+            'oldposts-optimize-title' => self::tool( __( 'Optimize an older post title', 'cbiastudio-blogflow-ai' ), __( 'Use the Pro Oldposts title optimizer on an edited post. May incur costs.', 'cbiastudio-blogflow-ai' ), $admin, false, $post, array( 'post_id' ), static function ( $p ) {
                 $result = cbia_oldposts_ai_optimize_title( $p['post_id'] );
                 return false === $result ? CBIA_Connectivity::error( 'title_optimization_failed', 422 ) : array( 'updated' => true === $result );
             }, $pro + $edit_post + $paid ),
         );
+    }
+
+    private static function post_summary( WP_Post $post ): array {
+        return array(
+            'post_id' => $post->ID,
+            'title' => $post->post_title,
+            'status' => $post->post_status,
+            'revision' => hash( 'sha256', serialize( array( $post->post_title, $post->post_content, $post->post_excerpt, $post->post_status, $post->post_date ) ) ),
+        );
+    }
+
+    private static function find_posts( array $input ): array {
+        $query = array( 'post_type' => 'post', 'post_status' => $input['status'], 'posts_per_page' => 25, 'paged' => $input['page'], 'no_found_rows' => true );
+        if ( isset( $input['query'] ) ) {
+            $query['s'] = sanitize_text_field( $input['query'] );
+            $query['search_columns'] = array( 'post_title' );
+        }
+        if ( ! current_user_can( 'edit_others_posts' ) ) {
+            $query['author'] = get_current_user_id();
+        }
+        $posts = array();
+        foreach ( ( new WP_Query( $query ) )->posts as $post ) {
+            if ( true === self::post_access( $post->ID, true ) ) {
+                $posts[] = self::post_summary( $post );
+            }
+        }
+        return array( 'posts' => $posts );
+    }
+
+    private static function update_post( array $input ) {
+        $post = get_post( $input['post_id'] );
+        if ( ! hash_equals( self::post_summary( $post )['revision'], $input['revision'] ) ) {
+            return CBIA_Connectivity::error( 'change_conflict', 409 );
+        }
+        $data = array( 'ID' => $post->ID );
+        foreach ( array( 'title' => 'post_title', 'html' => 'post_content', 'excerpt' => 'post_excerpt' ) as $field => $target ) {
+            if ( isset( $input[ $field ] ) ) {
+                $data[ $target ] = 'html' === $field ? wp_kses_post( $input[ $field ] ) : sanitize_text_field( $input[ $field ] );
+            }
+        }
+        if ( isset( $input['post_status'] ) ) {
+            if ( ! current_user_can( 'publish_posts' ) || ! empty( $post->post_password ) ) {
+                return CBIA_Connectivity::error( 'operation_forbidden', 403 );
+            }
+            $date = 'future' === $input['post_status'] ? self::future_date( $input['post_date_local'] ?? '' ) : current_datetime();
+            if ( ! $date ) {
+                return CBIA_Connectivity::error( 'invalid_schedule_date', 400 );
+            }
+            $data['post_status'] = $input['post_status'];
+            $data['post_date'] = $date->format( 'Y-m-d H:i:s' );
+            $data['post_date_gmt'] = get_gmt_from_date( $data['post_date'] );
+            $data['edit_date'] = true;
+        }
+        if ( count( $data ) === 1 || ( isset( $data['post_content'] ) && ! empty( get_post_meta( $post->ID, '_elementor_edit_mode', true ) ) ) ) {
+            return CBIA_Connectivity::error( 'invalid_parameters', 400 );
+        }
+        $result = wp_update_post( wp_slash( $data ), true );
+        return is_wp_error( $result ) ? $result : self::post_summary( get_post( $result ) );
     }
 
     public static function preview( array $input ) {

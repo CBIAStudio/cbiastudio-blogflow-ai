@@ -1,4 +1,10 @@
-# CBIAStudio BlogFlow with AI (WordPress) v3.1.0
+# CBIAStudio BlogFlow with AI (WordPress) v3.1.1
+
+## What's New in 3.1.1
+
+- Adds the redesigned AI Connectivity tab with grouped tool permissions, profiles and audit filters.
+- Separates publication and paid operations from ordinary editorial writes.
+
 
 CBIAStudio BlogFlow with AI provides a controlled AI workflow for WordPress posts:
 

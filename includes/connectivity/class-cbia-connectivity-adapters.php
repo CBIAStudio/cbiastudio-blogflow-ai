@@ -67,7 +67,7 @@ final class CBIA_Connectivity_Adapters {
     public static function category(): void {
         wp_register_ability_category( self::ABILITY_NAMESPACE, array(
             'label' => 'CBIAStudio BlogFlow',
-            'description' => 'CBIAStudio BlogFlow tools approved in AI Connectivity.',
+            'description' => __( 'CBIAStudio BlogFlow tools approved in AI Connectivity.', 'cbiastudio-blogflow-ai' ),
         ) );
     }
 
@@ -100,7 +100,9 @@ final class CBIA_Connectivity_Adapters {
 
     public static function royal_tools( array $tools ): array {
         foreach ( CBIA_Connectivity::exposed( 'royal' ) as $name => $operation ) {
-            $tools[] = self::definition( self::ROYAL_PREFIX . str_replace( '-', '_', $name ), $operation );
+            if ( CBIA_Connectivity::allowed( $operation, $name ) ) {
+                $tools[] = self::definition( self::ROYAL_PREFIX . str_replace( '-', '_', $name ), $operation );
+            }
         }
         return $tools;
     }

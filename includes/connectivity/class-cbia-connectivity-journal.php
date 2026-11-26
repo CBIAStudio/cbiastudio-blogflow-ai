@@ -67,12 +67,12 @@ final class CBIA_Connectivity_Journal {
         }
     }
 
-    public static function recent(): array {
+    public static function recent( string $channel = '', string $status = '' ): array {
         global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read only the latest audit metadata.
         return (array) $wpdb->get_results( $wpdb->prepare(
-            'SELECT user_id, channel, operation, status, recorded_at FROM %i ORDER BY id DESC LIMIT 25',
-            self::table()
+            'SELECT user_id, channel, operation, status, recorded_at FROM %i WHERE (%s = \'\' OR channel = %s) AND (%s = \'\' OR status = %s) ORDER BY id DESC LIMIT 50',
+            self::table(), $channel, $channel, $status, $status
         ), ARRAY_A );
     }
 }

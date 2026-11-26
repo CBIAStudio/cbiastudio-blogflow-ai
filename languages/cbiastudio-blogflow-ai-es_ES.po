@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CBIAStudio BlogFlow AI 3.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-11-25 11:08+0100\n"
+"POT-Creation-Date: 2026-11-26 09:09+0100\n"
 "PO-Revision-Date: 2026-08-24 11:15+0200\n"
 "Last-Translator: CBIAStudio\n"
 "Language-Team: Spanish\n"
@@ -25,37 +25,38 @@ msgstr "Esta pestaña no se pudo cargar."
 msgid "No tabs are registered."
 msgstr "No hay pestañas registradas."
 
-#: includes/admin/admin-router.php:179
+#: includes/admin/admin-router.php:181
 #: includes/admin/editorial-upsell-admin.php:36
 #: includes/admin/oldposts-admin.php:37 includes/core/hooks.php:3482
 msgid "PRO"
 msgstr "PRO"
 
-#: includes/admin/admin-router.php:187
+#: includes/admin/admin-router.php:189
 msgid "Titles"
 msgstr "Títulos"
 
-#: includes/admin/admin-router.php:188 includes/admin/views/costs.php:339
+#: includes/admin/admin-router.php:190 includes/admin/views/costs.php:339
+#: includes/connectivity/class-cbia-connectivity-catalog.php:57
 msgid "Configuration"
 msgstr "Configuración"
 
-#: includes/admin/admin-router.php:189 includes/admin/views/blog.php:639
+#: includes/admin/admin-router.php:191 includes/admin/views/blog.php:639
 msgid "Queue and status"
 msgstr "Cola y estado"
 
-#: includes/admin/admin-router.php:190
+#: includes/admin/admin-router.php:192
 msgid "Actions"
 msgstr "Acciones"
 
-#: includes/admin/admin-router.php:191 includes/admin/views/oldposts.php:746
+#: includes/admin/admin-router.php:193 includes/admin/views/oldposts.php:746
 msgid "Log"
 msgstr "Registro"
 
-#: includes/admin/admin-router.php:193
+#: includes/admin/admin-router.php:195
 msgid "Blog sections"
 msgstr "Secciones del blog"
 
-#: includes/admin/admin-router.php:213
+#: includes/admin/admin-router.php:215
 msgid "Could not load this tab."
 msgstr "No se pudo cargar esta pestaña."
 
@@ -86,6 +87,7 @@ msgstr "No se pudieron cargar los costos."
 
 #: includes/admin/diagnostics-admin.php:15
 #: includes/admin/views/diagnostics.php:34
+#: includes/connectivity/class-cbia-connectivity-catalog.php:49
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
@@ -1478,7 +1480,6 @@ msgstr ""
 "De forma predeterminada, se prueba el siguiente modelo si hay un error."
 
 #: includes/admin/views/config.php:582
-#: includes/connectivity/class-cbia-connectivity-admin.php:92
 msgid "Integrations"
 msgstr "Integraciones"
 
@@ -2193,7 +2194,7 @@ msgid "Sort by"
 msgstr "Ordenar por"
 
 #: includes/admin/views/oldposts.php:517 includes/admin/views/usage.php:235
-#: includes/admin/views/usage.php:372
+#: includes/admin/views/usage.php:372 includes/connectivity/admin-view.php:246
 msgid "Date"
 msgstr "Fecha"
 
@@ -2206,6 +2207,7 @@ msgid "Descending order (latest first)"
 msgstr "Orden descendente (el último primero)"
 
 #: includes/admin/views/oldposts.php:523
+#: includes/connectivity/admin-view.php:238
 msgid "Filter"
 msgstr "Filtrar"
 
@@ -2747,6 +2749,7 @@ msgid "Image"
 msgstr "Imagen"
 
 #: includes/admin/views/usage.php:195 includes/admin/views/usage.php:366
+#: includes/connectivity/class-cbia-connectivity-catalog.php:51
 #: includes/core/hooks.php:613 includes/core/hooks.php:1031
 #: includes/core/hooks.php:2039
 msgid "SEO"
@@ -2896,7 +2899,7 @@ msgstr "Fallos facturables"
 msgid "Last activity"
 msgstr "Última actividad"
 
-#: includes/admin/views/usage.php:230
+#: includes/admin/views/usage.php:230 includes/connectivity/admin-view.php:247
 msgid "User"
 msgstr "Usuario"
 
@@ -2908,7 +2911,7 @@ msgstr "Tipos"
 msgid "Models used"
 msgstr "Modelos utilizados"
 
-#: includes/admin/views/usage.php:233
+#: includes/admin/views/usage.php:233 includes/connectivity/admin-view.php:19
 msgid "Failed"
 msgstr "Fallido"
 
@@ -2939,7 +2942,6 @@ msgid "Section"
 msgstr "Sección"
 
 #: includes/admin/views/usage.php:241 includes/admin/views/usage.php:372
-#: includes/connectivity/class-cbia-connectivity-admin.php:126
 msgid "Status"
 msgstr "Estado"
 
@@ -3058,7 +3060,7 @@ msgstr "90 días"
 msgid "12 months"
 msgstr "12 meses"
 
-#: includes/admin/views/usage.php:299
+#: includes/admin/views/usage.php:299 includes/connectivity/admin-view.php:147
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -3135,6 +3137,7 @@ msgid "Export CSV"
 msgstr "Exportar CSV"
 
 #: includes/admin/views/usage.php:339
+#: includes/connectivity/class-cbia-connectivity-catalog.php:53
 msgid "Images"
 msgstr "Imágenes"
 
@@ -3166,7 +3169,7 @@ msgstr "Tokens medios por llamada"
 msgid "Activity and cost"
 msgstr "Actividad y coste"
 
-#: includes/admin/views/usage.php:354
+#: includes/admin/views/usage.php:354 includes/connectivity/admin-view.php:53
 msgid "Activity"
 msgstr "Actividad"
 
@@ -3250,88 +3253,843 @@ msgstr "Aplicar recálculo"
 msgid "Could not load Yoast."
 msgstr "No se pudo cargar Yoast."
 
-#: includes/connectivity/class-cbia-connectivity-admin.php:16
-#: includes/connectivity/class-cbia-connectivity-admin.php:88
-msgid "AI Connectivity"
-msgstr "Conectividad con IA"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:56
-msgid "Enter comma-separated WordPress user IDs."
-msgstr "Introduce los ID de usuario de WordPress separados por comas."
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:61
-msgid "Each user ID must belong to a member of this site."
-msgstr "Cada ID de usuario debe pertenecer a un miembro de este sitio."
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:70
-msgid "The operation journal could not be created."
-msgstr "No se pudo crear el registro de operaciones."
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:93
-msgid ""
-"Enable each integration and grant specific tools to WordPress users. Write "
-"access is a separate switch for each integration."
-msgstr ""
-"Activa cada integración y concede herramientas específicas a usuarios de "
-"WordPress. Cada integración tiene su propio control de escritura."
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:99
-msgid "Enabled"
-msgstr "Activado"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:103
-msgid "Allow write and paid operations"
-msgstr "Permitir escritura y operaciones de pago"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:107
-msgid "Tool permissions"
-msgstr "Permisos de herramientas"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:108
-msgid ""
-"Enter comma-separated WordPress user IDs. Empty fields deny the tool to "
-"everyone. Existing WordPress permissions still apply."
-msgstr ""
-"Introduce los ID de usuario de WordPress separados por comas. Si el campo "
-"queda vacío, nadie podrá usar la herramienta. Se mantienen los permisos de "
-"WordPress."
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:110
-#: includes/connectivity/class-cbia-connectivity-admin.php:126
-msgid "Tool"
-msgstr "Herramienta"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:110
-msgid "Access"
-msgstr "Acceso"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:110
-msgid "Allowed user IDs"
-msgstr "ID de usuarios autorizados"
-
-#: includes/connectivity/class-cbia-connectivity-admin.php:115
+#: includes/connectivity/admin-view.php:12
 msgid "Read"
 msgstr "Lectura"
 
-#: includes/connectivity/class-cbia-connectivity-admin.php:115
-msgid "Write / paid"
-msgstr "Escritura o pago"
+#: includes/connectivity/admin-view.php:13
+msgid "Write"
+msgstr "Escritura"
 
-#: includes/connectivity/class-cbia-connectivity-admin.php:124
+#: includes/connectivity/admin-view.php:14
+msgid "Publish and schedule"
+msgstr "Publicar y programar"
+
+#: includes/connectivity/admin-view.php:15
+msgid "May incur charges"
+msgstr "Puede generar costes"
+
+#: includes/connectivity/admin-view.php:18
+msgid "Completed"
+msgstr "Completada"
+
+#: includes/connectivity/admin-view.php:20
+msgid "Started"
+msgstr "Iniciada"
+
+#: includes/connectivity/admin-view.php:21
+msgid "Result uncertain"
+msgstr "Resultado incierto"
+
+#: includes/connectivity/admin-view.php:47
+#: includes/connectivity/class-cbia-connectivity-admin.php:20
+#: includes/connectivity/class-cbia-connectivity-admin.php:32
+msgid "AI Connectivity"
+msgstr "Conectividad con IA"
+
+#: includes/connectivity/admin-view.php:48
+msgid ""
+"Connect your tools to BlogFlow and choose who can read, edit, publish or use "
+"paid AI."
+msgstr ""
+"Conecta tus herramientas con BlogFlow y decide quién puede leer, editar, "
+"publicar o usar IA de pago."
+
+#: includes/connectivity/admin-view.php:49
+msgid "Connectivity sections"
+msgstr "Secciones de conectividad"
+
+#: includes/connectivity/admin-view.php:50
+#: includes/connectivity/admin-view.php:61
+msgid "Connections"
+msgstr "Conexiones"
+
+#: includes/connectivity/admin-view.php:51
+#: includes/connectivity/admin-view.php:122
+msgid "Permissions"
+msgstr "Permisos"
+
+#: includes/connectivity/admin-view.php:52
+msgid "Tools"
+msgstr "Herramientas"
+
+#: includes/connectivity/admin-view.php:62
+msgid ""
+"Turn on the connector your client uses. A local check verifies setup without "
+"using provider APIs."
+msgstr ""
+"Activa el conector que usa tu cliente. La comprobación local verifica la "
+"configuración sin llamar a los proveedores."
+
+#: includes/connectivity/admin-view.php:74
+#: includes/connectivity/class-cbia-connectivity-admin.php:68
+msgid "Enabled"
+msgstr "Activado"
+
+#: includes/connectivity/admin-view.php:74
+#: includes/connectivity/class-cbia-connectivity-admin.php:69
+msgid "Disabled"
+msgstr "Desactivado"
+
+#: includes/connectivity/admin-view.php:78
+msgid "Enable"
+msgstr "Activar"
+
+#: includes/connectivity/admin-view.php:86
+#, php-format
+msgid "%s tool with grants"
+msgid_plural "%s tools with grants"
+msgstr[0] "%s herramienta con permisos"
+msgstr[1] "%s herramientas con permisos"
+
+#: includes/connectivity/admin-view.php:92
+#, php-format
+msgid "Recent activity on %s"
+msgstr "Actividad reciente el %s"
+
+#: includes/connectivity/admin-view.php:94
+msgid "No recent external activity"
+msgstr "Sin actividad externa reciente"
+
+#: includes/connectivity/admin-view.php:99
+msgid "Permissions and connection instructions"
+msgstr "Permisos e instrucciones de conexión"
+
+#: includes/connectivity/admin-view.php:112
+msgid "Check saved connection"
+msgstr "Comprobar la conexión guardada"
+
+#: includes/connectivity/admin-view.php:123
+msgid ""
+"Select users, then choose the tools they can use. WordPress roles, post "
+"permissions and connector limits still apply."
+msgstr ""
+"Selecciona usuarios y elige sus herramientas. Se aplican los roles de "
+"WordPress, los permisos de las entradas y los límites del conector."
+
+#: includes/connectivity/admin-view.php:126
+msgid "WordPress users"
+msgstr "Usuarios de WordPress"
+
+#: includes/connectivity/admin-view.php:127
+msgid "Search by name or username"
+msgstr "Buscar por nombre o usuario"
+
+#: includes/connectivity/admin-view.php:129
+msgid "Role"
+msgstr "Rol"
+
+#: includes/connectivity/admin-view.php:131
+msgid "All roles"
+msgstr "Todos los roles"
+
+#: includes/connectivity/admin-view.php:140
+msgid "Quick permissions"
+msgstr "Permisos rápidos"
+
+#: includes/connectivity/admin-view.php:141
+msgid ""
+"A profile replaces the grants for the selected users only. You can refine it "
+"below before saving."
+msgstr ""
+"Un perfil sustituye los permisos de los usuarios seleccionados. Puedes "
+"ajustarlos abajo antes de guardar."
+
+#: includes/connectivity/admin-view.php:143
+msgid "Read only"
+msgstr "Solo lectura"
+
+#: includes/connectivity/admin-view.php:144
+msgid "Editorial work without charges"
+msgstr "Gestión editorial sin gasto"
+
+#: includes/connectivity/admin-view.php:145
+msgid "Content management and publishing"
+msgstr "Gestión de contenidos y publicación"
+
+#: includes/connectivity/admin-view.php:146
+msgid "AI generation"
+msgstr "Generación con IA"
+
+#: includes/connectivity/admin-view.php:159
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+#: includes/connectivity/admin-view.php:160
+msgid "Clear group"
+msgstr "Desmarcar el grupo"
+
+#: includes/connectivity/admin-view.php:176
+msgid "Enable JavaScript to select users and save connector settings."
+msgstr "Activa JavaScript para seleccionar usuarios y guardar los ajustes."
+
+#: includes/connectivity/admin-view.php:177
+msgid "Save connection settings"
+msgstr "Guardar ajustes de conexión"
+
+#: includes/connectivity/admin-view.php:182
+msgid "Tool catalog"
+msgstr "Catálogo de herramientas"
+
+#: includes/connectivity/admin-view.php:183
+msgid ""
+"Each tool shows its access level, requirements and where it has active "
+"grants."
+msgstr ""
+"Cada herramienta indica su nivel de acceso, sus requisitos y los conectores "
+"con permisos activos."
+
+#: includes/connectivity/admin-view.php:198
+msgid "Pro license required"
+msgstr "Requiere licencia Pro"
+
+#: includes/connectivity/admin-view.php:200
+msgid "Active Editorial and Pro license required"
+msgstr "Requiere el módulo Editorial activo y licencia Pro"
+
+#: includes/connectivity/admin-view.php:202
+msgid "Pro edition required"
+msgstr "Requiere la edición Pro"
+
+#: includes/connectivity/admin-view.php:219
+msgid "Activity and audit"
+msgstr "Actividad y auditoría"
+
+#: includes/connectivity/admin-view.php:222
+#: includes/connectivity/admin-view.php:249
+msgid "Connector"
+msgstr "Conector"
+
+#: includes/connectivity/admin-view.php:224
+msgid "All connectors"
+msgstr "Todos los conectores"
+
+#: includes/connectivity/admin-view.php:230
+#: includes/connectivity/admin-view.php:250
+msgid "Result"
+msgstr "Resultado"
+
+#: includes/connectivity/admin-view.php:232
+msgid "All results"
+msgstr "Todos los resultados"
+
+#: includes/connectivity/admin-view.php:241
+msgid ""
+"No matching activity. Operations appear here after clients use BlogFlow "
+"tools."
+msgstr ""
+"No hay actividad que coincida. Las operaciones aparecerán cuando los "
+"clientes usen las herramientas de BlogFlow."
+
+#: includes/connectivity/admin-view.php:243
 msgid "Recent operations"
 msgstr "Operaciones recientes"
 
-#: includes/connectivity/class-cbia-connectivity-admin.php:126
-msgid "UTC time"
-msgstr "Hora UTC"
+#: includes/connectivity/admin-view.php:248
+msgid "Tool"
+msgstr "Herramienta"
 
-#: includes/connectivity/class-cbia-connectivity-admin.php:126
-msgid "User ID"
-msgstr "ID de usuario"
+#: includes/connectivity/admin-view.php:257
+msgid "Removed user"
+msgstr "Usuario eliminado"
 
-#: includes/connectivity/class-cbia-connectivity-admin.php:126
-msgid "Integration"
-msgstr "Integración"
+#: includes/connectivity/class-cbia-connectivity-adapters.php:70
+msgid "CBIAStudio BlogFlow tools approved in AI Connectivity."
+msgstr ""
+"Herramientas de CBIAStudio BlogFlow autorizadas en Conectividad con IA."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:63
+msgid "Checking…"
+msgstr "Comprobando…"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:64
+msgid "The request failed. Please try again."
+msgstr "La solicitud ha fallado. Inténtalo de nuevo."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:65
+msgid "No matching site users."
+msgstr "No se encontraron usuarios del sitio."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:66
+msgid "Select at least one user to edit permissions."
+msgstr "Selecciona al menos un usuario para editar sus permisos."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:67
+msgid "This selection has no grants for these tools."
+msgstr "Los usuarios seleccionados no tienen permisos para estas herramientas."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:73
+#, php-format
+msgid "%1$d of %2$d selected users"
+msgstr "%1$d de %2$d usuarios seleccionados"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:110
+msgid "The permission changes could not be read."
+msgstr "No se pudieron leer los cambios de permisos."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:123
+msgid "Select up to 200 site users per tool."
+msgstr "Selecciona hasta 200 usuarios del sitio por herramienta."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:130
+msgid "Select users who belong to this site."
+msgstr "Selecciona usuarios que pertenezcan a este sitio."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:143
+msgid "The operation journal could not be created."
+msgstr "No se pudo crear el registro de operaciones."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:154
+msgid "Authenticated REST API"
+msgstr "API REST autenticada"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:156
+msgid ""
+"For applications and automations that make signed-in requests to WordPress."
+msgstr ""
+"Para aplicaciones y automatizaciones que se identifican ante WordPress."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:157
+msgid ""
+"Use a WordPress application password over HTTPS. Authenticate as a user who "
+"has tool permissions below."
+msgstr ""
+"Usa una contraseña de aplicación de WordPress mediante HTTPS. Inicia sesión "
+"con un usuario que tenga permisos para las herramientas."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:161
+msgid "WordPress Abilities / MCP Adapter"
+msgstr "WordPress Abilities / MCP Adapter"
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:163
+msgid "Let compatible MCP clients discover native WordPress tools."
+msgstr ""
+"Permite a los clientes MCP compatibles descubrir herramientas nativas de "
+"WordPress."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:164
+msgid ""
+"Activate MCP Adapter. Connect to its default server using a WordPress "
+"account with tool permissions below."
+msgstr ""
+"Activa MCP Adapter y conecta con su servidor predeterminado usando una "
+"cuenta de WordPress con permisos para las herramientas."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:170
+msgid "Connect an AI assistant such as ChatGPT or Claude through Royal MCP."
+msgstr "Conecta un asistente como ChatGPT o Claude mediante Royal MCP."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:171
+msgid ""
+"Enable the integration in Royal MCP, copy its server URL and authorize the "
+"WordPress user that has the permissions below."
+msgstr ""
+"Activa la integración en Royal MCP, copia la URL del servidor y autoriza al "
+"usuario de WordPress con los permisos concedidos abajo."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:179
+msgid "Disabled in BlogFlow."
+msgstr "Desactivado en BlogFlow."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:183
+msgid "The WordPress Abilities API is unavailable on this site."
+msgstr "La API de capacidades de WordPress no está disponible en este sitio."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:186
+msgid ""
+"WordPress abilities are available. Activate MCP Adapter for MCP clients."
+msgstr ""
+"Las capacidades de WordPress están disponibles. Activa MCP Adapter para los "
+"clientes MCP."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:190
+msgid "Activate Royal MCP and enable its server in Royal MCP settings."
+msgstr "Activa el plugin Royal MCP y habilita su servidor en los ajustes."
+
+#: includes/connectivity/class-cbia-connectivity-admin.php:192
+msgid "Local requirements passed. Verify external access in your client."
+msgstr ""
+"La comprobación local ha pasado. Verifica el acceso externo desde tu cliente."
+
+#: includes/connectivity/class-cbia-connectivity-catalog.php:50
+msgid "Articles"
+msgstr "Artículos"
+
+#: includes/connectivity/class-cbia-connectivity-catalog.php:52
+msgid "Internal linking"
+msgstr "Enlazado interno"
+
+#: includes/connectivity/class-cbia-connectivity-catalog.php:54
+msgid "Planning"
+msgstr "Planificación"
+
+#: includes/connectivity/class-cbia-connectivity-catalog.php:55
+msgid "Older content"
+msgstr "Contenidos antiguos"
+
+#: includes/connectivity/class-cbia-connectivity-catalog.php:56
+msgid "Providers and spend"
+msgstr "Proveedores y consumo"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:35
+msgid "Read Composer workspace"
+msgstr "Leer el espacio de trabajo de Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:35
+msgid "Read the saved Composer snapshot for an editable post."
+msgstr ""
+"Consulta el estado guardado de Composer de una entrada que puedas editar."
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:42
+msgid "Save Composer workspace"
+msgstr "Guardar el espacio de trabajo de Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:42
+msgid ""
+"Update supplied snapshot fields for an editable post. Keeps the post content "
+"and omitted snapshot fields."
+msgstr ""
+"Actualiza los campos indicados de Composer para una entrada editable. "
+"Conserva el contenido y los campos omitidos."
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:66
+msgid "Generate with Composer"
+msgstr "Generar con Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:66
+msgid ""
+"Generate a Composer preview with optional images. An existing post ID is "
+"used for duplicate-title checks."
+msgstr ""
+"Genera una vista previa con imágenes opcionales. El ID de una entrada "
+"existente permite comprobar títulos duplicados."
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:87
+msgid "Regenerate Composer image"
+msgstr "Regenerar una imagen de Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:87
+msgid ""
+"Generate a featured or internal slot image using a prompt. May incur "
+"provider charges."
+msgstr ""
+"Genera una imagen destacada o interna con una indicación. Puede generar "
+"costes del proveedor."
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:101
+msgid "Apply Composer SEO"
+msgstr "Aplicar SEO de Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:101
+msgid ""
+"Apply Yoast metadata and optional featured image to the identified post "
+"after confirmation."
+msgstr ""
+"Aplica metadatos de Yoast y una imagen destacada opcional a la entrada "
+"confirmada."
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:108
+msgid "Apply Composer categories and tags"
+msgstr "Aplicar categorías y etiquetas de Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:108
+msgid ""
+"Set supplied taxonomies or featured image on an editable post after "
+"confirmation."
+msgstr ""
+"Establece las taxonomías indicadas o la imagen destacada de una entrada "
+"editable tras confirmación."
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:112
+msgid "Apply Composer draft"
+msgstr "Aplicar un borrador de Composer"
+
+#: includes/connectivity/class-cbia-connectivity-composer.php:112
+msgid ""
+"Create a draft or update an existing draft with reviewed HTML and optional "
+"SEO, media and taxonomies."
+msgstr ""
+"Crea o actualiza un borrador con HTML revisado y, de forma opcional, SEO, "
+"medios y taxonomías."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:48
+msgid "WordPress post ID."
+msgstr "Identificador de la entrada de WordPress."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:53
+msgid "Token returned by generation-preview for this user."
+msgstr "Ficha devuelta por generation-preview para este usuario."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:67
+msgid "YYYY-MM-DDTHH:MM in the site time zone."
+msgstr "AAAA-MM-DDTHH:MM en la zona horaria del sitio."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:70
+msgid "Connectivity diagnostics"
+msgstr "Diagnóstico de conectividad"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:70
+msgid "Report edition and connector status."
+msgstr "Indica la edición y el estado de los conectores."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:77
+msgid "Find editable posts"
+msgstr "Buscar entradas editables"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:78
+msgid ""
+"Search WordPress posts by title and status. Results contain only posts you "
+"can edit."
+msgstr ""
+"Busca entradas de WordPress por título y estado. Solo devuelve entradas que "
+"puedas editar."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:86
+msgid "Read an editable post"
+msgstr "Leer una entrada editable"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:87
+msgid "Read the current post content, status and revision for editing."
+msgstr ""
+"Consulta el contenido, estado y revisión actuales de una entrada antes de "
+"editarla."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:94
+msgid "Edit, publish or schedule a post"
+msgstr "Editar, publicar o programar una entrada"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:95
+msgid ""
+"Apply selected content fields to a post you can edit. Include the current "
+"revision and confirm the update."
+msgstr ""
+"Aplica los campos indicados a una entrada editable. Incluye la revisión "
+"actual y confirma el cambio."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:106
+msgid "Read AI usage totals"
+msgstr "Consultar totales de uso de IA"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:107
+msgid ""
+"Read aggregate provider usage. Detailed cost totals are available in Pro."
+msgstr ""
+"Consulta el uso agregado de los proveedores. Los costes detallados están "
+"disponibles en Pro."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:118
+msgid "Parse CSV titles"
+msgstr "Leer títulos desde CSV"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:118
+msgid "Parse the first column of inline CSV with an optional header."
+msgstr "Lee la primera columna de un CSV de entrada con encabezado opcional."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:123
+msgid "Check a title"
+msgstr "Comprobar un título"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:123
+msgid "Check whether a title exists and resolve its current prompt profile."
+msgstr "Comprueba si ya existe el título y determina su perfil de prompt."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:127
+msgid "List prompt profiles"
+msgstr "Listar perfiles de prompt"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:127
+msgid "Return available profiles and the current prompt mode."
+msgstr "Devuelve los perfiles disponibles y el modo de prompt actual."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:131
+msgid "Update prompt settings"
+msgstr "Actualizar los ajustes de prompts"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:131
+msgid ""
+"Set the default profile and custom instructions. Empty instructions clear "
+"them."
+msgstr ""
+"Establece el perfil predeterminado y las instrucciones personalizadas. Un "
+"valor vacío borra las instrucciones."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:132
+#: includes/connectivity/class-cbia-connectivity-operations.php:148
+msgid "Profile key from prompt-profiles."
+msgstr "Clave de perfil obtenida con prompt-profiles."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:144
+msgid "Generate article preview"
+msgstr "Generar una vista previa de artículo"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:144
+msgid ""
+"Generate article HTML and SEO fields with a user-scoped token. May incur "
+"provider costs."
+msgstr ""
+"Genera HTML y campos SEO con una ficha exclusiva del usuario. Puede generar "
+"costes del proveedor."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:155
+msgid "Save, publish or schedule a preview"
+msgstr "Guardar, publicar o programar una vista previa"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:155
+msgid "Consume a preview token and save a post. Defaults to draft."
+msgstr ""
+"Consume la ficha de la vista previa y guarda la entrada. El estado "
+"predeterminado es borrador."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:156
+msgid "Optional edited title."
+msgstr "Título editado opcional."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:157
+msgid "Optional edited HTML."
+msgstr "HTML editado opcional."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:159
+msgid "Required when publishing or scheduling a post."
+msgstr "Obligatorio para publicar o programar la entrada."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:162
+msgid "Cancel preview"
+msgstr "Cancelar una vista previa"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:162
+msgid "Discard this user’s preview and its temporary media."
+msgstr "Descarta la vista previa del usuario y sus medios temporales."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:166
+msgid "Read generation queue"
+msgstr "Consultar la cola de generación"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:166
+msgid "Read checkpoint counts and the next generation event."
+msgstr "Consulta el progreso del lote y el próximo evento de generación."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:167
+msgid "Start generation batch"
+msgstr "Iniciar un lote de generación"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:167
+msgid ""
+"Start generation for explicit titles using the site’s Blog settings. May "
+"publish posts and incur costs."
+msgstr ""
+"Inicia la generación de los títulos indicados con los ajustes de Blog. Puede "
+"publicar entradas y generar costes."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:170
+msgid "Resume generation batch"
+msgstr "Reanudar un lote de generación"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:170
+msgid "Resume an existing checkpoint. May publish posts and incur costs."
+msgstr ""
+"Reanuda el lote desde su último punto guardado. Puede publicar entradas y "
+"generar costes."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:171
+msgid "Pause generation"
+msgstr "Pausar la generación"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:171
+msgid ""
+"Pause active runs and clear pending generation events. In-flight requests "
+"may finish."
+msgstr ""
+"Pausa los lotes activos y cancela los eventos pendientes. Las solicitudes en "
+"curso pueden finalizar."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:175
+msgid "Read publication schedule"
+msgstr "Consultar la programación de publicaciones"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:175
+msgid "Read scheduling and image-fill settings."
+msgstr "Consulta la programación y los ajustes de relleno de imágenes."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:176
+msgid "Update publication schedule"
+msgstr "Actualizar la programación de publicaciones"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:176
+msgid "Set interval, first publication time and automatic pending image fill."
+msgstr ""
+"Establece el intervalo, la primera fecha de publicación y el relleno "
+"automático de imágenes pendientes."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:181
+msgid "Read image prompt"
+msgstr "Leer el prompt de una imagen"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:181
+msgid "Return a post image override and the configured template."
+msgstr ""
+"Devuelve el prompt personalizado de la imagen y la plantilla configurada."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:185
+msgid "Update image prompt"
+msgstr "Actualizar el prompt de una imagen"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:185
+msgid "Set or clear a specific post image override."
+msgstr ""
+"Establece o elimina el prompt personalizado de una imagen de la entrada."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:189
+msgid "Regenerate post image"
+msgstr "Regenerar una imagen de la entrada"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:189
+msgid "Replace an existing post image slot. May incur costs."
+msgstr "Sustituye una imagen existente de la entrada. Puede generar costes."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:194
+msgid "Fill pending images"
+msgstr "Rellenar imágenes pendientes"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:194
+msgid "Fill pending image slots on a Pro post. May incur costs."
+msgstr ""
+"Genera las imágenes pendientes de una entrada en Pro. Puede generar costes."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:202
+msgid "Preview SEO metadata"
+msgstr "Previsualizar metadatos SEO"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:202
+msgid "Compute focus keyphrase and meta description locally."
+msgstr "Calcula localmente la frase clave y la descripción SEO."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:209
+msgid "Reindex post in Yoast"
+msgstr "Reindexar una entrada en Yoast"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:209
+msgid "Refresh Yoast’s index for one post."
+msgstr "Actualiza el índice de Yoast para una entrada."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:212
+msgid "Read provider status"
+msgstr "Consultar el estado de un proveedor"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:212
+msgid "Read configuration status and model IDs for one provider."
+msgstr ""
+"Consulta el estado de configuración y los identificadores de modelo de un "
+"proveedor."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:213
+msgid "List provider models"
+msgstr "Listar modelos de un proveedor"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:213
+msgid "Read up to 100 model IDs per capability from the local catalog."
+msgstr ""
+"Consulta hasta 100 identificadores de modelo por capacidad del catálogo "
+"local."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:217
+msgid "Select provider and model"
+msgstr "Seleccionar proveedor y modelo"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:217
+msgid "Set the active text or image provider using an ID from provider-models."
+msgstr ""
+"Establece el proveedor de texto o imagen utilizando un identificador de "
+"provider-models."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:231
+msgid "Test provider connection"
+msgstr "Comprobar la conexión con un proveedor"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:231
+msgid "Test the saved provider connection and return its public state."
+msgstr "Comprueba la conexión configurada y devuelve su estado público."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:235
+msgid "Refresh provider models"
+msgstr "Actualizar los modelos de un proveedor"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:235
+msgid "Refresh the model list from BlogFlow’s local catalog."
+msgstr "Actualiza la lista de modelos a partir del catálogo local de BlogFlow."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:239
+msgid "Update SEO of an older post"
+msgstr "Actualizar el SEO de una entrada antigua"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:239
+msgid "Refresh SEO fields on an existing post using Pro Oldposts."
+msgstr "Actualiza los campos SEO mediante Actualizar antiguos de Pro."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:245
+msgid "Read Oldposts progress"
+msgstr "Consultar el progreso de Actualizar antiguos"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:245
+msgid "Read aggregate progress for the current Oldposts run."
+msgstr "Consulta el progreso acumulado del lote de Actualizar antiguos."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:254
+msgid "Optimize an older post title"
+msgstr "Optimizar el título de una entrada antigua"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:254
+msgid ""
+"Use the Pro Oldposts title optimizer on an edited post. May incur costs."
+msgstr ""
+"Optimiza el título mediante Actualizar antiguos de Pro. Puede generar costes."
+
+#: includes/connectivity/class-cbia-connectivity.php:75
+msgid "Unique key for this action. Reuse the same key on retries."
+msgstr ""
+"Identificador único de la acción. Reutiliza el mismo identificador al "
+"reintentar."
+
+#: includes/connectivity/class-cbia-connectivity.php:203
+msgid "Sign in to WordPress before calling this tool."
+msgstr "Inicia sesión en WordPress antes de usar esta herramienta."
+
+#: includes/connectivity/class-cbia-connectivity.php:204
+msgid "This user or connector is not allowed to perform the requested action."
+msgstr ""
+"Este usuario o conector no tiene permiso para realizar la acción solicitada."
+
+#: includes/connectivity/class-cbia-connectivity.php:205
+msgid "Check the parameters against the tool schema."
+msgstr "Comprueba los parámetros con el esquema de la herramienta."
+
+#: includes/connectivity/class-cbia-connectivity.php:206
+msgid "Confirm the action before running this tool."
+msgstr "Confirma la acción antes de ejecutar esta herramienta."
+
+#: includes/connectivity/class-cbia-connectivity.php:207
+msgid "Choose a valid future date in the site time zone."
+msgstr "Elige una fecha futura válida en la zona horaria del sitio."
+
+#: includes/connectivity/class-cbia-connectivity.php:208
+msgid "The post changed or the proposal is no longer applicable."
+msgstr "La entrada ha cambiado o la propuesta ya no se puede aplicar."
+
+#: includes/connectivity/class-cbia-connectivity.php:209
+msgid "This request was already recorded. Check the audit before retrying."
+msgstr ""
+"Esta solicitud ya está registrada. Consulta la auditoría antes de reintentar."
+
+#: includes/connectivity/class-cbia-connectivity.php:210
+msgid "The result is uncertain. Check the audit before retrying."
+msgstr "El resultado es incierto. Consulta la auditoría antes de reintentar."
+
+#: includes/connectivity/class-cbia-connectivity.php:211
+msgid "The requested item was not found."
+msgstr "No se encontró el elemento solicitado."
+
+#: includes/connectivity/class-cbia-connectivity.php:212
+msgid "BlogFlow could not complete this action."
+msgstr "BlogFlow no pudo completar esta acción."
 
 #: includes/core/hooks.php:87 includes/core/hooks.php:91
 msgid "Blog profile"
@@ -4580,6 +5338,54 @@ msgid ""
 msgstr ""
 "El destino del proveedor no está permitido. Revisa la configuración del "
 "proveedor."
+
+#~ msgid "Mixed permissions"
+#~ msgstr "Permisos mixtos"
+
+#~ msgid "Enter comma-separated WordPress user IDs."
+#~ msgstr "Introduce los ID de usuario de WordPress separados por comas."
+
+#~ msgid "Each user ID must belong to a member of this site."
+#~ msgstr "Cada ID de usuario debe pertenecer a un miembro de este sitio."
+
+#~ msgid ""
+#~ "Enable each integration and grant specific tools to WordPress users. "
+#~ "Write access is a separate switch for each integration."
+#~ msgstr ""
+#~ "Activa cada integración y concede herramientas específicas a usuarios de "
+#~ "WordPress. Cada integración tiene su propio control de escritura."
+
+#~ msgid "Allow write and paid operations"
+#~ msgstr "Permitir escritura y operaciones de pago"
+
+#~ msgid "Tool permissions"
+#~ msgstr "Permisos de herramientas"
+
+#~ msgid ""
+#~ "Enter comma-separated WordPress user IDs. Empty fields deny the tool to "
+#~ "everyone. Existing WordPress permissions still apply."
+#~ msgstr ""
+#~ "Introduce los ID de usuario de WordPress separados por comas. Si el campo "
+#~ "queda vacío, nadie podrá usar la herramienta. Se mantienen los permisos "
+#~ "de WordPress."
+
+#~ msgid "Access"
+#~ msgstr "Acceso"
+
+#~ msgid "Allowed user IDs"
+#~ msgstr "ID de usuarios autorizados"
+
+#~ msgid "Write / paid"
+#~ msgstr "Escritura o pago"
+
+#~ msgid "UTC time"
+#~ msgstr "Hora UTC"
+
+#~ msgid "User ID"
+#~ msgstr "ID de usuario"
+
+#~ msgid "Integration"
+#~ msgstr "Integración"
 
 #, php-format
 #~ msgid ""

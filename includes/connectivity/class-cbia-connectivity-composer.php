@@ -32,14 +32,14 @@ final class CBIA_Connectivity_Composer {
         $post_guard = array( 'guard' => static fn( $p ) => self::post_guard( $p['post_id'], false ) );
         $apply_guard = array( 'guard' => static fn( $p ) => self::apply_guard( $p, false ) );
         return array(
-            'composer-snapshot' => $tool( 'Read Composer workspace', 'Read the saved Composer snapshot for an editable post.', true, $post, array( 'post_id' ), static function ( $p ) {
+            'composer-snapshot' => $tool( __( 'Read Composer workspace', 'cbiastudio-blogflow-ai' ), __( 'Read the saved Composer snapshot for an editable post.', 'cbiastudio-blogflow-ai' ), true, $post, array( 'post_id' ), static function ( $p ) {
                 $result = cbia_ai_composer_load_snapshot( $p, false );
                 if ( ! is_wp_error( $result ) ) {
                     unset( $result['snapshot']['preview_token'] );
                 }
                 return $result;
             }, $post_guard ),
-            'composer-save-snapshot' => $tool( 'Save Composer workspace', 'Update supplied snapshot fields for an editable post. Keeps the post content and omitted snapshot fields.', false, $post + array(
+            'composer-save-snapshot' => $tool( __( 'Save Composer workspace', 'cbiastudio-blogflow-ai' ), __( 'Update supplied snapshot fields for an editable post. Keeps the post content and omitted snapshot fields.', 'cbiastudio-blogflow-ai' ), false, $post + array(
                 'snapshot' => array(
                     'type' => 'object',
                     'properties' => $seo + array(
@@ -63,7 +63,7 @@ final class CBIA_Connectivity_Composer {
                     'additionalProperties' => false,
                 ),
             ), array( 'post_id', 'snapshot' ), array( self::class, 'save_snapshot' ), $post_guard ),
-            'composer-generate' => $tool( 'Generate with Composer', 'Generate a Composer preview with optional images. An existing post ID is used for duplicate-title checks.', false,
+            'composer-generate' => $tool( __( 'Generate with Composer', 'cbiastudio-blogflow-ai' ), __( 'Generate a Composer preview with optional images. An existing post ID is used for duplicate-title checks.', 'cbiastudio-blogflow-ai' ), false,
                 $optional_post + array(
                     'title' => $ops::text( 250 ),
                     'post_language' => $ops::text( 60 ),
@@ -84,7 +84,7 @@ final class CBIA_Connectivity_Composer {
                 },
                 array( 'external' => true, 'guard' => static fn( $p ) => self::post_guard( $p['post_id'], true ) )
             ),
-            'composer-regenerate-image' => $tool( 'Regenerate Composer image', 'Generate a featured or internal slot image using a prompt. May incur provider charges.', false,
+            'composer-regenerate-image' => $tool( __( 'Regenerate Composer image', 'cbiastudio-blogflow-ai' ), __( 'Generate a featured or internal slot image using a prompt. May incur provider charges.', 'cbiastudio-blogflow-ai' ), false,
                 $optional_post + array(
                     'slot_type' => $ops::choice( array( 'featured', 'internal' ) ),
                     'slot_idx' => $ops::integer( 0, 3, 0 ),
@@ -98,18 +98,18 @@ final class CBIA_Connectivity_Composer {
                     return current_user_can( 'upload_files' ) ? self::apply_guard( $p, false ) : CBIA_Connectivity::error( 'operation_forbidden', 403 );
                 } )
             ),
-            'composer-apply-seo' => $tool( 'Apply Composer SEO', 'Apply Yoast metadata and optional featured image to the identified post after confirmation.', false,
+            'composer-apply-seo' => $tool( __( 'Apply Composer SEO', 'cbiastudio-blogflow-ai' ), __( 'Apply Yoast metadata and optional featured image to the identified post after confirmation.', 'cbiastudio-blogflow-ai' ), false,
                 $post + $seo + $featured + $confirmed + array(
                     'seo_title' => $text( 250 ), 'og_title' => $text( 250 ), 'og_description' => $text( 350 ),
                     'tw_title' => $text( 250 ), 'tw_description' => $text( 350 ), 'primary_category' => $id,
                 ),
                 array( 'post_id', 'confirmed' ), 'cbia_ai_composer_apply_yoast_meta', $apply_guard + array( 'destructive' => true )
             ),
-            'composer-apply-terms' => $tool( 'Apply Composer categories and tags', 'Set supplied taxonomies or featured image on an editable post after confirmation.', false,
+            'composer-apply-terms' => $tool( __( 'Apply Composer categories and tags', 'cbiastudio-blogflow-ai' ), __( 'Set supplied taxonomies or featured image on an editable post after confirmation.', 'cbiastudio-blogflow-ai' ), false,
                 $post + $terms + $featured + $confirmed,
                 array( 'post_id', 'confirmed' ), 'cbia_ai_composer_apply_terms', $apply_guard + array( 'destructive' => true )
             ),
-            'composer-apply-draft' => $tool( 'Apply Composer draft', 'Create a draft or update an existing draft with reviewed HTML and optional SEO, media and taxonomies.', false,
+            'composer-apply-draft' => $tool( __( 'Apply Composer draft', 'cbiastudio-blogflow-ai' ), __( 'Create a draft or update an existing draft with reviewed HTML and optional SEO, media and taxonomies.', 'cbiastudio-blogflow-ai' ), false,
                 $optional_post + $terms + $seo + $featured + $confirmed + array(
                     'title' => $ops::text( 250 ),
                     'content_html' => $ops::text( 50000 ),

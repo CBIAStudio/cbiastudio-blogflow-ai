@@ -168,6 +168,8 @@ if (!class_exists('CBIA_Admin_Router')) {
                     'costs'     => 'dashicons-money-alt',
                     'yoast'     => 'dashicons-chart-bar',
                     'usage'     => 'dashicons-chart-area',
+                    'connectivity' => 'dashicons-admin-links',
+                    'license'   => 'dashicons-lock',
                     'editorial' => 'dashicons-welcome-write-blog',
                 );
                 $icon = $icon_map[$key] ?? 'dashicons-admin-generic';
@@ -179,7 +181,7 @@ if (!class_exists('CBIA_Admin_Router')) {
                     $label_html .= '<span class="cbia-nav-pro-pill">' . esc_html__('PRO', 'cbiastudio-blogflow-ai') . '</span>';
                 }
                 echo '<li class="' . esc_attr($item_cls) . '">';
-                echo '<a class="' . esc_attr($cls) . '" href="' . esc_url($url) . '"><span class="dashicons ' . esc_attr($icon) . '"></span><span class="cbia-nav-text">' . wp_kses($label_html, array('span' => array('class' => true))) . '</span></a>';
+                echo '<a class="' . esc_attr($cls) . '" href="' . esc_url($url) . '"' . ($key === $current ? ' aria-current="page"' : '') . '><span aria-hidden="true" class="dashicons ' . esc_attr($icon) . '"></span><span class="cbia-nav-text">' . wp_kses($label_html, array('span' => array('class' => true))) . '</span></a>';
 
                 if ($key === 'blog' && $current === 'blog') {
                     $blog_base = admin_url('admin.php?page=cbia&tab=blog');

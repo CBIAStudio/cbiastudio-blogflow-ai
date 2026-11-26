@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+require_once __DIR__ . '/class-cbia-connectivity-catalog.php';
+
 final class CBIA_Connectivity {
     public const OPTION = 'cbia_connectivity';
     public const CHANNELS = array( 'rest', 'abilities', 'royal' );
@@ -28,6 +30,9 @@ final class CBIA_Connectivity {
             }
             if ( class_exists( 'CBIA_Editorial_Connectivity' ) ) {
                 $operations += CBIA_Editorial_Connectivity::all();
+                if ( class_exists( 'CBIA_Editorial_Connectivity_Links' ) ) {
+                    $operations += CBIA_Editorial_Connectivity_Links::all();
+                }
                 if ( class_exists( 'CBIA_Editorial_Connectivity_Settings' ) ) {
                     $operations += CBIA_Editorial_Connectivity_Settings::all();
                 }
@@ -45,7 +50,7 @@ final class CBIA_Connectivity {
             self::operations(),
             static function ( $operation, $name ) use ( $config, $channel ) {
                 return ! empty( $config['grants'][ $name ] )
-                    && ( $operation['read'] || false === ( $config['readonly'][ $channel ] ?? true ) )
+                    && CBIA_Connectivity_Catalog::channel_allows( $config, $channel, $name, $operation )
                     && ( empty( $operation['available'] ) || ( $operation['available'] )() );
             },
             ARRAY_FILTER_USE_BOTH
@@ -67,7 +72,7 @@ final class CBIA_Connectivity {
                 'minLength' => 16,
                 'maxLength' => 64,
                 'pattern' => '^[a-zA-Z0-9_-]{16,64}$',
-                'description' => 'Unique key for this action. Reuse the same key on retries.',
+                'description' => __( 'Unique key for this action. Reuse the same key on retries.', 'cbiastudio-blogflow-ai' ),
             );
             $required[] = 'idempotency_key';
         }
@@ -111,6 +116,9 @@ final class CBIA_Connectivity {
             if ( ! array_key_exists( $field, $input ) && array_key_exists( 'default', $definition ) ) {
                 $input[ $field ] = $definition['default'];
             }
+        }
+        if ( ! CBIA_Connectivity_Catalog::channel_allows( self::config(), $channel, $name, $operation, $input ) ) {
+            return self::error( 'operation_forbidden', 403 );
         }
         $key = $input['idempotency_key'] ?? null;
         unset( $input['idempotency_key'] );
@@ -191,6 +199,18 @@ final class CBIA_Connectivity {
     }
 
     public static function error( string $code, int $status ): WP_Error {
-        return new WP_Error( 'cbia_connectivity_' . $code, str_replace( '_', ' ', $code ), array( 'status' => $status ) );
+        $message = match ( $code ) {
+            'authentication_required' => __( 'Sign in to WordPress before calling this tool.', 'cbiastudio-blogflow-ai' ),
+            'operation_forbidden', 'attachment_forbidden', 'taxonomy_forbidden' => __( 'This user or connector is not allowed to perform the requested action.', 'cbiastudio-blogflow-ai' ),
+            'invalid_parameters' => __( 'Check the parameters against the tool schema.', 'cbiastudio-blogflow-ai' ),
+            'confirmation_required', 'acknowledge_cost_required' => __( 'Confirm the action before running this tool.', 'cbiastudio-blogflow-ai' ),
+            'invalid_schedule_date' => __( 'Choose a valid future date in the site time zone.', 'cbiastudio-blogflow-ai' ),
+            'change_conflict', 'editorial_revision_conflict' => __( 'The post changed or the proposal is no longer applicable.', 'cbiastudio-blogflow-ai' ),
+            'duplicate_request' => __( 'This request was already recorded. Check the audit before retrying.', 'cbiastudio-blogflow-ai' ),
+            'result_uncertain' => __( 'The result is uncertain. Check the audit before retrying.', 'cbiastudio-blogflow-ai' ),
+            'post_not_found', 'change_not_found', 'job_not_found', 'fact_not_found' => __( 'The requested item was not found.', 'cbiastudio-blogflow-ai' ),
+            default => __( 'BlogFlow could not complete this action.', 'cbiastudio-blogflow-ai' ),
+        };
+        return new WP_Error( 'cbia_connectivity_' . $code, $message, array( 'status' => $status ) );
     }
 }

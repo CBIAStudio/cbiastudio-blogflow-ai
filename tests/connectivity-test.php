@@ -9,6 +9,7 @@ final class WP_Error {
     public function __construct( private string $code, string $message, array $data ) {}
     public function get_error_code(): string { return $this->code; }
 }
+function __( $message, $domain = "" ): string { return $message; }
 function is_wp_error( $value ): bool { return $value instanceof WP_Error; }
 function get_option( $key, $default ) { return $GLOBALS['test_config'] ?? $default; }
 function is_user_logged_in(): bool { return get_current_user_id() > 0; }
@@ -76,6 +77,14 @@ $input['idempotency_key'] = 'r1-test-7-schedule-2';
 check( is_array( CBIA_Connectivity::invoke( 'rest', 'schedule-set', $input ) ) && 7 === $GLOBALS['updated_settings']['publication_interval'], 'valid write reuses settings service' );
 check( has_error( CBIA_Connectivity_Adapters::royal_execute( null, 'cbia_schedule_set', $input ), 'duplicate_request' ), 'duplicate across connectors' );
 check( 'original' === CBIA_Connectivity_Adapters::royal_execute( 'original', 'cbia_schedule_set', $input ), 'Royal adapter preserves prior result' );
+$GLOBALS['test_config']['grants']['generation-preview'] = array( 17 );
+check( ! isset( CBIA_Connectivity::exposed( 'rest' )['generation-preview'] ), 'upgraded write grant does not enable paid generation' );
+$GLOBALS['test_config']['paid']['rest'] = true;
+check( isset( CBIA_Connectivity::exposed( 'rest' )['generation-preview'] ), 'explicit paid mode enables granted generation' );
+check( ! isset( CBIA_Connectivity::exposed( 'royal' )['generation-preview'] ), 'paid permission is scoped to the connector' );
+check( array() === CBIA_Connectivity_Catalog::extra_modes( 'post-update', array( 'title' => 'Draft update' ) ), 'ordinary content edits do not require publication' );
+check( array( 'publish' ) === CBIA_Connectivity_Catalog::extra_modes( 'post-update', array( 'post_status' => 'future' ) ), 'scheduling needs a separate publish permission' );
+check( array( 'paid' ) === CBIA_Connectivity_Catalog::extra_modes( 'schedule-set', array( 'image_fill' => true ) ), 'automated image fill requires the paid mode' );
 $GLOBALS['test_caps'] = array( 'read' );
 check( has_error( CBIA_Connectivity::invoke( 'rest', 'schedule-set', $input ), 'operation_forbidden' ), 'tool grant cannot elevate WordPress capability' );
 $GLOBALS['test_user'] = 18;

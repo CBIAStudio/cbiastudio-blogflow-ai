@@ -2,7 +2,7 @@
 Contributors: webgoh
 Requires at least: 6.9.2
 Tested up to: 7.1
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 Requires PHP: 8.2
 Network: true
 License: GPLv2 or later
@@ -143,6 +143,10 @@ The content sent depends on the selected action. Connection tests use authentica
 * Privacy: https://www.anthropic.com/legal/privacy
 
 == Changelog ==
+
+= 3.1.1 =
+* Integrates AI Connectivity into the BlogFlow menu with connector status, WordPress user permissions, presets, tool catalog and audit filters.
+* Separates writes, publishing and paid operations. Existing user grants are retained and new permissions require explicit opt-in.
 
 = 3.1.0 =
 * Adds opt-in AI Connectivity with authenticated REST, WordPress Abilities API and native Royal MCP tools, plus per-user grants and write idempotency.
