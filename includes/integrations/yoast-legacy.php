@@ -145,59 +145,18 @@ if (!function_exists('cbia_yoast_has_lists')) {
 if (!function_exists('cbia_yoast_try_reindex_post')) {
 	function cbia_yoast_try_reindex_post($post_id) {
 		$post_id = (int)$post_id;
-		if ($post_id <= 0) return false;
-
-		// Disparos base WP
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WordPress core hook.
-		do_action('save_post', $post_id, get_post($post_id), true);
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WordPress core hook.
-		do_action('wp_insert_post', $post_id, get_post($post_id), true);
-
-		// Si no hay YoastSEO(), intentamos hooks clÃ¡sicos
-		if (!function_exists('YoastSEO')) {
-			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External Yoast hook.
-			do_action('wpseo_save_postdata', $post_id);
-			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External Yoast hook.
-			do_action('wpseo_save_post', $post_id);
-			clean_post_cache($post_id);
-			return false;
-		}
+		if ($post_id <= 0 || !function_exists('YoastSEO')) return false;
 
 		try {
-			$yoast = YoastSEO();
-			if (is_object($yoast) && isset($yoast->classes) && is_object($yoast->classes) && method_exists($yoast->classes, 'get')) {
-				$candidates = array(
-					'\\Yoast\\WP\\SEO\\Actions\\Indexing\\Indexable_Post_Indexing_Action',
-					'\\Yoast\\WP\\SEO\\Actions\\Indexing\\Indexable_Indexing_Action',
-					'\\Yoast\\WP\\SEO\\Actions\\Indexing\\Indexing_Action',
-				);
-
-				foreach ($candidates as $class) {
-					if (class_exists($class)) {
-						$obj = $yoast->classes->get($class);
-						if (is_object($obj)) {
-							if (method_exists($obj, 'index')) {
-								try { $obj->index($post_id); clean_post_cache($post_id); return true; } catch (Throwable $e) {}
-								try { $obj->index();         clean_post_cache($post_id); return true; } catch (Throwable $e2) {}
-							}
-							if (method_exists($obj, 'indexables')) {
-								try { $obj->indexables(array($post_id)); clean_post_cache($post_id); return true; } catch (Throwable $e3) {}
-							}
-						}
-					}
-				}
-			}
-		} catch (Throwable $e) {
-			cbia_yoast_log("Reindex error post {$post_id}: " . $e->getMessage());
+			$services = YoastSEO()->classes;
+			$watcher = $services->get(\Yoast\WP\SEO\Integrations\Watchers\Indexable_Post_Watcher::class);
+			$watcher->build_indexable($post_id);
+			$repository = $services->get(\Yoast\WP\SEO\Repositories\Indexable_Repository::class);
+			return (bool)$repository->find_by_id_and_type($post_id, 'post', false);
+		} catch (Throwable $error) {
+			cbia_yoast_log(sprintf('Yoast could not reindex post %d.', $post_id));
+			return false;
 		}
-
-		// Fallback final
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External Yoast hook.
-		do_action('wpseo_save_postdata', $post_id);
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External Yoast hook.
-		do_action('wpseo_save_post', $post_id);
-		clean_post_cache($post_id);
-		return false;
 	}
 }
 

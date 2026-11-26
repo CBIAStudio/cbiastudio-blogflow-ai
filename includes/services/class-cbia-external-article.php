@@ -24,6 +24,7 @@ final class CBIA_External_Article {
             'sources' => $ops::items( $ops::text( 700 ), 20 ),
         );
         return array(
+            'external-source-check' => $ops::tool( __( 'Check public sources', 'cbiastudio-blogflow-ai' ), __( 'Check the HTTPS status of up to six public citations without sending article content.', 'cbiastudio-blogflow-ai' ), 'manage_options', true, array( 'sources' => $ops::items( $ops::text( 700 ), 6 ) ), array( 'sources' ), static fn( $p ) => array( 'sources' => CBIA_Source_Check::check( $p['sources'] ) ) ),
             'external-article-context' => $ops::tool( __( 'Read external article context', 'cbiastudio-blogflow-ai' ), __( 'Return editorial instructions and eligible taxonomies without an AI provider.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, array( 'title' => $ops::text( 250 ) ), array(), array( self::class, 'context' ) ),
             'external-article-validate' => $ops::tool( __( 'Validate an external article', 'cbiastudio-blogflow-ai' ), __( 'Preview author-supplied HTML and its editorial checks without saving or using an AI provider.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, $article, array( 'title', 'content_html' ), array( self::class, 'preview' ) ),
             'external-article-save' => $ops::tool( __( 'Save an external article', 'cbiastudio-blogflow-ai' ), __( 'Create or update a WordPress article using supplied content and existing media.', 'cbiastudio-blogflow-ai' ), 'edit_posts', false, $article + array(
@@ -31,6 +32,7 @@ final class CBIA_External_Article {
                 'post_date_local' => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$', 'maxLength' => 16 ),
                 'expected_revision' => array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$', 'maxLength' => 64 ),
                 'slug' => $ops::text( 180 ),
+                'plan_item_uuid' => array( 'type' => 'string', 'pattern' => '^[a-f0-9-]{36}$', 'maxLength' => 36 ),
                 'confirmed' => array( 'type' => 'boolean', 'enum' => array( true ) ),
             ), array( 'title', 'content_html', 'confirmed' ), array( self::class, 'save' ) ),
         );
@@ -57,11 +59,28 @@ final class CBIA_External_Article {
             'categories' => $lists['category'],
             'tags' => $lists['post_tag'],
             'time_zone' => wp_timezone_string(),
+            'publication_interval_days' => (int) ( $settings['publication_interval'] ?? 0 ),
+            'published_pages' => array_map( static fn( $post ) => array( 'id' => $post->ID, 'title' => get_the_title( $post ), 'url' => get_permalink( $post ) ),
+                get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => 20, 'has_password' => false ) ) ),
         );
         if ( class_exists( 'CBIA_Editorial_Access' ) && class_exists( 'CBIA_Editorial_Memory' ) && CBIA_Editorial_Access::can( 'configure' ) ) {
             $context['approved_editorial_memory'] = CBIA_Editorial_Memory::prompt_block( $title, 1200 );
+            if ( $title !== '' && CBIA_Editorial_Settings::module_active( 'inventory' ) ) {
+                $context['topic_overlap'] = self::overlap( $title );
+            }
+        }
+        if ( $title !== '' ) {
+            $context['title_exists'] = cbia_post_exists_by_title( $title );
         }
         return $context;
+    }
+
+    private static function overlap( string $title ): array {
+        $matches = CBIA_Editorial_Inventory::find_similar( $title, array( 'limit' => 8, 'min_score' => 0.4, 'skip_plan' => true ) );
+        return array_values( array_filter( $matches, static function ( $row ) {
+            $post = get_post( (int) $row['id'] );
+            return $post && ( $post->post_status === 'publish' && $post->post_password === '' || current_user_can( 'edit_post', $post->ID ) );
+        } ) );
     }
 
     public static function preview( array $input ) {
@@ -93,9 +112,7 @@ final class CBIA_External_Article {
                 $report['recommendations'][] = $field . '_missing';
             }
         }
-        if ( empty( $input['sources'] ) ) {
-            $report['recommendations'][] = 'review_sources';
-        }
+        $report['recommendations'][] = empty( $input['sources'] ) ? 'review_sources' : 'verify_supplied_sources';
         $targets = self::local_links( $draft['post_content'] );
         if ( $targets['unpublished'] ) {
             $report = CBIA_Article_Quality::note( $report, 'unpublished_link_target' );
@@ -138,6 +155,17 @@ final class CBIA_External_Article {
         if ( $id && ( ! empty( $existing->post_password ) || get_post_meta( $id, '_elementor_edit_mode', true ) ||
             ( function_exists( 'wp_check_post_lock' ) && wp_check_post_lock( $id ) ) ) ) {
             return CBIA_Connectivity::error( 'article_managed_by_editor', 409 );
+        }
+        $plan_uuid = $input['plan_item_uuid'] ?? '';
+        if ( $plan_uuid !== '' ) {
+            if ( ! class_exists( 'CBIA_Editorial_Plan' ) || ! CBIA_Editorial_Settings::module_active( 'plan' ) || ! CBIA_Editorial_Access::can( 'configure' ) ) {
+                return CBIA_Connectivity::error( 'operation_forbidden', 403 );
+            }
+            $plan_item = CBIA_Editorial_Plan::get( $plan_uuid );
+            if ( ! $plan_item || ! in_array( (int) $plan_item['post_id'], array( 0, $id ), true ) ||
+                ( $id && get_post_meta( $id, '_cbia_ed_plan_item', true ) && get_post_meta( $id, '_cbia_ed_plan_item', true ) !== $plan_uuid ) ) {
+                return CBIA_Connectivity::error( 'article_plan_conflict', 409 );
+            }
         }
         if ( in_array( 'duplicate_title', $preview['quality']['issues'], true ) ||
             ( $existing && in_array( $existing->post_status, array( 'publish', 'future' ), true ) && ( $status === 'draft' || ! $preview['quality']['valid'] ) ) ) {
@@ -206,7 +234,8 @@ final class CBIA_External_Article {
             $sources = array();
             foreach ( $input['sources'] as $url ) {
                 $sanitized = esc_url_raw( $url, array( 'http', 'https' ) );
-                if ( ! wp_parse_url( $sanitized, PHP_URL_HOST ) || ! in_array( wp_parse_url( $sanitized, PHP_URL_SCHEME ), array( 'http', 'https' ), true ) ) {
+                $parts = wp_parse_url( $sanitized );
+                if ( empty( $parts['host'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || ! in_array( $parts['scheme'] ?? '', array( 'http', 'https' ), true ) ) {
                     return CBIA_Connectivity::error( 'invalid_parameters', 400 );
                 }
                 $sources[] = $sanitized;
@@ -223,13 +252,14 @@ final class CBIA_External_Article {
             return CBIA_Connectivity::error( 'article_save_failed', 500 );
         }
         CBIA_Media_Lifecycle::promote_post( (int)$saved );
+        $linked_to_plan = $plan_uuid !== '' && CBIA_Editorial_Plan::link_post( $plan_uuid, (int) $saved );
         if ( ! $id ) {
             do_action( 'cbia_after_post_created', (int)$saved );
         }
         if ( function_exists( 'cbia_yoast_try_reindex_post' ) ) {
             cbia_yoast_try_reindex_post( (int)$saved );
         }
-        return array( 'post_id' => (int)$saved, 'post_status' => get_post_status( $saved ), 'quality' => $preview['quality'], 'revision' => self::revision( get_post( $saved ) ) );
+        return array( 'post_id' => (int)$saved, 'post_status' => get_post_status( $saved ), 'quality' => $preview['quality'], 'revision' => self::revision( get_post( $saved ) ), 'linked_to_plan' => $linked_to_plan );
     }
 
     private static function revision( ?WP_Post $post ): string {

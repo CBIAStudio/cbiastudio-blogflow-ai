@@ -20,10 +20,12 @@ if (!function_exists('cbia_fill_pending_images_for_post')) {
 		if (!$post) return 0;
 
 		$html = (string)$post->post_content;
+		$original_html = $html;
 		$pending = cbia_extract_pending_markers($html);
 		if (empty($pending)) return 0;
 
 		$list_raw = get_post_meta($post_id, '_cbia_pending_images_list', true);
+		$descs_raw = get_post_meta($post_id, '_cbia_img_descs', true);
 		$list = [];
 		if ($list_raw) {
 			$tmp = json_decode((string)$list_raw, true);
@@ -67,6 +69,7 @@ if (!function_exists('cbia_fill_pending_images_for_post')) {
 						'attach_id' => (int)$attach_id,
 					)));
 				}
+				if (has_post_thumbnail($post_id) || get_post_field('post_content', $post_id, 'raw') !== $original_html) return 0;
 				set_post_thumbnail($post_id, (int)$attach_id);
 				wp_update_post(array(
 					'ID' => (int)$attach_id,
@@ -100,6 +103,7 @@ if (!function_exists('cbia_fill_pending_images_for_post')) {
 
 		foreach ($pending as $pk => $pm) {
 			if ($filled >= $max_images) break;
+			if (get_post_field('post_content', $post_id, 'raw') !== $original_html) return 0;
 
 			$desc = (string)$pm['desc'];
 			$short_desc = cbia_sanitize_image_short_desc($desc);
@@ -211,10 +215,17 @@ if (!function_exists('cbia_fill_pending_images_for_post')) {
 			}
 		}
 
+		if (get_post_field('post_content', $post_id, 'raw') !== $original_html
+			|| get_post_meta($post_id, '_cbia_pending_images_list', true) !== $list_raw
+			|| get_post_meta($post_id, '_cbia_img_descs', true) !== $descs_raw) {
+			cbia_log(sprintf('Pending images: kept newer edits on post %d.', $post_id), 'INFO');
+			return 0;
+		}
 		if ($filled > 0) {
 			// Limpieza de artefactos antes de guardar
 			$html = cbia_cleanup_post_html($html);
-			wp_update_post(['ID' => $post_id, 'post_content' => $html]);
+			$saved = wp_update_post(wp_slash(['ID' => $post_id, 'post_content' => $html]), true);
+			if (is_wp_error($saved) || !$saved) return 0;
 		}
 
 		$left = cbia_extract_pending_markers($html);

@@ -24,7 +24,17 @@ final class CBIA_Image_Repair_Admin {
                 $result = CBIA_Image_Repair::audit( $post_id );
                 $media_id = isset( $_POST['cbia_optimize_attachment'] ) ? absint( $_POST['cbia_optimize_attachment'] ) : 0;
                 if ( $media_id && ! is_wp_error( $result ) && in_array( $media_id, array_column( $result['local_media'], 'attachment_id' ), true ) ) {
-                    $optimization = CBIA_Image_Repair::optimize( $media_id, ! isset( $_POST['cbia_save_optimized_copy'] ) );
+                    if ( isset( $_POST['cbia_apply_optimized_copy'] ) || isset( $_POST['cbia_restore_optimized_copy'] ) ) {
+                        $restore = isset( $_POST['cbia_restore_optimized_copy'] );
+                        $original = $restore ? (int) get_post_meta( $media_id, '_cbia_optimized_from', true ) : $media_id;
+                        $result = CBIA_Image_Repair::swap_optimized_copy( $post_id, $original, $restore );
+                        $repaired = ! is_wp_error( $result ) && $result['changed'];
+                        if ( ! is_wp_error( $result ) ) {
+                            $result = CBIA_Image_Repair::audit( $post_id );
+                        }
+                    } else {
+                        $optimization = CBIA_Image_Repair::optimize( $media_id, ! isset( $_POST['cbia_save_optimized_copy'] ) );
+                    }
                 }
             }
         }
@@ -79,8 +89,14 @@ final class CBIA_Image_Repair_Admin {
                                         <?php wp_nonce_field( 'cbia_image_audit', 'cbia_image_audit_nonce', false ); ?>
                                         <input type="hidden" name="cbia_image_post_id" value="<?php echo esc_attr( $post_id ); ?>">
                                         <input type="hidden" name="cbia_optimize_attachment" value="<?php echo esc_attr( $media['attachment_id'] ); ?>">
-                                        <button type="submit" class="button"><?php esc_html_e( 'Estimate savings', 'cbiastudio-blogflow-ai' ); ?></button>
-                                        <button type="submit" name="cbia_save_optimized_copy" value="1" class="button"><?php esc_html_e( 'Save optimized copy', 'cbiastudio-blogflow-ai' ); ?></button>
+                                        <?php if ( $media['original_id'] ) : ?>
+                                            <button type="submit" name="cbia_restore_optimized_copy" value="1" class="button"><?php esc_html_e( 'Restore original image in this post', 'cbiastudio-blogflow-ai' ); ?></button>
+                                        <?php elseif ( $media['optimized_id'] ) : ?>
+                                            <button type="submit" name="cbia_apply_optimized_copy" value="1" class="button"><?php esc_html_e( 'Use optimized copy in this post', 'cbiastudio-blogflow-ai' ); ?></button>
+                                        <?php else : ?>
+                                            <button type="submit" class="button"><?php esc_html_e( 'Estimate savings', 'cbiastudio-blogflow-ai' ); ?></button>
+                                            <button type="submit" name="cbia_save_optimized_copy" value="1" class="button"><?php esc_html_e( 'Save optimized copy', 'cbiastudio-blogflow-ai' ); ?></button>
+                                        <?php endif; ?>
                                     </form>
                                 <?php endif; ?>
                             </li>

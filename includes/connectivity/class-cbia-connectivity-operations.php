@@ -189,6 +189,18 @@ final class CBIA_Connectivity_Operations {
                 return array( 'images' => $results );
             } ),
             'image-reconcile' => self::tool( __( 'Reconcile image references', 'cbiastudio-blogflow-ai' ), __( 'Synchronize BlogFlow image identifiers with their stored image URLs.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $post + $confirmed, array( 'post_id', 'confirmed' ), static fn( $p ) => CBIA_Image_Repair::reconcile( $p['post_id'] ) ),
+            'image-copy-swap' => self::tool( __( 'Apply or restore an optimized image', 'cbiastudio-blogflow-ai' ), __( 'Switch matching inline and featured image references in selected posts without deleting attachments.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $confirmed + array(
+                'original_id' => self::integer( 1, PHP_INT_MAX ),
+                'post_ids' => self::items( self::integer( 1, PHP_INT_MAX ), 15 ),
+                'restore' => array( 'type' => 'boolean', 'default' => false ),
+            ), array( 'original_id', 'post_ids', 'confirmed' ), static function ( $p ) {
+                $results = array();
+                foreach ( array_unique( $p['post_ids'] ) as $id ) {
+                    $result = CBIA_Image_Repair::swap_optimized_copy( $id, $p['original_id'], $p['restore'] );
+                    $results[] = is_wp_error( $result ) ? array( 'post_id' => $id, 'error' => $result->get_error_code() ) : $result;
+                }
+                return array( 'posts' => $results );
+            } ),
             'image-repair' => self::tool( __( 'Repair an image reference', 'cbiastudio-blogflow-ai' ), __( 'Recover an original local image or replace one audited broken image with a Media Library attachment.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $post + $confirmed + array(
                 'slot_hash' => array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$', 'minLength' => 64, 'maxLength' => 64 ),
                 'replacement_id' => self::integer( 0, PHP_INT_MAX, 0 ),
