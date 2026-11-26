@@ -110,6 +110,10 @@ This plugin sends requests from the WordPress site directly to a third-party AI 
 
 The content sent depends on the selected action. Connection tests use authentication and minimal test/model parameters. Generation actions can send titles, system instructions, prompt templates or custom instructions, image prompts, selected models, and generation settings. Provider usage is billed under the provider's own terms.
 
+= External source availability =
+
+When an authorized administrator runs the source checker through AI Connectivity, the WordPress site sends an HTTPS HEAD request to each submitted public source hostname and path. The request omits query strings, fragments, credentials and article text. The receiving website's own terms and privacy policy apply.
+
 = OpenAI API =
 * Service purpose: text generation, featured-image generation, and connection tests.
 * Data sent for generation: system instructions, article prompts that can include the title and configured content options, image prompts, selected model, and generation parameters.

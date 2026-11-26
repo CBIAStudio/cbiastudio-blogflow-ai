@@ -25,8 +25,12 @@ final class CBIA_Source_Check {
         }
         // Query strings and fragments can contain signed tokens. Check the public resource path.
         $public_url = 'https://' . $host . ( $parts['path'] ?? '/' );
-        if ( $transport === null && _wp_http_get_object()->block_request( $public_url ) ) {
-            return array( 'status' => 'blocked_by_site_policy' );
+        if ( $transport === null ) {
+            $proxy = new WP_HTTP_Proxy();
+            if ( _wp_http_get_object()->block_request( $public_url )
+                || ( $proxy->is_enabled() && $proxy->send_through_proxy( $public_url ) ) ) {
+                return array( 'status' => 'blocked_by_site_policy' );
+            }
         }
         $ips = cbia_provider_resolve_host_ips( $host, $resolver );
         $ipv4 = array_values( array_filter( $ips, static fn( $record ) => filter_var( $record, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) );
@@ -76,12 +80,12 @@ final class CBIA_Source_Check {
         if ( ! function_exists( 'curl_init' ) ) {
             return 0;
         }
-        // phpcs:disable WordPress.WP.AlternativeFunctions.curl -- Pin the validated public address through the TLS connection and disable proxy/redirect fallback.
-        $handle = curl_init( $url );
+        // The WordPress HTTP API can select a transport that re-resolves the hostname. This check requires a pinned IP and TLS hostname verification.
+        $handle = curl_init( $url ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_init
         if ( ! $handle ) {
             return 0;
         }
-        curl_setopt_array( $handle, array(
+        $configured = curl_setopt_array( $handle, array( // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt_array
             CURLOPT_NOBODY => true,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => false,
@@ -96,8 +100,10 @@ final class CBIA_Source_Check {
             CURLOPT_CAINFO => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
             CURLOPT_USERAGENT => 'BlogFlow Source Check',
         ) );
-        $response = curl_exec( $handle );
-        return $response === false ? 0 : (int) curl_getinfo( $handle, CURLINFO_RESPONSE_CODE );
-        // phpcs:enable WordPress.WP.AlternativeFunctions.curl
+        if ( ! $configured ) {
+            return 0;
+        }
+        $response = curl_exec( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_exec
+        return $response === false ? 0 : (int) curl_getinfo( $handle, CURLINFO_RESPONSE_CODE ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_getinfo
     }
 }
