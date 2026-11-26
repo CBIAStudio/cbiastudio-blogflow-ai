@@ -138,11 +138,11 @@ msgstr "Optimización de imágenes locales"
 
 #: includes/admin/class-cbia-image-repair-admin.php:93
 msgid "Restore original image in this post"
-msgstr "Restaurar la imagen original en esta entrada"
+msgstr "Restaurar imagen original"
 
 #: includes/admin/class-cbia-image-repair-admin.php:95
 msgid "Use optimized copy in this post"
-msgstr "Usar la copia optimizada en esta entrada"
+msgstr "Usar copia optimizada"
 
 #: includes/admin/class-cbia-image-repair-admin.php:97
 msgid "Estimate savings"
