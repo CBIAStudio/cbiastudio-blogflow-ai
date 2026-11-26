@@ -1,0 +1,88 @@
+<?php
+/**
+ * Image audit and selective repair in Update older posts.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+final class CBIA_Image_Repair_Admin {
+    public static function render(): void {
+        $post_id = 0;
+        $result = null;
+        $repaired = false;
+        if ( isset( $_POST['cbia_image_audit_nonce'] ) ) {
+            check_admin_referer( 'cbia_image_audit', 'cbia_image_audit_nonce' );
+            $post_id = isset( $_POST['cbia_image_post_id'] ) ? absint( $_POST['cbia_image_post_id'] ) : 0;
+            $slot = isset( $_POST['cbia_image_slot'] ) ? sanitize_text_field( wp_unslash( $_POST['cbia_image_slot'] ) ) : '';
+            if ( $slot !== '' ) {
+                $replacement = ! isset( $_POST['cbia_image_restore'] ) && isset( $_POST['cbia_replacement_id'] ) ? absint( $_POST['cbia_replacement_id'] ) : 0;
+                $result = CBIA_Image_Repair::repair( $post_id, $slot, $replacement );
+                $repaired = ! is_wp_error( $result );
+            }
+            if ( ! is_wp_error( $result ) ) {
+                $result = CBIA_Image_Repair::audit( $post_id );
+            }
+        }
+        $labels = array(
+            'featured' => __( 'Featured image', 'cbiastudio-blogflow-ai' ),
+            'image' => __( 'Inline image', 'cbiastudio-blogflow-ai' ),
+            'block' => __( 'Image block', 'cbiastudio-blogflow-ai' ),
+            'gallery' => __( 'Gallery image', 'cbiastudio-blogflow-ai' ),
+            'metadata' => __( 'Image metadata', 'cbiastudio-blogflow-ai' ),
+            'attachment_missing' => __( 'Attachment missing', 'cbiastudio-blogflow-ai' ),
+            'file_missing' => __( 'File missing or unreadable', 'cbiastudio-blogflow-ai' ),
+            'reference_without_attachment' => __( 'Local file without an attachment', 'cbiastudio-blogflow-ai' ),
+        );
+        ?>
+        <div class="card">
+            <h2><?php esc_html_e( 'Image audit and repair', 'cbiastudio-blogflow-ai' ); ?></h2>
+            <p><?php esc_html_e( 'Find broken images in a post or page. Recover a surviving original file or replace an individual reference with an image from the Media Library.', 'cbiastudio-blogflow-ai' ); ?></p>
+            <form method="post">
+                <?php wp_nonce_field( 'cbia_image_audit', 'cbia_image_audit_nonce' ); ?>
+                <label for="cbia-image-post-id"><?php esc_html_e( 'Post or page ID', 'cbiastudio-blogflow-ai' ); ?></label>
+                <input type="number" min="1" required name="cbia_image_post_id" id="cbia-image-post-id" value="<?php echo $post_id ? esc_attr( $post_id ) : ''; ?>">
+                <button type="submit" class="button"><?php esc_html_e( 'Audit images', 'cbiastudio-blogflow-ai' ); ?></button>
+            </form>
+            <?php if ( $repaired ) : ?>
+                <p role="status"><?php esc_html_e( 'Image reference repaired.', 'cbiastudio-blogflow-ai' ); ?></p>
+            <?php endif; ?>
+            <?php if ( is_wp_error( $result ) ) : ?>
+                <p role="alert"><?php echo esc_html( $result->get_error_message() ); ?></p>
+            <?php elseif ( is_array( $result ) ) : ?>
+                <?php if ( ! empty( $result['external_unverified'] ) ) : ?>
+                    <p><?php esc_html_e( 'The audit did not check external image URLs.', 'cbiastudio-blogflow-ai' ); ?></p>
+                <?php endif; ?>
+                <?php if ( empty( $result['findings'] ) ) : ?>
+                    <p role="status"><?php esc_html_e( 'No broken local image references found.', 'cbiastudio-blogflow-ai' ); ?></p>
+                <?php endif; ?>
+                <ul>
+                    <?php foreach ( $result['findings'] as $finding ) : ?>
+                        <li>
+                            <strong><?php echo esc_html( $labels[ $finding['location'] ] ); ?></strong>
+                            <?php echo esc_html( $labels[ $finding['status'] ] ); ?>
+                            <?php if ( $finding['url'] !== '' || $finding['attachment_id'] ) : ?>
+                                <br><code><?php echo esc_html( $finding['url'] ?: '#' . $finding['attachment_id'] ); ?></code>
+                            <?php endif; ?>
+                            <?php if ( current_user_can( 'upload_files' ) ) : ?>
+                                <form method="post">
+                                    <?php wp_nonce_field( 'cbia_image_audit', 'cbia_image_audit_nonce', false ); ?>
+                                    <input type="hidden" name="cbia_image_post_id" value="<?php echo esc_attr( $post_id ); ?>">
+                                    <input type="hidden" name="cbia_image_slot" value="<?php echo esc_attr( $finding['slot_hash'] ); ?>">
+                                    <label>
+                                        <?php esc_html_e( 'Replacement media ID', 'cbiastudio-blogflow-ai' ); ?>
+                                        <input type="number" name="cbia_replacement_id" min="1" required>
+                                    </label>
+                                    <button type="submit" class="button"><?php esc_html_e( 'Repair this image', 'cbiastudio-blogflow-ai' ); ?></button>
+                                    <?php if ( $finding['url'] !== '' ) : ?>
+                                        <button type="submit" class="button" name="cbia_image_restore" value="1" formnovalidate><?php esc_html_e( 'Recover original', 'cbiastudio-blogflow-ai' ); ?></button>
+                                    <?php endif; ?>
+                                </form>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
+}

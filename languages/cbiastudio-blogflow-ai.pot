@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: CBIAStudio BlogFlow with AI 3.1.1\n"
+"Project-Id-Version: CBIAStudio BlogFlow with AI 3.1.2\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-11-26 09:09+0100\n"
+"POT-Creation-Date: 2026-11-26 12:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: cbiastudio-blogflow-ai.php:385 includes/admin/admin-router.php:133
+#: cbiastudio-blogflow-ai.php:388 includes/admin/admin-router.php:133
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: cbiastudio-blogflow-ai.php:408
+#: cbiastudio-blogflow-ai.php:411
 msgid "This tab could not be loaded."
 msgstr ""
 
@@ -33,7 +33,7 @@ msgstr ""
 
 #: includes/admin/admin-router.php:181
 #: includes/admin/editorial-upsell-admin.php:36
-#: includes/admin/oldposts-admin.php:37 includes/core/hooks.php:3482
+#: includes/admin/oldposts-admin.php:38 includes/core/hooks.php:3482
 msgid "PRO"
 msgstr ""
 
@@ -68,6 +68,81 @@ msgstr ""
 
 #: includes/admin/blog-admin.php:40
 msgid "Could not load Blog."
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:27
+#: includes/admin/views/oldposts.php:729
+msgid "Featured image"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:28
+msgid "Inline image"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:29
+msgid "Image block"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:30
+msgid "Gallery image"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:31
+msgid "Image metadata"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:32
+msgid "Attachment missing"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:33
+msgid "File missing or unreadable"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:34
+msgid "Local file without an attachment"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:38
+msgid "Image audit and repair"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:39
+msgid ""
+"Find broken images in a post or page. Recover a surviving original file or "
+"replace an individual reference with an image from the Media Library."
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:42
+msgid "Post or page ID"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:44
+msgid "Audit images"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:47
+msgid "Image reference repaired."
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:53
+msgid "The audit did not check external image URLs."
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:56
+msgid "No broken local image references found."
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:72
+msgid "Replacement media ID"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:75
+msgid "Repair this image"
+msgstr ""
+
+#: includes/admin/class-cbia-image-repair-admin.php:77
+msgid "Recover original"
 msgstr ""
 
 #: includes/admin/config-admin.php:21 includes/admin/views/usage.php:266
@@ -111,7 +186,7 @@ msgstr ""
 
 #: includes/admin/editorial-upsell-admin.php:36
 #: includes/admin/editorial-upsell-admin.php:52
-#: includes/admin/oldposts-admin.php:37 includes/admin/oldposts-admin.php:53
+#: includes/admin/oldposts-admin.php:38 includes/admin/oldposts-admin.php:54
 #: includes/admin/views/config.php:527 includes/admin/views/usage.php:281
 #: includes/core/hooks.php:3490
 msgid "Upgrade to Pro"
@@ -151,47 +226,47 @@ msgstr ""
 msgid "Budget control per job and per month"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:21 includes/admin/oldposts-admin.php:36
+#: includes/admin/oldposts-admin.php:21 includes/admin/oldposts-admin.php:37
 #: includes/admin/views/oldposts.php:448
 msgid "Update older posts"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:40
+#: includes/admin/oldposts-admin.php:41
 msgid ""
 "This module is designed to refresh existing content in bulk with full "
 "control over filters, runtime and regeneration scope."
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:42
+#: includes/admin/oldposts-admin.php:43
 msgid ""
 "Activate Pro to process old posts safely without editing each entry manually."
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:45
+#: includes/admin/oldposts-admin.php:46
 msgid "Visual execution cards + filters"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:46
+#: includes/admin/oldposts-admin.php:47
 msgid "Reprocess text, images, SEO and terms"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:47
+#: includes/admin/oldposts-admin.php:48
 msgid "Live logs with Stop / Clear / Resume"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:48
+#: includes/admin/oldposts-admin.php:49
 msgid "Batch runtime with checkpoint control"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:49
+#: includes/admin/oldposts-admin.php:50
 msgid "Featured + internal image handling"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:50
+#: includes/admin/oldposts-admin.php:51
 msgid "Safer updates for large post libraries"
 msgstr ""
 
-#: includes/admin/oldposts-admin.php:69
+#: includes/admin/oldposts-admin.php:70
 msgid "Could not load Update older posts."
 msgstr ""
 
@@ -200,21 +275,21 @@ msgid "Could not load Usage."
 msgstr ""
 
 #: includes/admin/views/blog.php:152 includes/admin/views/blog.php:169
-#: includes/core/hooks.php:5523 includes/core/hooks.php:5568
+#: includes/core/hooks.php:5496 includes/core/hooks.php:5541
 #: includes/services/blog-service.php:348
 #: includes/services/blog-service.php:381
 msgid "idle"
 msgstr ""
 
 #: includes/admin/views/blog.php:153 includes/admin/views/blog.php:171
-#: includes/admin/views/blog.php:172 includes/core/hooks.php:5524
-#: includes/core/hooks.php:5571 includes/core/hooks.php:5572
+#: includes/admin/views/blog.php:172 includes/core/hooks.php:5497
+#: includes/core/hooks.php:5544 includes/core/hooks.php:5545
 #: includes/services/blog-service.php:349
 #: includes/services/blog-service.php:384
 msgid "(no records)"
 msgstr ""
 
-#: includes/admin/views/blog.php:165 includes/core/hooks.php:5564
+#: includes/admin/views/blog.php:165 includes/core/hooks.php:5537
 #: includes/services/blog-service.php:377
 #, php-format
 msgid "RUNNING | idx %1$d of %2$d"
@@ -2206,10 +2281,6 @@ msgid "Regenerates internal slots only."
 msgstr ""
 
 #: includes/admin/views/oldposts.php:729
-msgid "Featured image"
-msgstr ""
-
-#: includes/admin/views/oldposts.php:729
 msgid "Generates or replaces only the featured image for the post."
 msgstr ""
 
@@ -3600,7 +3671,7 @@ msgid "Cancel preview"
 msgstr ""
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:162
-msgid "Discard this user’s preview and its temporary media."
+msgid "Discard this user’s preview and retain its media."
 msgstr ""
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:166
@@ -3656,114 +3727,133 @@ msgid "Set interval, first publication time and automatic pending image fill."
 msgstr ""
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:181
-msgid "Read image prompt"
+msgid "Audit image references"
 msgstr ""
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:181
+msgid ""
+"Find broken local images in a post or page without calling external services."
+msgstr ""
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:182
+msgid "Repair an image reference"
+msgstr ""
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:182
+msgid ""
+"Recover an original local image or replace one audited broken image with a "
+"Media Library attachment."
+msgstr ""
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:186
+msgid "Read image prompt"
+msgstr ""
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:186
 msgid "Return a post image override and the configured template."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:185
+#: includes/connectivity/class-cbia-connectivity-operations.php:190
 msgid "Update image prompt"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:185
+#: includes/connectivity/class-cbia-connectivity-operations.php:190
 msgid "Set or clear a specific post image override."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:189
+#: includes/connectivity/class-cbia-connectivity-operations.php:194
 msgid "Regenerate post image"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:189
+#: includes/connectivity/class-cbia-connectivity-operations.php:194
 msgid "Replace an existing post image slot. May incur costs."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:194
+#: includes/connectivity/class-cbia-connectivity-operations.php:199
 msgid "Fill pending images"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:194
+#: includes/connectivity/class-cbia-connectivity-operations.php:199
 msgid "Fill pending image slots on a Pro post. May incur costs."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:202
+#: includes/connectivity/class-cbia-connectivity-operations.php:207
 msgid "Preview SEO metadata"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:202
+#: includes/connectivity/class-cbia-connectivity-operations.php:207
 msgid "Compute focus keyphrase and meta description locally."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:209
+#: includes/connectivity/class-cbia-connectivity-operations.php:214
 msgid "Reindex post in Yoast"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:209
+#: includes/connectivity/class-cbia-connectivity-operations.php:214
 msgid "Refresh Yoast’s index for one post."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:212
+#: includes/connectivity/class-cbia-connectivity-operations.php:217
 msgid "Read provider status"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:212
+#: includes/connectivity/class-cbia-connectivity-operations.php:217
 msgid "Read configuration status and model IDs for one provider."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:213
+#: includes/connectivity/class-cbia-connectivity-operations.php:218
 msgid "List provider models"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:213
+#: includes/connectivity/class-cbia-connectivity-operations.php:218
 msgid "Read up to 100 model IDs per capability from the local catalog."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:217
+#: includes/connectivity/class-cbia-connectivity-operations.php:222
 msgid "Select provider and model"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:217
+#: includes/connectivity/class-cbia-connectivity-operations.php:222
 msgid "Set the active text or image provider using an ID from provider-models."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:231
+#: includes/connectivity/class-cbia-connectivity-operations.php:236
 msgid "Test provider connection"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:231
+#: includes/connectivity/class-cbia-connectivity-operations.php:236
 msgid "Test the saved provider connection and return its public state."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:235
+#: includes/connectivity/class-cbia-connectivity-operations.php:240
 msgid "Refresh provider models"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:235
+#: includes/connectivity/class-cbia-connectivity-operations.php:240
 msgid "Refresh the model list from BlogFlow’s local catalog."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:239
+#: includes/connectivity/class-cbia-connectivity-operations.php:244
 msgid "Update SEO of an older post"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:239
+#: includes/connectivity/class-cbia-connectivity-operations.php:244
 msgid "Refresh SEO fields on an existing post using Pro Oldposts."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:245
+#: includes/connectivity/class-cbia-connectivity-operations.php:250
 msgid "Read Oldposts progress"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:245
+#: includes/connectivity/class-cbia-connectivity-operations.php:250
 msgid "Read aggregate progress for the current Oldposts run."
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:254
+#: includes/connectivity/class-cbia-connectivity-operations.php:259
 msgid "Optimize an older post title"
 msgstr ""
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:254
+#: includes/connectivity/class-cbia-connectivity-operations.php:259
 msgid ""
 "Use the Pro Oldposts title optimizer on an edited post. May incur costs."
 msgstr ""
@@ -3867,18 +3957,18 @@ msgstr ""
 #: includes/core/hooks.php:4084 includes/core/hooks.php:4146
 #: includes/core/hooks.php:4470 includes/core/hooks.php:4473
 #: includes/core/hooks.php:4531 includes/core/hooks.php:4534
-#: includes/core/hooks.php:4719 includes/core/hooks.php:4928
-#: includes/core/hooks.php:5103 includes/core/hooks.php:5120
-#: includes/core/hooks.php:5383 includes/core/hooks.php:5406
-#: includes/core/hooks.php:5444 includes/core/hooks.php:5456
-#: includes/core/hooks.php:5483 includes/core/hooks.php:5518
-#: includes/core/hooks.php:5595 includes/core/hooks.php:5805
-#: includes/core/hooks.php:6420 includes/core/hooks.php:6504
-#: includes/core/hooks.php:6574 includes/core/hooks.php:6591
-#: includes/core/hooks.php:6636 includes/core/hooks.php:6678
-#: includes/core/hooks.php:6702 includes/core/hooks.php:6756
-#: includes/core/hooks.php:6802 includes/core/hooks.php:6977
-#: includes/core/hooks.php:7016
+#: includes/core/hooks.php:4715 includes/core/hooks.php:4924
+#: includes/core/hooks.php:5095 includes/core/hooks.php:5112
+#: includes/core/hooks.php:5356 includes/core/hooks.php:5379
+#: includes/core/hooks.php:5417 includes/core/hooks.php:5429
+#: includes/core/hooks.php:5456 includes/core/hooks.php:5491
+#: includes/core/hooks.php:5568 includes/core/hooks.php:5778
+#: includes/core/hooks.php:6393 includes/core/hooks.php:6477
+#: includes/core/hooks.php:6547 includes/core/hooks.php:6564
+#: includes/core/hooks.php:6609 includes/core/hooks.php:6651
+#: includes/core/hooks.php:6675 includes/core/hooks.php:6729
+#: includes/core/hooks.php:6775 includes/core/hooks.php:6950
+#: includes/core/hooks.php:6989
 msgid "Unauthorized"
 msgstr ""
 
@@ -4078,7 +4168,7 @@ msgid "Save key"
 msgstr ""
 
 #: includes/core/hooks.php:3723 includes/core/hooks.php:3875
-#: includes/core/hooks.php:5429
+#: includes/core/hooks.php:5402
 msgid "Preview service unavailable"
 msgstr ""
 
@@ -4090,7 +4180,7 @@ msgstr ""
 msgid "Starting preview..."
 msgstr ""
 
-#: includes/core/hooks.php:3863 includes/core/hooks.php:5411
+#: includes/core/hooks.php:3863 includes/core/hooks.php:5384
 msgid "Preview token is required."
 msgstr ""
 
@@ -4176,28 +4266,28 @@ msgstr ""
 msgid "Invalid slot."
 msgstr ""
 
-#: includes/core/hooks.php:5049 includes/core/hooks.php:5098
+#: includes/core/hooks.php:5041 includes/core/hooks.php:5090
 msgid "Title or content is missing."
 msgstr ""
 
-#: includes/core/hooks.php:5130
+#: includes/core/hooks.php:5122
 msgid "Could not create draft."
 msgstr ""
 
-#: includes/core/hooks.php:5555 includes/services/blog-service.php:368
+#: includes/core/hooks.php:5528 includes/services/blog-service.php:368
 #, php-format
 msgid "PAUSED | idx %1$d of %2$d | %3$s"
 msgstr ""
 
-#: includes/core/hooks.php:5599
+#: includes/core/hooks.php:5572
 msgid "cbia_set_stop_flag unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:5768
+#: includes/core/hooks.php:5741
 msgid "cbia_run_generate_blogs unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:6019
+#: includes/core/hooks.php:5992
 #, php-format
 msgid ""
 "START v3 AJAX | batch=%1$d | scope=%2$s | filter=%3$s | older_than_days=%4$d "
@@ -4205,7 +4295,7 @@ msgid ""
 "author=%10$d | dry_run=%11$s"
 msgstr ""
 
-#: includes/core/hooks.php:6036 includes/engine/oldposts.php:1465
+#: includes/core/hooks.php:6009 includes/engine/oldposts.php:1465
 #, php-format
 msgid ""
 "ACTIONS | note=%1$s(force=%2$s) | "
@@ -4218,49 +4308,49 @@ msgid ""
 "categories=%22$s(force=%23$s) | tags=%24$s(force=%25$s)"
 msgstr ""
 
-#: includes/core/hooks.php:6065 includes/engine/oldposts.php:1495
+#: includes/core/hooks.php:6038 includes/engine/oldposts.php:1495
 msgid ""
 "NOTE: specific IDs were provided. Date/category/author filters are ignored."
 msgstr ""
 
-#: includes/core/hooks.php:6341 includes/core/hooks.php:6542
+#: includes/core/hooks.php:6314 includes/core/hooks.php:6515
 #, php-format
 msgid "TRAMO AJAX | ids=%1$s | size=%2$d"
 msgstr ""
 
-#: includes/core/hooks.php:6359 includes/core/hooks.php:6548
+#: includes/core/hooks.php:6332 includes/core/hooks.php:6521
 #, php-format
 msgid ""
 "FIN TRAMO AJAX | ids=%1$s | processed=%2$d | ok=%3$d | skip=%4$d | fail=%5$d"
 msgstr ""
 
-#: includes/core/hooks.php:6427
+#: includes/core/hooks.php:6400
 msgid "Unsupported action"
 msgstr ""
 
-#: includes/core/hooks.php:6433
+#: includes/core/hooks.php:6406
 msgid ""
 "There is already an old posts batch running. Wait for it to finish or stop "
 "it first."
 msgstr ""
 
-#: includes/core/hooks.php:6506
+#: includes/core/hooks.php:6479
 msgid "Old posts runner unavailable"
 msgstr ""
 
-#: includes/core/hooks.php:6533
+#: includes/core/hooks.php:6506
 msgid "Chunk without valid IDs"
 msgstr ""
 
-#: includes/core/hooks.php:6986
+#: includes/core/hooks.php:6959
 msgid "Invalid provider"
 msgstr ""
 
-#: includes/core/hooks.php:7017
+#: includes/core/hooks.php:6990
 msgid "Recalculation unavailable."
 msgstr ""
 
-#: includes/core/hooks.php:7019
+#: includes/core/hooks.php:6992
 msgid "Explicit confirmation is required."
 msgstr ""
 
@@ -4912,6 +5002,41 @@ msgstr ""
 
 #: includes/services/article-preview-service.php:42
 msgid "Preparing prompt..."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:80
+#: includes/services/class-cbia-image-repair.php:97
+msgid "You cannot use that media item."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:101
+msgid "Choose a readable image from the local Media Library."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:122
+msgid ""
+"The original file is unavailable. Upload a backup or choose a replacement "
+"from the Media Library."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:130
+msgid "Another request is recovering this image. Run the audit again."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:146
+msgid "The original file is not a supported image."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:163
+msgid "Content not found."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:166
+msgid "You cannot edit this content."
+msgstr ""
+
+#: includes/services/class-cbia-image-repair.php:172
+msgid "This image reference changed. Run the audit again."
 msgstr ""
 
 #: includes/support/image-pricing.php:20

@@ -430,6 +430,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             $this->emit($emit, 'word_count', array('count' => $this->word_count($final_html)));
             $this->emit($emit, 'cbia_content', array('html' => $display_html));
 
+            $temp_ids = array();
             if ($preview_mode === 'full') {
                 $temp_ids = (array)($rendered['temp_attachment_ids'] ?? array());
                 if ($featured_attach_id > 0) $temp_ids[] = (int)$featured_attach_id;
@@ -497,6 +498,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     'html' => $final_html,
                     'featured_attach_id' => (int)$featured_attach_id,
                     'post_id' => $draft_id,
+                    'temp_attachment_ids' => $temp_ids,
                     'category_ids' => $category_ids,
                     'tag_ids' => $tag_ids,
                     'usage' => is_array($usage) ? $usage : array(),
@@ -623,6 +625,11 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             }
 
             $post_id = (int)($payload['post_id'] ?? 0);
+            if ($post_id && $this->is_preview_draft($post_id) && get_post_meta($post_id, '_cbia_preview_token', true) !== ''
+                && get_post_meta($post_id, '_cbia_preview_token', true) !== $token) {
+                delete_transient($create_lock_key);
+                return new WP_Error('invalid_preview_token', 'Preview is no longer available. Generate a new one.');
+            }
             if ($post_id && $this->is_preview_draft($post_id)) {
                 $update = cbia_sanitize_ai_post_data(array(
                     'ID' => $post_id,
@@ -664,6 +671,8 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 $post_id = (int)$created_id;
                 $this->persist_preview_usage($post_id, $payload);
             }
+            $legacy_ids = $payload['temp_attachment_ids'] ?? get_user_meta($user_id, CBIA_Media_Lifecycle::LEDGER, true);
+            CBIA_Media_Lifecycle::promote_post($post_id, (array)$legacy_ids);
             $this->delete_preview_payload($user_id, $token);
             delete_transient($create_lock_key);
             $preview_url = '';
@@ -694,27 +703,11 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             }
             $post_id = (int)($payload['post_id'] ?? 0);
             $this->delete_preview_payload($user_id, $token);
-            if ($post_id && $this->is_preview_draft($post_id)) {
-                $this->delete_preview_attachments($post_id);
-                wp_delete_post($post_id, true);
+            if ($post_id && $this->is_preview_draft($post_id) && get_post_status($post_id) === 'draft'
+                && get_post_meta($post_id, '_cbia_preview_token', true) === $token) {
+                wp_trash_post($post_id);
             }
-            $this->cleanup_previous_preview_media($user_id);
             return array('ok' => 1);
-        }
-
-        private function delete_preview_attachments($post_id): void {
-            $attachments = get_children(array(
-                'post_parent' => (int)$post_id,
-                'post_type' => 'attachment',
-                'post_status' => 'any',
-                'numberposts' => -1,
-            ));
-            if (empty($attachments)) return;
-            foreach ($attachments as $att) {
-                if (!empty($att->ID)) {
-                    wp_delete_attachment((int)$att->ID, true);
-                }
-            }
         }
 
         private function normalize_preview_html_for_display(string $html): string {
@@ -1028,33 +1021,12 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
         }
 
         private function preview_media_meta_key(): string {
-            return '_cbia_preview_temp_media_ids';
+            return CBIA_Media_Lifecycle::LEDGER;
         }
 
         private function cleanup_previous_preview_media($user_id): array {
-            $warnings = array();
-            $user_id = (int)$user_id;
-            if ($user_id <= 0) return $warnings;
-
-            $stored = get_user_meta($user_id, $this->preview_media_meta_key(), true);
-            $ids = is_array($stored) ? $stored : array();
-            if (empty($ids)) return $warnings;
-
-            foreach ($ids as $raw_id) {
-                $attach_id = (int)$raw_id;
-                if ($attach_id <= 0) continue;
-                if (get_post_type($attach_id) !== 'attachment') continue;
-                $keep = (string)get_post_meta($attach_id, '_cbia_keep_preview_media', true);
-                if ($keep === '1') {
-                    continue;
-                }
-                $deleted = wp_delete_attachment($attach_id, true);
-                if (!$deleted) {
-                $warnings[] = 'Could not clean temporary preview attachment ID ' . $attach_id . '.';
-                }
-            }
-            delete_user_meta($user_id, $this->preview_media_meta_key());
-            return $warnings;
+            CBIA_Media_Lifecycle::discard_ledger((int)$user_id);
+            return array();
         }
 
         private function remember_preview_media($user_id, array $ids): void {
@@ -1064,6 +1036,9 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             if (empty($clean)) {
                 delete_user_meta($user_id, $this->preview_media_meta_key());
                 return;
+            }
+            foreach ($clean as $id) {
+                CBIA_Media_Lifecycle::mark_temporary($id, $user_id);
             }
             update_user_meta($user_id, $this->preview_media_meta_key(), $clean);
         }

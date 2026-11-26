@@ -4637,11 +4637,7 @@ if (!function_exists('cbia_ai_composer_regenerate_image_slot')) {
         }
 
         if ($post_id > 0) {
-            update_post_meta($attach_id, '_cbia_keep_preview_media', '1');
-            wp_update_post(array(
-                'ID' => $attach_id,
-                'post_parent' => $post_id,
-            ));
+            CBIA_Media_Lifecycle::promote($attach_id, $post_id);
         }
 
         $class_attr = ($slot_type === 'internal' && $internal_image_style === 'banner')
@@ -4973,11 +4969,7 @@ if (!function_exists('cbia_ai_composer_apply_terms')) {
         }
         if ($featured_attach_id > 0) {
             set_post_thumbnail($post_id, $featured_attach_id);
-            update_post_meta($featured_attach_id, '_cbia_keep_preview_media', '1');
-            wp_update_post(array(
-                'ID' => (int)$featured_attach_id,
-                'post_parent' => (int)$post_id,
-            ));
+            CBIA_Media_Lifecycle::promote($featured_attach_id, $post_id);
         }
         clean_object_term_cache((int)$post_id, 'post');
         if (function_exists('cbia_yoast_try_reindex_post')) {
@@ -5167,30 +5159,11 @@ if (!function_exists('cbia_ai_composer_apply_full_post')) {
 
         if ($featured_attach_id > 0) {
             set_post_thumbnail($post_id, $featured_attach_id);
-            update_post_meta($featured_attach_id, '_cbia_keep_preview_media', '1');
-            wp_update_post(array(
-                'ID' => (int)$featured_attach_id,
-                'post_parent' => (int)$post_id,
-            ));
+            CBIA_Media_Lifecycle::promote($featured_attach_id, $post_id);
         }
 
-        // Persist internal preview images as real media attachments attached to this post.
-        if ($infer_attachments && $internal_images_enabled && preg_match_all('/<img[^>]+src=("|\')([^"\']+)\\1/i', (string)$html, $img_matches) && !empty($img_matches[2])) {
-            foreach ((array)$img_matches[2] as $src_url) {
-                $src = esc_url_raw((string)$src_url);
-                if ($src !== '') {
-                    $src = preg_replace('/\\?.*$/', '', (string)$src);
-                }
-                if ($src === '') continue;
-                $img_attach_id = (int)attachment_url_to_postid($src);
-                if ($img_attach_id <= 0) continue;
-                update_post_meta($img_attach_id, '_cbia_keep_preview_media', '1');
-                wp_update_post(array(
-                    'ID' => (int)$img_attach_id,
-                    'post_parent' => (int)$post_id,
-                ));
-            }
-        }
+        $preview_ids = (array)get_user_meta(get_current_user_id(), CBIA_Media_Lifecycle::LEDGER, true);
+        CBIA_Media_Lifecycle::promote_post($post_id, $preview_ids);
 
         $cat_ids = array();
         if (isset($input['category_ids']) && is_array($input['category_ids'])) {

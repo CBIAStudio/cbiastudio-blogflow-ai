@@ -2,7 +2,7 @@
 Contributors: webgoh
 Requires at least: 6.9.2
 Tested up to: 7.1
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 Requires PHP: 8.2
 Network: true
 License: GPLv2 or later
@@ -143,6 +143,11 @@ The content sent depends on the selected action. Connection tests use authentica
 * Privacy: https://www.anthropic.com/legal/privacy
 
 == Changelog ==
+
+= 3.1.2 =
+* Fixes an issue that could delete images in saved, published or scheduled articles when a new preview starts or a preview is cancelled.
+* Keeps generated media in the Media Library and logs image deletions recorded by WordPress.
+* Adds local image auditing, recovery and individual replacement under Update older posts and in AI Connectivity.
 
 = 3.1.1 =
 * Integrates AI Connectivity into the BlogFlow menu with connector status, WordPress user permissions, presets, tool catalog and audit filters.

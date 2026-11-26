@@ -159,7 +159,7 @@ final class CBIA_Connectivity_Operations {
                 'confirmed' => array( 'type' => 'boolean', 'default' => false, 'description' => __( 'Required when publishing or scheduling a post.', 'cbiastudio-blogflow-ai' ) ),
                 'post_date_local' => $local_date,
             ), array( 'preview_token' ), array( self::class, 'save_preview' ), array( 'guard' => array( self::class, 'preview_access' ) ) ),
-            'preview-cancel' => self::tool( __( 'Cancel preview', 'cbiastudio-blogflow-ai' ), __( 'Discard this user’s preview and its temporary media.', 'cbiastudio-blogflow-ai' ), $admin, false, $preview, array( 'preview_token' ), static function ( $p ) {
+            'preview-cancel' => self::tool( __( 'Cancel preview', 'cbiastudio-blogflow-ai' ), __( 'Discard this user’s preview and retain its media.', 'cbiastudio-blogflow-ai' ), $admin, false, $preview, array( 'preview_token' ), static function ( $p ) {
                 $result = cbia_container()->get( 'article_preview_service' )->cancel_preview( $p['preview_token'] );
                 return is_wp_error( $result ) ? $result : (array) $result;
             }, array( 'destructive' => true ) ),
@@ -178,6 +178,11 @@ final class CBIA_Connectivity_Operations {
                 'first_local' => $local_date,
                 'image_fill' => array( 'type' => 'boolean' ),
             ), array( 'interval_days' ), array( self::class, 'update_schedule' ), $queue_guard ),
+            'image-audit' => self::tool( __( 'Audit image references', 'cbiastudio-blogflow-ai' ), __( 'Find broken local images in a post or page without calling external services.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, $post, array( 'post_id' ), static fn( $p ) => CBIA_Image_Repair::audit( $p['post_id'] ) ),
+            'image-repair' => self::tool( __( 'Repair an image reference', 'cbiastudio-blogflow-ai' ), __( 'Recover an original local image or replace one audited broken image with a Media Library attachment.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $post + $confirmed + array(
+                'slot_hash' => array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$', 'minLength' => 64, 'maxLength' => 64 ),
+                'replacement_id' => self::integer( 0, PHP_INT_MAX, 0 ),
+            ), array( 'post_id', 'slot_hash', 'confirmed' ), static fn( $p ) => CBIA_Image_Repair::repair( $p['post_id'], $p['slot_hash'], $p['replacement_id'] ) ),
             'image-prompt-get' => self::tool( __( 'Read image prompt', 'cbiastudio-blogflow-ai' ), __( 'Return a post image override and the configured template.', 'cbiastudio-blogflow-ai' ), $admin, true, $image, array( 'post_id', 'type' ), static fn( $p ) => array(
                 'template' => cbia_get_image_prompt_template( $p['type'], $p['index'] ),
                 'override' => cbia_get_img_prompt_override( $p['post_id'], $p['type'], $p['index'] ),

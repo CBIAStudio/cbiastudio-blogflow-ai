@@ -1,4 +1,9 @@
-# CBIAStudio BlogFlow with AI (WordPress) v3.1.1
+# CBIAStudio BlogFlow with AI (WordPress) v3.1.2
+
+## What's New in 3.1.2
+
+- Keeps images when creating or cancelling previews and promotes images used by saved, published or scheduled articles.
+- Adds an image audit and selective recovery in Update older posts and through AI Connectivity. See [Image audit and repair](docs/image-lifecycle.md).
 
 ## What's New in 3.1.1
 

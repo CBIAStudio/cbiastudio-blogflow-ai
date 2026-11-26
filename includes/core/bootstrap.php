@@ -26,6 +26,8 @@ $cbia_new_files = array(
     CBIA_INCLUDES_DIR . 'admin/editorial-upsell-admin.php',
     CBIA_INCLUDES_DIR . 'services/costs-service.php',
     CBIA_INCLUDES_DIR . 'services/blog-service.php',
+    __DIR__ . '/../services/class-cbia-image-repair.php',
+    __DIR__ . '/../admin/class-cbia-image-repair-admin.php',
     CBIA_INCLUDES_DIR . 'services/article-preview-service.php',
     CBIA_INCLUDES_DIR . 'services/oldposts-service.php',
     CBIA_INCLUDES_DIR . 'services/engine-service.php',

@@ -26,6 +26,7 @@ if (!class_exists('CBIA_Oldposts_Admin')) {
         }
 
         public function render() {
+            CBIA_Image_Repair_Admin::render();
             if (function_exists('cbia_cap_enabled') && !cbia_cap_enabled('oldposts')) {
                 $upgrade_url_default = defined('CBIA_PRO_UPGRADE_URL_DEFAULT')
                     ? (string) CBIA_PRO_UPGRADE_URL_DEFAULT
