@@ -57,6 +57,7 @@ $cbia_new_files = array(
     CBIA_INCLUDES_DIR . 'integrations/openai.php',
     CBIA_INCLUDES_DIR . 'jobs/oldposts-job.php',
     CBIA_INCLUDES_DIR . 'jobs/scheduler.php',
+    __DIR__ . '/../services/class-cbia-external-article.php',
     __DIR__ . '/../connectivity/class-cbia-connectivity-operations.php',
     __DIR__ . '/../connectivity/class-cbia-connectivity-composer.php',
     __DIR__ . '/../connectivity/class-cbia-connectivity-journal.php',

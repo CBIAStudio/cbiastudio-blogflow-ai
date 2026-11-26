@@ -1,4 +1,9 @@
-# CBIAStudio BlogFlow with AI (WordPress) v3.1.2
+# CBIAStudio BlogFlow with AI (WordPress) v3.2.0
+
+## What's New in 3.2.0
+
+- Adds shared editorial validation, local image optimization and tools to import externally written articles.
+- See [Editorial quality and External AI R1](docs/editorial-quality-r1.md) for the operation contracts.
 
 ## What's New in 3.1.2
 

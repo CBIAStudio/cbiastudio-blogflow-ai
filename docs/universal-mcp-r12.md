@@ -384,7 +384,7 @@ Capacidad de WordPress `manage_options`.
 
 <details><summary><code>preview-cancel</code> ? Base y Pro ? Escritura</summary>
 
-Discard this user’s preview and its temporary media.
+Discard this user’s preview and retain its media.
 
 Capacidad de WordPress `manage_options`.
 

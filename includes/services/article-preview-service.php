@@ -182,6 +182,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             $this->emit($emit, 'cbia_status', array('message' => 'Generating content...'));
 
             $prompt = $this->build_prompt($title, $settings);
+            $prompt .= function_exists('cbia_editorial_seo_prompt') ? cbia_editorial_seo_prompt() : '';
             $length_variant = sanitize_key((string)($settings['post_length_variant'] ?? 'medium'));
             $length_policy = cbia_get_length_policy($length_variant, $settings);
             $preview_min = (int)$length_policy['nominal_min_words'];
@@ -215,6 +216,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 return new WP_Error('preview_generation_failed', $err ?: 'Could not generate preview.');
             }
 
+            $editorial = function_exists('cbia_extract_editorial_seo') ? cbia_extract_editorial_seo($text_html) : array();
             $text_html = cbia_strip_document_wrappers((string)$text_html);
             $text_html = cbia_strip_h1_to_h2($text_html);
             $text_html = cbia_fix_bracket_headings($text_html);
@@ -279,6 +281,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             $expansion_type = 'none';
             $preview_expansion_calls = array();
             $expansion_failed = false;
+            $review = false;
             if (function_exists('cbia_pick_length_target_words') && function_exists('cbia_count_words_from_html') && function_exists('cbia_expand_text_to_length_target')) {
                 $min_words = $preview_min;
                 $max_words = $preview_max;
@@ -300,10 +303,10 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                         $text_html = cbia_strip_practical_examples_section((string)$text_html);
                     }
                 }
-                $text_html = $this->enforce_length_ceiling((string)$text_html, (int)$max_words, !empty($settings['include_faq']));
-                $preview_final_validation = cbia_validate_generated_article_html((string)$text_html);
-                if ((int)cbia_count_visible_words((string)$text_html) < $critical_min_words || $expansion_failed || empty($preview_final_validation['valid'])) {
-                    return new WP_Error('preview_length_insufficient', 'Generated text remains below the selected minimum. Images were not generated.');
+                $review = !CBIA_Article_Quality::assess((string)$text_html, $length_policy, false)['valid'] || $expansion_failed;
+                if ($review) {
+                    $skip_images = true;
+                    $images_limit = 0;
                 }
             }
             $text_meta = array_merge($text_meta, array(
@@ -430,6 +433,17 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             $this->emit($emit, 'word_count', array('count' => $this->word_count($final_html)));
             $this->emit($emit, 'cbia_content', array('html' => $display_html));
 
+            $quality = CBIA_Article_Quality::assess($final_html, $length_policy);
+            if ($expansion_failed) {
+                $quality = CBIA_Article_Quality::note($quality, 'provider_repair_incomplete');
+            }
+            if ($review && $quality['valid']) {
+                $quality = CBIA_Article_Quality::note($quality, 'review_required');
+            }
+            if (!$skip_images && !$featured_attach_id) {
+                $quality = CBIA_Article_Quality::note($quality, 'required_featured_image_missing');
+            }
+
             $temp_ids = array();
             if ($preview_mode === 'full') {
                 $temp_ids = (array)($rendered['temp_attachment_ids'] ?? array());
@@ -451,7 +465,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 : (function_exists('cbia_pick_tags_from_content_allowed')
                     ? cbia_pick_tags_from_content_allowed($title, $final_html, 7)
                     : array());
-            $seo = array(
+            $seo = $editorial + array(
                 'excerpt' => $excerpt,
                 'meta_description' => $meta,
                 'focus_keyphrase' => $focus,
@@ -485,6 +499,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     return new WP_Error('preview_draft_failed', $err_msg);
                 }
                 $draft_id = (int)$draft_id;
+                CBIA_Article_Quality::save($draft_id, $quality);
 
                 $category_ids = wp_get_post_categories((int)$draft_id, array('fields' => 'ids'));
                 if (!is_array($category_ids)) $category_ids = array();
@@ -499,6 +514,9 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     'featured_attach_id' => (int)$featured_attach_id,
                     'post_id' => $draft_id,
                     'temp_attachment_ids' => $temp_ids,
+                    'quality' => $quality,
+                    'length_policy' => $length_policy,
+                    'seo' => $seo,
                     'category_ids' => $category_ids,
                     'tag_ids' => $tag_ids,
                     'usage' => is_array($usage) ? $usage : array(),
@@ -516,6 +534,9 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
 
             $this->emit($emit, 'seo_payload', $seo);
 
+            $excerpt = $seo['excerpt'];
+            $meta = $seo['meta_description'];
+            $focus = $seo['focus_keyphrase'];
             $images = (array)($rendered['images'] ?? array());
             if ($featured_url) {
                 array_unshift($images, array(
@@ -547,6 +568,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 'preview_mode' => $preview_mode,
                 'preview_token' => $preview_token,
                 'post_id' => $draft_id,
+                'quality' => $quality,
                 'word_count' => $this->word_count($final_html),
                 'text_model' => (string)$model_used,
                 'usage' => is_array($usage) ? $usage : array(),
@@ -605,6 +627,16 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             if (!in_array($post_status, array('publish', 'draft', 'future'), true)) {
                 $post_status = 'publish';
             }
+            $quality = CBIA_Article_Quality::assess($html, (array)($payload['length_policy'] ?? array()));
+            if ($html === (string)($payload['html'] ?? '') && isset($payload['quality']) && !$payload['quality']['valid']) {
+                foreach ((array)$payload['quality']['issues'] as $issue) {
+                    $quality = CBIA_Article_Quality::note($quality, (string)$issue);
+                }
+            }
+            if (!$quality['valid'] && $post_status !== 'draft') {
+                delete_transient($create_lock_key);
+                return new WP_Error('cbia_editorial_review_required', 'This article is a draft and requires editorial review.', array('status' => 409, 'quality' => $quality));
+            }
             $post_date_mysql = '';
             if ($post_status === 'future') {
                 $raw_date = trim((string)($overrides['post_date_local'] ?? ''));
@@ -650,7 +682,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     delete_transient($create_lock_key);
                     return new WP_Error('create_post_failed', $err ?: 'Could not update post from preview.');
                 }
-                $this->apply_post_meta_tax($post_id, $title, $html, $featured_attach_id, array());
+                $this->apply_post_meta_tax($post_id, $title, $html, $featured_attach_id, (array)($payload['seo'] ?? array()));
                 $this->persist_preview_usage($post_id, $payload);
                 delete_post_meta($post_id, '_cbia_preview_draft');
                 delete_post_meta($post_id, '_cbia_preview_token');
@@ -663,7 +695,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     delete_transient($create_lock_key);
                     return new WP_Error('duplicate_title', "Post '{$title}' already exists.");
                 }
-                list($ok_post, $created_id, $post_err) = cbia_create_post_in_wp_engine($title, $html, $featured_attach_id, $post_date_mysql, $post_status);
+                list($ok_post, $created_id, $post_err) = cbia_create_post_in_wp_engine($title, $html, $featured_attach_id, $post_date_mysql, $post_status, (array)($payload['seo'] ?? array()));
                 if (!$ok_post || !$created_id) {
                     delete_transient($create_lock_key);
                     return new WP_Error('create_post_failed', $post_err ?: 'Could not create post from preview.');
@@ -671,6 +703,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                 $post_id = (int)$created_id;
                 $this->persist_preview_usage($post_id, $payload);
             }
+            CBIA_Article_Quality::save($post_id, $quality);
             $legacy_ids = $payload['temp_attachment_ids'] ?? get_user_meta($user_id, CBIA_Media_Lifecycle::LEDGER, true);
             CBIA_Media_Lifecycle::promote_post($post_id, (array)$legacy_ids);
             $this->delete_preview_payload($user_id, $token);
@@ -743,6 +776,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             $safe_fields = cbia_sanitize_ai_post_data(array(
                 'post_title' => $title,
                 'post_content' => $final_html,
+                'post_excerpt' => (string)($seo['excerpt'] ?? ''),
             ));
             $title = $safe_fields['post_title'];
             $final_html = $safe_fields['post_content'];
@@ -841,6 +875,11 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             update_post_meta($post_id, '_yoast_wpseo_opengraph-description', $metad);
             update_post_meta($post_id, '_yoast_wpseo_twitter-title', $yoast_title);
             update_post_meta($post_id, '_yoast_wpseo_twitter-description', $metad);
+            if (function_exists('cbia_editorial_seo_meta_fields')) {
+                foreach (cbia_editorial_seo_meta_fields($seo) as $field => $value) {
+                    update_post_meta($post_id, $field, $value);
+                }
+            }
             $extra_yoast_meta = apply_filters('cbia_yoast_extra_meta', array(), $post_id, $title, $final_html, $cat_ids);
             if (is_array($extra_yoast_meta) && !empty($extra_yoast_meta)) {
                 $allowed = array(
@@ -1109,94 +1148,6 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             return max(1, $min_words - $slack);
         }
 
-        private function enforce_length_ceiling(string $html, int $max_words, bool $include_faq): string {
-            if ($max_words <= 0 || !function_exists('cbia_count_words_from_html')) {
-                return $html;
-            }
-            $current_words = (int)cbia_count_words_from_html($html);
-            if ($current_words <= $max_words) {
-                return $html;
-            }
-
-            $faq_pattern = '/<h2[^>]*>\s*(FAQ|Preguntas frecuentes|Preguntas Frecuentes|Frequently Asked Questions|Questions? ?FAQs?|FAQs)\s*<\/h2>/i';
-            if ($include_faq && preg_match($faq_pattern, $html, $m, PREG_OFFSET_CAPTURE)) {
-                $faq_start = (int)$m[0][1];
-                $before = trim((string)substr($html, 0, $faq_start));
-                $faq = trim((string)substr($html, $faq_start));
-                $faq_words = (int)cbia_count_words_from_html($faq);
-                if ($faq_words > 0 && $faq_words < (int)floor($max_words * 0.45)) {
-                    $budget_before = max(350, $max_words - $faq_words);
-                    $before_trimmed = $this->truncate_html_to_word_limit($before, $budget_before);
-                    $merged = trim($before_trimmed . "\n\n" . $faq);
-                    if ((int)cbia_count_words_from_html($merged) <= $max_words) {
-                        return $merged;
-                    }
-                }
-            }
-
-            return $this->truncate_html_to_word_limit($html, $max_words);
-        }
-
-        private function truncate_html_to_word_limit(string $html, int $max_words): string {
-            if ($max_words <= 0 || !function_exists('cbia_count_words_from_html')) {
-                return $html;
-            }
-            if ((int)cbia_count_words_from_html($html) <= $max_words) {
-                return $html;
-            }
-
-            $pattern = '/(<div\b[^>]*cbia-inline-image-wrap[^>]*>[\s\S]*?<\/div>|<h[2-3]\b[^>]*>[\s\S]*?<\/h[2-3]>|<p\b[^>]*>[\s\S]*?<\/p>|<ul\b[^>]*>[\s\S]*?<\/ul>|<ol\b[^>]*>[\s\S]*?<\/ol>)/iu';
-            preg_match_all($pattern, $html, $matches);
-            $blocks = (array)($matches[0] ?? array());
-            if (empty($blocks)) {
-                return $html;
-            }
-
-            $kept = array();
-            $count = 0;
-            foreach ($blocks as $block) {
-                $block = trim((string)$block);
-                if ($block === '') continue;
-                $block_words = (int)cbia_count_words_from_html($block);
-                if ($block_words <= 0) {
-                    $kept[] = $block;
-                    continue;
-                }
-                if ($count + $block_words <= $max_words) {
-                    $kept[] = $block;
-                    $count += $block_words;
-                    continue;
-                }
-                $remaining = $max_words - $count;
-                if ($remaining >= 35) {
-                    $partial = $this->truncate_block_preserving_html($block, $remaining);
-                    if ($partial !== '') {
-                        $kept[] = $partial;
-                    }
-                }
-                break;
-            }
-
-            $out = trim(implode("\n", $kept));
-            return $out !== '' ? $out : $html;
-        }
-
-        private function truncate_block_preserving_html(string $block, int $max_words): string {
-            if ($max_words <= 0) return '';
-            $plain = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($block)));
-            if ($plain === '') return '';
-            preg_match_all('/[\p{L}\p{N}\']+/u', $plain, $m);
-            $words = (array)($m[0] ?? array());
-            if (empty($words)) return '';
-            if (count($words) <= $max_words) return $block;
-
-            $snippet = implode(' ', array_slice($words, 0, $max_words));
-            if (preg_match('/^<p\b/i', $block)) {
-                return '<p>' . esc_html($snippet) . '...</p>';
-            }
-            return '<p>' . esc_html($snippet) . '...</p>';
-        }
-
         private function ensure_practical_examples_block($html, $title, $language, $length_variant = 'medium') {
             $html = (string)$html;
             $length_variant = sanitize_key((string)$length_variant);
@@ -1356,7 +1307,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
                     list($ok_img, $attach_id, $img_model, $img_err, $img_meta) = cbia_generate_image_openai_with_prompt($prompt, $section, $title, $alt, $i);
                     if ($ok_img && $attach_id) {
                         $url = wp_get_attachment_url((int)$attach_id);
-                        $img_tag = cbia_build_content_img_tag($url, $alt, $section, $i);
+                        $img_tag = cbia_build_content_img_tag_with_meta($url, $alt, $section, (int)$attach_id, $i);
                         if ($internal_image_style === 'banner') {
                             if (strpos($img_tag, 'cbia-banner') === false) {
                                 if (preg_match('/class=("|\')([^"\']*)\1/i', $img_tag)) {

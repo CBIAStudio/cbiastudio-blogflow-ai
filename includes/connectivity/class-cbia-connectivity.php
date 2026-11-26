@@ -25,6 +25,9 @@ final class CBIA_Connectivity {
         static $operations;
         if ( null === $operations ) {
             $operations = CBIA_Connectivity_Operations::all();
+            if ( class_exists( 'CBIA_External_Article' ) ) {
+                $operations += CBIA_External_Article::operations();
+            }
             if ( class_exists( 'CBIA_Connectivity_Composer' ) ) {
                 $operations += CBIA_Connectivity_Composer::all();
             }

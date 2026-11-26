@@ -5,6 +5,8 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+require_once dirname(__DIR__) . '/services/class-cbia-article-quality.php';
+
 /* =========================================================
    ============== CREAR POST (WP) + METAS/SEO ===============
    ========================================================= */
@@ -86,18 +88,7 @@ if (!function_exists('cbia_get_first_pass_preferred_range')) {
 
 if (!function_exists('cbia_validate_generated_article_html')) {
 	function cbia_validate_generated_article_html($html): array {
-		$html = trim((string)$html);
-		$issues = array();
-		if ($html === '') $issues[] = 'empty_content';
-		if (preg_match('/\{\{[^}]*$|\[\[(?!cbia)[^\]]*$|\[(?:TODO|PLACEHOLDER|CONTINUE|INCOMPLETE)\b[^\]]*\]?/iu', $html)) $issues[] = 'unresolved_placeholder';
-		foreach (array('h2', 'h3', 'p', 'ul', 'ol', 'li') as $tag) {
-			$opens = preg_match_all('/<' . $tag . '\b[^>]*>/iu', $html, $unused);
-			$closes = preg_match_all('/<\/' . $tag . '\s*>/iu', $html, $unused);
-			if ($opens !== $closes) { $issues[] = 'invalid_html'; break; }
-		}
-		$plain = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($html)));
-		if ($plain !== '' && preg_match('/(?:\b(?:and|or|but|because|that|with|y|o|pero|porque|que|con)|[,\-:])\s*$/iu', $plain)) $issues[] = 'abrupt_ending';
-		return array('valid' => empty($issues), 'issues' => array_values(array_unique($issues)));
+		return CBIA_Article_Quality::assess((string)$html, array(), false);
 	}
 }
 
@@ -138,73 +129,16 @@ if (!function_exists('cbia_get_effective_length_floor_words')) {
 	}
 }
 
+// Compatibility for existing callers. A length target must never discard article content.
 if (!function_exists('cbia_truncate_html_block_to_words')) {
 	function cbia_truncate_html_block_to_words($block, $max_words): string {
-		$max_words = (int)$max_words;
-		if ($max_words <= 0) return '';
-		$plain = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags((string)$block)));
-		if ($plain === '') return '';
-		preg_match_all('/[\p{L}\p{N}\']+/u', $plain, $m);
-		$words = (array)($m[0] ?? array());
-		if (empty($words)) return '';
-		if (count($words) <= $max_words) return (string)$block;
-		$snippet = implode(' ', array_slice($words, 0, $max_words));
-		return '<p>' . esc_html($snippet) . '...</p>';
+		return (string)$block;
 	}
 }
 
 if (!function_exists('cbia_enforce_length_ceiling_html')) {
 	function cbia_enforce_length_ceiling_html($html, $max_words, $include_faq = false): string {
-		$html = (string)$html;
-		$max_words = (int)$max_words;
-		if ($max_words <= 0) return $html;
-		$current = cbia_count_words_from_html($html);
-		if ($current <= $max_words) return $html;
-
-		$faq_pattern = '/<h2[^>]*>\s*(FAQ|Preguntas frecuentes|Preguntas Frecuentes|Frequently Asked Questions|Questions? ?FAQs?|FAQs)\s*<\/h2>/i';
-		if ($include_faq && preg_match($faq_pattern, $html, $m, PREG_OFFSET_CAPTURE)) {
-			$faq_start = (int)$m[0][1];
-			$before = trim((string)substr($html, 0, $faq_start));
-			$faq = trim((string)substr($html, $faq_start));
-			$faq_words = cbia_count_words_from_html($faq);
-			if ($faq_words > 0 && $faq_words < (int)floor($max_words * 0.45)) {
-				$budget_before = max(350, $max_words - $faq_words);
-				$trim_before = cbia_enforce_length_ceiling_html($before, $budget_before, false);
-				$merged = trim($trim_before . "\n\n" . $faq);
-				if (cbia_count_words_from_html($merged) <= $max_words) return $merged;
-			}
-		}
-
-		$pattern = '/(<div\b[^>]*cbia-inline-image-wrap[^>]*>[\s\S]*?<\/div>|<h[2-3]\b[^>]*>[\s\S]*?<\/h[2-3]>|<p\b[^>]*>[\s\S]*?<\/p>|<ul\b[^>]*>[\s\S]*?<\/ul>|<ol\b[^>]*>[\s\S]*?<\/ol>)/iu';
-		preg_match_all($pattern, $html, $matches);
-		$blocks = (array)($matches[0] ?? array());
-		if (empty($blocks)) return $html;
-
-		$kept = array();
-		$count = 0;
-		foreach ($blocks as $block) {
-			$block = trim((string)$block);
-			if ($block === '') continue;
-			$words = cbia_count_words_from_html($block);
-			if ($words <= 0) {
-				$kept[] = $block;
-				continue;
-			}
-			if ($count + $words <= $max_words) {
-				$kept[] = $block;
-				$count += $words;
-				continue;
-			}
-			$remaining = $max_words - $count;
-			if ($remaining >= 35) {
-				$partial = cbia_truncate_html_block_to_words($block, $remaining);
-				if ($partial !== '') $kept[] = $partial;
-			}
-			break;
-		}
-
-		$out = trim(implode("\n", $kept));
-		return $out !== '' ? $out : $html;
+		return (string)$html;
 	}
 }
 
@@ -235,6 +169,9 @@ if (!function_exists('cbia_estimate_output_tokens_for_length_target')) {
 		}
 		if ($provider === 'deepseek' && $thinking === 'enabled') {
 			$estimate = (int)ceil($estimate * 1.25);
+		}
+		if ($provider === 'openai' && preg_match('/^(?:o[134]|gpt-5(?:\.|-|$))/i', $model)) {
+			$estimate += max(500, (int)ceil($base * 0.22));
 		}
 		if ($estimate < 1500) $estimate = 1500;
 		if ($estimate > 12000) $estimate = 12000;
@@ -405,14 +342,21 @@ if (!function_exists('cbia_expand_text_to_length_target')) {
 		$validation = cbia_validate_generated_article_html($current);
 		$h2_count = preg_match_all('/<h2\b[^>]*>/iu', $current, $unused_headings);
 		$incremental = !$force_completion && !empty($validation['valid']) && $deficit > 0 && $deficit <= 600 && $h2_count >= 2;
-		$type = $incremental ? 'incremental' : 'full';
+		$continuation = $force_completion ? CBIA_Article_Quality::continuation_prefix($current) : '';
+		$type = $incremental ? 'incremental' : ($continuation !== '' ? 'continuation' : 'full');
 		$target_words = min((int)$policy['nominal_max_words'], max($effective_min_words + 70, 1600, $current_words + $deficit + 90));
 		$profile = sanitize_key((string)($settings['blog_prompt_profile'] ?? 'discover_editorial'));
 		if ($profile === 'auto_by_title' && function_exists('cbia_detect_prompt_profile_from_title')) $profile = cbia_detect_prompt_profile_from_title($title);
 		$headings = cbia_extract_article_headings($current);
 		$prompt = '';
 
-		if ($incremental) {
+		if ($continuation !== '') {
+			$prompt = $is_spanish
+				? "Completa el artículo mediante un fragmento HTML que se añadirá al final. Devuelve solo los apartados que falten y una conclusión completa. No repitas ni reescribas lo ya terminado.\n"
+				: "Finish the article with an HTML fragment that will be appended. Return only the missing sections and a complete conclusion. Do not repeat or rewrite complete sections.\n";
+			$prompt .= "TITLE: " . sanitize_text_field((string)$title) . "\nHEADINGS: " . wp_json_encode($headings) . "\nLAST COMPLETE SECTION:\n" . mb_substr($continuation, -1800);
+			$max_output = min(2600, max(900, (int)ceil(($deficit + 200) * 2.5)));
+		} elseif ($incremental) {
 			$plain = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($current)));
 			$opening = function_exists('mb_substr') ? mb_substr($plain, 0, 650) : substr($plain, 0, 650);
 			$ending = function_exists('mb_substr') ? mb_substr($plain, -650) : substr($plain, -650);
@@ -454,7 +398,17 @@ if (!function_exists('cbia_expand_text_to_length_target')) {
 			return $current;
 		}
 
-		if ($incremental) {
+		if ($continuation !== '') {
+			$fragment = cbia_fix_bracket_headings(cbia_strip_h1_to_h2(cbia_strip_document_wrappers((string)$expanded_html)));
+			$candidate = $continuation . "\n\n" . $fragment;
+			$old_headings = array_map('mb_strtolower', cbia_extract_article_headings($continuation));
+			$new_headings = array_map('mb_strtolower', cbia_extract_article_headings($fragment));
+			if (!cbia_validate_generated_article_html($candidate)['valid'] || array_intersect($old_headings, $new_headings)) {
+				$expansion_status = array('ok' => false, 'result' => 'invalid_html', 'type' => 'continuation');
+				return $current;
+			}
+			$current = $candidate;
+		} elseif ($incremental) {
 			list($inserted, $candidate, $insert_reason) = cbia_insert_incremental_expansion($current, $expanded_html);
 			if (!$inserted) {
 				$expansion_status = array('ok' => false, 'result' => 'invalid_html', 'type' => 'incremental', 'merge_reason' => $insert_reason);
@@ -484,7 +438,7 @@ if (!function_exists('cbia_create_post_in_wp_engine')) {
 	 * - yoast metadesc + focuskw (básico)
 	 * - categorías y tags (reglas plugin)
 	 */
-	function cbia_create_post_in_wp_engine($title, $final_html, $featured_attach_id, $post_date_mysql, $force_status = '') {
+	function cbia_create_post_in_wp_engine($title, $final_html, $featured_attach_id, $post_date_mysql, $force_status = '', array $editorial = array()) {
 		$s = cbia_get_settings();
 
 		$final_html = cbia_strip_document_wrappers($final_html);
@@ -529,6 +483,9 @@ if (!function_exists('cbia_create_post_in_wp_engine')) {
 			$postarr['post_status'] = 'publish';
 		}
 
+		if (!empty($editorial['excerpt'])) {
+			$postarr['post_excerpt'] = $editorial['excerpt'];
+		}
 		$post_id = wp_insert_post($postarr, true);
 		if (is_wp_error($post_id) || !$post_id) {
 			$err = is_wp_error($post_id) ? $post_id->get_error_message() : 'wp_insert_post_failed';
@@ -586,6 +543,11 @@ if (!function_exists('cbia_create_post_in_wp_engine')) {
 		update_post_meta($post_id, '_yoast_wpseo_opengraph-description', $metad);
 		update_post_meta($post_id, '_yoast_wpseo_twitter-title', $yoast_title);
 		update_post_meta($post_id, '_yoast_wpseo_twitter-description', $metad);
+		if (function_exists('cbia_editorial_seo_meta_fields')) {
+			foreach (cbia_editorial_seo_meta_fields($editorial) as $field => $value) {
+				update_post_meta($post_id, $field, $value);
+			}
+		}
 		$extra_yoast_meta = apply_filters('cbia_yoast_extra_meta', array(), $post_id, $title, $final_html, $cat_ids);
 		if (is_array($extra_yoast_meta) && !empty($extra_yoast_meta)) {
 			$allowed = array(
@@ -751,6 +713,7 @@ if (!function_exists('cbia_add_inbound_link_for_new_post')) {
 		}
 
 		$cat_ids = wp_get_post_categories($post_id, array('fields' => 'ids'));
+		if (!$cat_ids) return false;
 		$args = array(
 			'post_type' => 'post',
 			'post_status' => 'publish',
@@ -766,10 +729,7 @@ if (!function_exists('cbia_add_inbound_link_for_new_post')) {
 			$args['category__in'] = array_values(array_map('intval', $cat_ids));
 		}
 		$sources = get_posts($args);
-		if (empty($sources) && !empty($args['category__in'])) {
-			unset($args['category__in']);
-			$sources = get_posts($args);
-		}
+
 		$source_id = !empty($sources[0]) ? (int)$sources[0] : 0;
 		if ($source_id <= 0) return false;
 
@@ -860,6 +820,7 @@ if (!function_exists('cbia_create_single_blog_post')) {
 		$prompt = cbia_build_prompt_for_title($title);
 		// Extension point for approved site context (Pro editorial module). Without listeners the prompt is unchanged.
 		$prompt = (string)apply_filters('cbia_blog_text_prompt', $prompt, $title, array('flow' => 'blog'));
+		$prompt .= function_exists('cbia_editorial_seo_prompt') ? cbia_editorial_seo_prompt() : '';
 		$text_prompt = $prompt;
 
 		// 2) OpenAI texto (6 valores)
@@ -927,6 +888,7 @@ if (!function_exists('cbia_create_single_blog_post')) {
 			return ['ok'=>false,'post_id'=>0,'error'=>'STOP enabled'];
 		}
 
+		$editorial = function_exists('cbia_extract_editorial_seo') ? cbia_extract_editorial_seo($text_html) : array();
 		$text_html = cbia_strip_document_wrappers($text_html);
 		$text_html = cbia_strip_h1_to_h2($text_html);
 
@@ -1053,21 +1015,19 @@ if (!function_exists('cbia_create_single_blog_post')) {
 			'faq_words_removed' => (int)$faq_words_removed,
 			'examples_words_removed' => (int)$examples_words_removed,
 		));
-		$text_html = cbia_enforce_length_ceiling_html($text_html, (int)$max_words, !empty($s['include_faq']));
 		if (!empty($s['include_practical_examples'])) {
 			$text_html = cbia_ensure_practical_examples_html($text_html, $title, (string)($s['post_language'] ?? 'English'), $length_variant);
-			$examples_ceiling = (int)$max_words + (($length_variant === 'long') ? 320 : 240);
-			if (cbia_count_words_from_html($text_html) > $examples_ceiling) {
-				$text_html = cbia_enforce_length_ceiling_html($text_html, $examples_ceiling, !empty($s['include_faq']));
-				$text_html = cbia_ensure_practical_examples_html($text_html, $title, (string)($s['post_language'] ?? 'English'), $length_variant);
-			}
 		}
 		$current_words = cbia_count_words_from_html($text_html);
 		cbia_log(sprintf("Final text length on '%s': %d words.", (string)$title, (int)$current_words), 'INFO');
-		$final_validation = cbia_validate_generated_article_html($text_html);
-		if ($current_words < $critical_min_words || $expansion_failed || empty($final_validation['valid'])) {
+		$final_validation = CBIA_Article_Quality::assess($text_html, $length_policy, false);
+		if ($expansion_failed) {
+			$final_validation = CBIA_Article_Quality::note($final_validation, 'provider_repair_incomplete');
+		}
+		if (!$final_validation['valid']) {
 			list($draft_ok, $draft_id, $draft_error) = cbia_create_post_in_wp_engine($title, $text_html, 0, $post_date_mysql, 'draft');
 			$review_reason = $expansion_failed ? 'needs_manual_review_expansion' : (empty($final_validation['valid']) ? 'needs_manual_review_html' : 'needs_manual_review_length');
+			CBIA_Article_Quality::save($draft_ok ? (int)$draft_id : 0, $final_validation);
 			cbia_record_blog_generation_cost_rows($draft_ok ? (int)$draft_id : 0, $title, $text_prompt, $text_call, $text_attempts, $image_calls, $expansion_calls, $review_reason);
 			cbia_log(sprintf("Text rejected before images on '%s': %d words, critical minimum %d, tolerance minimum %d (nominal %d). Draft=%d.", (string)$title, (int)$current_words, (int)$critical_min_words, (int)$effective_min_words, (int)$min_words, (int)$draft_id), 'ERROR');
 			return array('ok' => false, 'post_id' => $draft_ok ? (int)$draft_id : 0, 'error' => $draft_ok ? $review_reason : ($draft_error ?: 'insufficient_length'));
@@ -1104,7 +1064,8 @@ if (!function_exists('cbia_create_single_blog_post')) {
             }
             $markers = [];
         } else {
-            if ($total_markers < $internal_limit) {
+            $needs_marker_placement = $total_markers < $internal_limit;
+            if ($needs_marker_placement) {
                 $text_html = cbia_force_insert_markers($text_html, $title, $internal_limit);
                 $markers_all = cbia_extract_image_markers($text_html);
                 $total_markers = count($markers_all);
@@ -1120,7 +1081,7 @@ if (!function_exists('cbia_create_single_blog_post')) {
 	                cbia_log(sprintf("Extra markers removed: %d", (int)count($extra)), 'INFO');
             }
 
-            if (function_exists('cbia_rebalance_internal_image_markers')) {
+            if ($needs_marker_placement && function_exists('cbia_rebalance_internal_image_markers')) {
                 $text_html = cbia_rebalance_internal_image_markers($text_html, $title, $internal_limit);
                 cbia_log(sprintf("Markers rebalanced for internal slots: %d", (int)$internal_limit), 'INFO');
             }
@@ -1252,12 +1213,18 @@ if (!function_exists('cbia_create_single_blog_post')) {
         $text_html = cbia_cleanup_post_html($text_html);
 
 		// Crear post en WP
-		list($ok_post, $post_id, $post_err) = cbia_create_post_in_wp_engine($title, $text_html, $featured_attach_id, $post_date_mysql, $force_status);
+		$quality = CBIA_Article_Quality::assess($text_html, $length_policy);
+		if (!$no_images && !$featured_attach_id) {
+			$quality = CBIA_Article_Quality::note($quality, 'required_featured_image_missing');
+		}
+		list($ok_post, $post_id, $post_err) = cbia_create_post_in_wp_engine($title, $text_html, $featured_attach_id, $post_date_mysql, $quality['valid'] ? $force_status : 'draft', $editorial);
 		if (!$ok_post) {
 				cbia_log(sprintf("Could not create post '%s': %s", (string)$title, (string)$post_err), 'ERROR');
 			cbia_record_blog_generation_cost_rows(0, $title, $text_prompt, $text_call, $text_attempts, $image_calls, $expansion_calls, 'post_insert_failed');
 			return ['ok'=>false,'post_id'=>0,'error'=>$post_err ?: 'Insert failed'];
 		}
+
+		CBIA_Article_Quality::save((int)$post_id, $quality);
 
 		// Guardar lista de pendientes
 		if (!empty($pending_list)) {
@@ -1273,7 +1240,7 @@ if (!function_exists('cbia_create_single_blog_post')) {
 		// Guardar uso real (texto + imagenes) en sistema de costes
 		cbia_record_blog_generation_cost_rows($post_id, $title, $text_prompt, $text_call, $text_attempts, $image_calls, $expansion_calls, 'post_created');
 
-		if (function_exists('cbia_add_inbound_link_for_new_post')) {
+		if ($quality['valid'] && function_exists('cbia_add_inbound_link_for_new_post')) {
 			cbia_add_inbound_link_for_new_post((int)$post_id);
 		}
 
@@ -1296,7 +1263,7 @@ if (!function_exists('cbia_create_single_blog_post')) {
 
 			cbia_log(sprintf("Post creado OK: ID %d | '%s'", (int)$post_id, (string)$title), 'INFO');
 
-		return ['ok'=>true,'post_id'=>(int)$post_id,'error'=>'','efficiency'=>array(
+		return ['ok'=>$quality['valid'],'post_id'=>(int)$post_id,'error'=>$quality['valid'] ? '' : 'needs_manual_review_html','quality'=>$quality,'efficiency'=>array(
 			'first_pass_words'=>(int)$first_pass_words,
 			'final_words'=>(int)$final_words,
 			'first_pass_accepted'=>$first_pass_success ? 1 : 0,

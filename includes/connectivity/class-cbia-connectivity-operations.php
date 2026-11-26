@@ -179,6 +179,16 @@ final class CBIA_Connectivity_Operations {
                 'image_fill' => array( 'type' => 'boolean' ),
             ), array( 'interval_days' ), array( self::class, 'update_schedule' ), $queue_guard ),
             'image-audit' => self::tool( __( 'Audit image references', 'cbiastudio-blogflow-ai' ), __( 'Find broken local images in a post or page without calling external services.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, $post, array( 'post_id' ), static fn( $p ) => CBIA_Image_Repair::audit( $p['post_id'] ) ),
+            'image-optimize-preview' => self::tool( __( 'Estimate image optimization', 'cbiastudio-blogflow-ai' ), __( 'Estimate image savings with a local conversion without altering attachments.', 'cbiastudio-blogflow-ai' ), 'upload_files', true, array( 'attachment_id' => self::integer( 1, PHP_INT_MAX ) ), array( 'attachment_id' ), static fn( $p ) => CBIA_Image_Repair::optimize( $p['attachment_id'], true ) ),
+            'image-optimize' => self::tool( __( 'Create optimized image copies', 'cbiastudio-blogflow-ai' ), __( 'Save up to ten optimized copies and preserve the original attachments.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $confirmed + array( 'attachment_ids' => self::items( self::integer( 1, PHP_INT_MAX ), 10 ) ), array( 'attachment_ids', 'confirmed' ), static function ( $p ) {
+                $results = array();
+                foreach ( array_unique( $p['attachment_ids'] ) as $id ) {
+                    $result = CBIA_Image_Repair::optimize( $id, false );
+                    $results[] = is_wp_error( $result ) ? array( 'attachment_id' => $id, 'error' => $result->get_error_code() ) : $result;
+                }
+                return array( 'images' => $results );
+            } ),
+            'image-reconcile' => self::tool( __( 'Reconcile image references', 'cbiastudio-blogflow-ai' ), __( 'Synchronize BlogFlow image identifiers with their stored image URLs.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $post + $confirmed, array( 'post_id', 'confirmed' ), static fn( $p ) => CBIA_Image_Repair::reconcile( $p['post_id'] ) ),
             'image-repair' => self::tool( __( 'Repair an image reference', 'cbiastudio-blogflow-ai' ), __( 'Recover an original local image or replace one audited broken image with a Media Library attachment.', 'cbiastudio-blogflow-ai' ), 'upload_files', false, $post + $confirmed + array(
                 'slot_hash' => array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$', 'minLength' => 64, 'maxLength' => 64 ),
                 'replacement_id' => self::integer( 0, PHP_INT_MAX, 0 ),
@@ -317,6 +327,14 @@ final class CBIA_Connectivity_Operations {
         if ( count( $data ) === 1 || ( isset( $data['post_content'] ) && ! empty( get_post_meta( $post->ID, '_elementor_edit_mode', true ) ) ) ) {
             return CBIA_Connectivity::error( 'invalid_parameters', 400 );
         }
+        if ( isset( $data['post_content'] ) || isset( $data['post_status'] ) ) {
+            $quality = CBIA_Article_Quality::assess( $data['post_content'] ?? $post->post_content );
+            $status = $data['post_status'] ?? $post->post_status;
+            if ( ! $quality['valid'] && in_array( $status, array( 'publish', 'future' ), true ) ) {
+                return CBIA_Connectivity::error( 'article_review_required', 409 );
+            }
+            $data['meta_input'][ CBIA_Article_Quality::META ] = $quality;
+        }
         $result = wp_update_post( wp_slash( $data ), true );
         return is_wp_error( $result ) ? $result : self::post_summary( get_post( $result ) );
     }
@@ -335,7 +353,7 @@ final class CBIA_Connectivity_Operations {
         }
         return array_intersect_key( $result, array_flip( array(
             'title', 'raw_html', 'excerpt', 'meta_description', 'focus_keyphrase', 'tags', 'category_ids', 'tag_ids',
-            'featured_attach_id', 'preview_token', 'post_id', 'word_count', 'text_model',
+            'featured_attach_id', 'preview_token', 'post_id', 'word_count', 'text_model', 'quality',
         ) ) );
     }
 

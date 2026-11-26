@@ -124,6 +124,22 @@ if (!function_exists('cbia_build_content_img_tag_with_meta')) {
         $tag = cbia_build_content_img_tag($url, $alt, $section, $idx);
         $attach_id = (int)$attach_id;
         if ($attach_id > 0) {
+            if (class_exists('WP_HTML_Tag_Processor') && function_exists('wp_get_attachment_image_srcset')) {
+                $processor = new WP_HTML_Tag_Processor($tag);
+                if ($processor->next_tag('IMG')) {
+                    $info = wp_get_attachment_metadata($attach_id);
+                    $processor->set_attribute('data-cbia-attach', (string)$attach_id);
+                    $processor->add_class('wp-image-' . $attach_id);
+                    if (!empty($info['width']) && !empty($info['height'])) {
+                        $processor->set_attribute('width', (string)$info['width']);
+                        $processor->set_attribute('height', (string)$info['height']);
+                    }
+                    $srcset = wp_get_attachment_image_srcset($attach_id, 'full');
+                    if ($srcset) $processor->set_attribute('srcset', $srcset);
+                    if ($section === 'featured' || ($section === 'intro' && (int)$idx <= 0)) $processor->remove_attribute('loading');
+                    return $processor->get_updated_html();
+                }
+            }
             $tag = preg_replace(
                 '/<img\s+/i',
                 '<img data-cbia-attach="' . esc_attr((string)$attach_id) . '" ',
@@ -449,20 +465,74 @@ if (!function_exists('cbia_image_size_for_section')) {
     }
 }
 
+if (!function_exists('cbia_optimize_image_bytes')) {
+    function cbia_optimize_image_bytes(string $bytes, string $section, array $overrides = array()) {
+        $length = strlen($bytes);
+        $info = $length > 0 && $length <= 24 * 1024 * 1024 ? @getimagesizefromstring($bytes) : false;
+        $mime = (string)($info['mime'] ?? '');
+        $extensions = array('image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/avif' => 'avif');
+        if (!$info || !isset($extensions[$mime]) || min($info[0], $info[1]) < 1 || $info[0] * $info[1] > 16000000) {
+            return new WP_Error('cbia_invalid_image_bytes', 'Invalid image format, byte size or dimensions.');
+        }
+        $featured = in_array($section, array('intro', 'featured'), true);
+        $options = array_replace(array('quality' => 82, 'target_bytes' => ($featured ? 250 : 200) * 1024, 'mime' => 'image/webp'), (array)apply_filters('cbia_media_optimization', array(), $section), $overrides);
+        $original = array('bytes' => $bytes, 'mime' => $mime, 'extension' => $extensions[$mime], 'width' => $info[0], 'height' => $info[1]);
+        $output = (string)$options['mime'];
+        if (!isset($extensions[$output]) || ($output === 'image/jpeg' && $mime !== 'image/jpeg') || !wp_image_editor_supports(array('mime_type' => $output))) {
+            return $original;
+        }
+        $target = max(1, (int)$options['target_bytes']);
+        if ($length <= $target && $mime === $output) {
+            return $original;
+        }
+        $temp = wp_tempnam('cbia-source.' . $extensions[$mime]);
+        if (!$temp) {
+            return $original;
+        }
+        $destination = $temp . '.' . $extensions[$output];
+        try {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Private wp_tempnam output for the local image editor.
+            if (file_put_contents($temp, $bytes) !== $length) return $original;
+            $editor = wp_get_image_editor($temp, array('mime_type' => $mime));
+            if (is_wp_error($editor)) return $original;
+            $quality = max(68, min(95, (int)$options['quality']));
+            $best = $original;
+            foreach (array_unique(array($quality, max(68, $quality - 6), max(68, $quality - 12))) as $attempt) {
+                $editor->set_quality($attempt);
+                $saved = $editor->save($destination, $output);
+                if (is_wp_error($saved) || $saved['path'] !== $destination || !is_readable($destination)) continue;
+                $encoded = file_get_contents($destination);
+                $verified = is_string($encoded) ? @getimagesizefromstring($encoded) : false;
+                if (!$verified || ($verified['mime'] ?? '') !== $output || $verified[0] !== $info[0] || $verified[1] !== $info[1]) continue;
+                if (strlen($encoded) < strlen($best['bytes'])) {
+                    $best = array_replace($original, array('bytes' => $encoded, 'mime' => $output, 'extension' => $extensions[$output]));
+                }
+                if (strlen($best['bytes']) <= $target) break;
+            }
+            return $best;
+        } finally {
+            wp_delete_file($temp);
+            if (is_file($destination)) wp_delete_file($destination);
+        }
+    }
+}
+
 if (!function_exists('cbia_upload_image_to_media')) {
-    function cbia_upload_image_to_media($bytes, $title, $section, $alt_text) {
-        if ($bytes === '') return [false, 'bytes_vacios'];
+    function cbia_upload_image_to_media($bytes, $title, $section, $alt_text, array $options = array()) {
+        $image = cbia_optimize_image_bytes((string)$bytes, (string)$section, $options);
+        if (is_wp_error($image)) return [false, $image->get_error_code()];
+        if (strlen($image['bytes']) > wp_max_upload_size()) return [false, 'cbia_image_upload_too_large'];
 
-        $filename = sanitize_title($title . '-' . $section) . '-' . wp_generate_password(6, false) . '.png';
-
-        $upload = wp_upload_bits($filename, null, $bytes);
+        $filename = sanitize_title($title . '-' . $section) . '-' . wp_generate_password(6, false) . '.' . $image['extension'];
+        $upload = wp_upload_bits($filename, null, $image['bytes']);
         if (!$upload || !empty($upload['error'])) {
             return [false, 'upload_error: ' . ($upload['error'] ?? 'desconocido')];
         }
 
-        $wp_filetype = wp_check_filetype($filename, null);
+        $verified = wp_check_filetype_and_ext($upload['file'], $filename);
+        if (!is_file($upload['file']) || ($verified['type'] ?? '') !== $image['mime']) return [false, 'cbia_image_upload_verification_failed'];
         $attachment = [
-            'post_mime_type' => $wp_filetype['type'] ?: 'image/png',
+            'post_mime_type' => $image['mime'],
             'post_title'     => sanitize_text_field($title . ' - ' . $section),
             'post_content'   => '',
             'post_status'    => 'inherit',
@@ -485,7 +555,10 @@ if (!function_exists('cbia_upload_image_to_media')) {
         ));
         clean_post_cache((int)$attach_id);
 
-        update_post_meta($attach_id, '_wp_attachment_image_alt', $alt_text);
+        update_post_meta($attach_id, '_wp_attachment_image_alt', sanitize_text_field($alt_text));
+        if (!wp_get_attachment_url($attach_id) || empty($attach_data['width']) || empty($attach_data['height'])) {
+            return [false, 'cbia_image_attachment_verification_failed'];
+        }
 
         return [$attach_id, ''];
     }

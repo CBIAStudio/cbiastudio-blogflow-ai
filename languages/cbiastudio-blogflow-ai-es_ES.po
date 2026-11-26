@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CBIAStudio BlogFlow AI 3.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-11-26 12:24+0100\n"
+"POT-Creation-Date: 2026-11-26 14:35+0100\n"
 "PO-Revision-Date: 2026-08-24 11:15+0200\n"
 "Last-Translator: CBIAStudio\n"
 "Language-Team: Spanish\n"
@@ -64,44 +64,44 @@ msgstr "No se pudo cargar esta pestaña."
 msgid "Could not load Blog."
 msgstr "No se pudo cargar el blog."
 
-#: includes/admin/class-cbia-image-repair-admin.php:27
+#: includes/admin/class-cbia-image-repair-admin.php:32
 #: includes/admin/views/oldposts.php:729
 msgid "Featured image"
 msgstr "Imagen destacada"
 
-#: includes/admin/class-cbia-image-repair-admin.php:28
+#: includes/admin/class-cbia-image-repair-admin.php:33
 msgid "Inline image"
 msgstr "Imagen del contenido"
 
-#: includes/admin/class-cbia-image-repair-admin.php:29
+#: includes/admin/class-cbia-image-repair-admin.php:34
 msgid "Image block"
 msgstr "Bloque de imagen"
 
-#: includes/admin/class-cbia-image-repair-admin.php:30
+#: includes/admin/class-cbia-image-repair-admin.php:35
 msgid "Gallery image"
 msgstr "Imagen de la galería"
 
-#: includes/admin/class-cbia-image-repair-admin.php:31
+#: includes/admin/class-cbia-image-repair-admin.php:36
 msgid "Image metadata"
 msgstr "Metadatos de imagen"
 
-#: includes/admin/class-cbia-image-repair-admin.php:32
+#: includes/admin/class-cbia-image-repair-admin.php:37
 msgid "Attachment missing"
 msgstr "Falta el adjunto"
 
-#: includes/admin/class-cbia-image-repair-admin.php:33
+#: includes/admin/class-cbia-image-repair-admin.php:38
 msgid "File missing or unreadable"
 msgstr "Archivo inexistente o ilegible"
 
-#: includes/admin/class-cbia-image-repair-admin.php:34
+#: includes/admin/class-cbia-image-repair-admin.php:39
 msgid "Local file without an attachment"
 msgstr "Archivo local sin adjunto"
 
-#: includes/admin/class-cbia-image-repair-admin.php:38
+#: includes/admin/class-cbia-image-repair-admin.php:43
 msgid "Image audit and repair"
 msgstr "Auditoría y reparación de imágenes"
 
-#: includes/admin/class-cbia-image-repair-admin.php:39
+#: includes/admin/class-cbia-image-repair-admin.php:44
 msgid ""
 "Find broken images in a post or page. Recover a surviving original file or "
 "replace an individual reference with an image from the Media Library."
@@ -110,35 +110,57 @@ msgstr ""
 "disponible o sustituye una referencia concreta con una imagen de la "
 "biblioteca multimedia."
 
-#: includes/admin/class-cbia-image-repair-admin.php:42
+#: includes/admin/class-cbia-image-repair-admin.php:47
 msgid "Post or page ID"
 msgstr "ID de la entrada o página"
 
-#: includes/admin/class-cbia-image-repair-admin.php:44
+#: includes/admin/class-cbia-image-repair-admin.php:49
 msgid "Audit images"
 msgstr "Auditar imágenes"
 
-#: includes/admin/class-cbia-image-repair-admin.php:47
+#: includes/admin/class-cbia-image-repair-admin.php:52
 msgid "Image reference repaired."
 msgstr "Se ha reparado la referencia a la imagen."
 
-#: includes/admin/class-cbia-image-repair-admin.php:53
+#: includes/admin/class-cbia-image-repair-admin.php:63
+#, php-format
+msgid "Estimated reduction: %s."
+msgstr "Reducción estimada: %s."
+
+#: includes/admin/class-cbia-image-repair-admin.php:66
+#, php-format
+msgid "Optimized copy: attachment %d."
+msgstr "Copia optimizada en el adjunto %d."
+
+#: includes/admin/class-cbia-image-repair-admin.php:72
+msgid "Local image optimization"
+msgstr "Optimización de imágenes locales"
+
+#: includes/admin/class-cbia-image-repair-admin.php:82
+msgid "Estimate savings"
+msgstr "Estimar el ahorro"
+
+#: includes/admin/class-cbia-image-repair-admin.php:83
+msgid "Save optimized copy"
+msgstr "Guardar copia optimizada"
+
+#: includes/admin/class-cbia-image-repair-admin.php:91
 msgid "The audit did not check external image URLs."
 msgstr "Las URL de imágenes externas quedan sin verificar."
 
-#: includes/admin/class-cbia-image-repair-admin.php:56
+#: includes/admin/class-cbia-image-repair-admin.php:94
 msgid "No broken local image references found."
 msgstr "No se han encontrado referencias rotas a imágenes locales."
 
-#: includes/admin/class-cbia-image-repair-admin.php:72
+#: includes/admin/class-cbia-image-repair-admin.php:110
 msgid "Replacement media ID"
 msgstr "ID del adjunto de sustitución"
 
-#: includes/admin/class-cbia-image-repair-admin.php:75
+#: includes/admin/class-cbia-image-repair-admin.php:113
 msgid "Repair this image"
 msgstr "Reparar esta imagen"
 
-#: includes/admin/class-cbia-image-repair-admin.php:77
+#: includes/admin/class-cbia-image-repair-admin.php:115
 msgid "Recover original"
 msgstr "Recuperar el original"
 
@@ -338,7 +360,7 @@ msgid "Checkpoint cleared and schedule reset."
 msgstr "Punto de control borrado y reinicio del horario."
 
 #: includes/admin/views/blog.php:205 includes/admin/views/costs.php:204
-#: includes/engine/oldposts.php:2142 includes/integrations/yoast-legacy.php:560
+#: includes/engine/oldposts.php:2142 includes/integrations/yoast-legacy.php:537
 #: includes/services/oldposts-service.php:324
 msgid "Log cleared."
 msgstr "Registro borrado."
@@ -3323,7 +3345,7 @@ msgstr "Simular el recálculo histórico de costos"
 msgid "Apply recalculation"
 msgstr "Aplicar recálculo"
 
-#: includes/admin/yoast-admin.php:38 includes/integrations/yoast-legacy.php:592
+#: includes/admin/yoast-admin.php:38 includes/integrations/yoast-legacy.php:569
 msgid "Could not load Yoast."
 msgstr "No se pudo cargar Yoast."
 
@@ -4008,10 +4030,37 @@ msgstr ""
 "servicios externos."
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:182
+msgid "Estimate image optimization"
+msgstr "Estimar la optimización de una imagen"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:182
+msgid ""
+"Estimate image savings with a local conversion without altering attachments."
+msgstr "Estima el ahorro con una conversión local sin modificar los adjuntos."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:183
+msgid "Create optimized image copies"
+msgstr "Crear copias optimizadas de imágenes"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:183
+msgid "Save up to ten optimized copies and preserve the original attachments."
+msgstr ""
+"Guarda hasta diez copias optimizadas y conserva los adjuntos originales."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:191
+msgid "Reconcile image references"
+msgstr "Reconciliar referencias de imágenes"
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:191
+msgid "Synchronize BlogFlow image identifiers with their stored image URLs."
+msgstr ""
+"Sincroniza los identificadores de imágenes de BlogFlow con sus URL guardadas."
+
+#: includes/connectivity/class-cbia-connectivity-operations.php:192
 msgid "Repair an image reference"
 msgstr "Reparar una referencia a una imagen"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:182
+#: includes/connectivity/class-cbia-connectivity-operations.php:192
 msgid ""
 "Recover an original local image or replace one audited broken image with a "
 "Media Library attachment."
@@ -4019,174 +4068,174 @@ msgstr ""
 "Recupera una imagen original local o sustituye una imagen rota de la "
 "auditoría por un adjunto de la biblioteca multimedia."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:186
+#: includes/connectivity/class-cbia-connectivity-operations.php:196
 msgid "Read image prompt"
 msgstr "Leer el prompt de una imagen"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:186
+#: includes/connectivity/class-cbia-connectivity-operations.php:196
 msgid "Return a post image override and the configured template."
 msgstr ""
 "Devuelve el prompt personalizado de la imagen y la plantilla configurada."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:190
+#: includes/connectivity/class-cbia-connectivity-operations.php:200
 msgid "Update image prompt"
 msgstr "Actualizar el prompt de una imagen"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:190
+#: includes/connectivity/class-cbia-connectivity-operations.php:200
 msgid "Set or clear a specific post image override."
 msgstr ""
 "Establece o elimina el prompt personalizado de una imagen de la entrada."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:194
+#: includes/connectivity/class-cbia-connectivity-operations.php:204
 msgid "Regenerate post image"
 msgstr "Regenerar una imagen de la entrada"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:194
+#: includes/connectivity/class-cbia-connectivity-operations.php:204
 msgid "Replace an existing post image slot. May incur costs."
 msgstr "Sustituye una imagen existente de la entrada. Puede generar costes."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:199
+#: includes/connectivity/class-cbia-connectivity-operations.php:209
 msgid "Fill pending images"
 msgstr "Rellenar imágenes pendientes"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:199
+#: includes/connectivity/class-cbia-connectivity-operations.php:209
 msgid "Fill pending image slots on a Pro post. May incur costs."
 msgstr ""
 "Genera las imágenes pendientes de una entrada en Pro. Puede generar costes."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:207
+#: includes/connectivity/class-cbia-connectivity-operations.php:217
 msgid "Preview SEO metadata"
 msgstr "Previsualizar metadatos SEO"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:207
+#: includes/connectivity/class-cbia-connectivity-operations.php:217
 msgid "Compute focus keyphrase and meta description locally."
 msgstr "Calcula localmente la frase clave y la descripción SEO."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:214
+#: includes/connectivity/class-cbia-connectivity-operations.php:224
 msgid "Reindex post in Yoast"
 msgstr "Reindexar una entrada en Yoast"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:214
+#: includes/connectivity/class-cbia-connectivity-operations.php:224
 msgid "Refresh Yoast’s index for one post."
 msgstr "Actualiza el índice de Yoast para una entrada."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:217
+#: includes/connectivity/class-cbia-connectivity-operations.php:227
 msgid "Read provider status"
 msgstr "Consultar el estado de un proveedor"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:217
+#: includes/connectivity/class-cbia-connectivity-operations.php:227
 msgid "Read configuration status and model IDs for one provider."
 msgstr ""
 "Consulta el estado de configuración y los identificadores de modelo de un "
 "proveedor."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:218
+#: includes/connectivity/class-cbia-connectivity-operations.php:228
 msgid "List provider models"
 msgstr "Listar modelos de un proveedor"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:218
+#: includes/connectivity/class-cbia-connectivity-operations.php:228
 msgid "Read up to 100 model IDs per capability from the local catalog."
 msgstr ""
 "Consulta hasta 100 identificadores de modelo por capacidad del catálogo "
 "local."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:222
+#: includes/connectivity/class-cbia-connectivity-operations.php:232
 msgid "Select provider and model"
 msgstr "Seleccionar proveedor y modelo"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:222
+#: includes/connectivity/class-cbia-connectivity-operations.php:232
 msgid "Set the active text or image provider using an ID from provider-models."
 msgstr ""
 "Establece el proveedor de texto o imagen utilizando un identificador de "
 "provider-models."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:236
+#: includes/connectivity/class-cbia-connectivity-operations.php:246
 msgid "Test provider connection"
 msgstr "Comprobar la conexión con un proveedor"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:236
+#: includes/connectivity/class-cbia-connectivity-operations.php:246
 msgid "Test the saved provider connection and return its public state."
 msgstr "Comprueba la conexión configurada y devuelve su estado público."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:240
+#: includes/connectivity/class-cbia-connectivity-operations.php:250
 msgid "Refresh provider models"
 msgstr "Actualizar los modelos de un proveedor"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:240
+#: includes/connectivity/class-cbia-connectivity-operations.php:250
 msgid "Refresh the model list from BlogFlow’s local catalog."
 msgstr "Actualiza la lista de modelos a partir del catálogo local de BlogFlow."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:244
+#: includes/connectivity/class-cbia-connectivity-operations.php:254
 msgid "Update SEO of an older post"
 msgstr "Actualizar el SEO de una entrada antigua"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:244
+#: includes/connectivity/class-cbia-connectivity-operations.php:254
 msgid "Refresh SEO fields on an existing post using Pro Oldposts."
 msgstr "Actualiza los campos SEO mediante Actualizar antiguos de Pro."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:250
+#: includes/connectivity/class-cbia-connectivity-operations.php:260
 msgid "Read Oldposts progress"
 msgstr "Consultar el progreso de Actualizar antiguos"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:250
+#: includes/connectivity/class-cbia-connectivity-operations.php:260
 msgid "Read aggregate progress for the current Oldposts run."
 msgstr "Consulta el progreso acumulado del lote de Actualizar antiguos."
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:259
+#: includes/connectivity/class-cbia-connectivity-operations.php:269
 msgid "Optimize an older post title"
 msgstr "Optimizar el título de una entrada antigua"
 
-#: includes/connectivity/class-cbia-connectivity-operations.php:259
+#: includes/connectivity/class-cbia-connectivity-operations.php:269
 msgid ""
 "Use the Pro Oldposts title optimizer on an edited post. May incur costs."
 msgstr ""
 "Optimiza el título mediante Actualizar antiguos de Pro. Puede generar costes."
 
-#: includes/connectivity/class-cbia-connectivity.php:75
+#: includes/connectivity/class-cbia-connectivity.php:78
 msgid "Unique key for this action. Reuse the same key on retries."
 msgstr ""
 "Identificador único de la acción. Reutiliza el mismo identificador al "
 "reintentar."
 
-#: includes/connectivity/class-cbia-connectivity.php:203
+#: includes/connectivity/class-cbia-connectivity.php:206
 msgid "Sign in to WordPress before calling this tool."
 msgstr "Inicia sesión en WordPress antes de usar esta herramienta."
 
-#: includes/connectivity/class-cbia-connectivity.php:204
+#: includes/connectivity/class-cbia-connectivity.php:207
 msgid "This user or connector is not allowed to perform the requested action."
 msgstr ""
 "Este usuario o conector no tiene permiso para realizar la acción solicitada."
 
-#: includes/connectivity/class-cbia-connectivity.php:205
+#: includes/connectivity/class-cbia-connectivity.php:208
 msgid "Check the parameters against the tool schema."
 msgstr "Comprueba los parámetros con el esquema de la herramienta."
 
-#: includes/connectivity/class-cbia-connectivity.php:206
+#: includes/connectivity/class-cbia-connectivity.php:209
 msgid "Confirm the action before running this tool."
 msgstr "Confirma la acción antes de ejecutar esta herramienta."
 
-#: includes/connectivity/class-cbia-connectivity.php:207
+#: includes/connectivity/class-cbia-connectivity.php:210
 msgid "Choose a valid future date in the site time zone."
 msgstr "Elige una fecha futura válida en la zona horaria del sitio."
 
-#: includes/connectivity/class-cbia-connectivity.php:208
+#: includes/connectivity/class-cbia-connectivity.php:211
 msgid "The post changed or the proposal is no longer applicable."
 msgstr "La entrada ha cambiado o la propuesta ya no se puede aplicar."
 
-#: includes/connectivity/class-cbia-connectivity.php:209
+#: includes/connectivity/class-cbia-connectivity.php:212
 msgid "This request was already recorded. Check the audit before retrying."
 msgstr ""
 "Esta solicitud ya está registrada. Consulta la auditoría antes de reintentar."
 
-#: includes/connectivity/class-cbia-connectivity.php:210
+#: includes/connectivity/class-cbia-connectivity.php:213
 msgid "The result is uncertain. Check the audit before retrying."
 msgstr "El resultado es incierto. Consulta la auditoría antes de reintentar."
 
-#: includes/connectivity/class-cbia-connectivity.php:211
+#: includes/connectivity/class-cbia-connectivity.php:214
 msgid "The requested item was not found."
 msgstr "No se encontró el elemento solicitado."
 
-#: includes/connectivity/class-cbia-connectivity.php:212
+#: includes/connectivity/class-cbia-connectivity.php:215
 msgid "BlogFlow could not complete this action."
 msgstr "BlogFlow no pudo completar esta acción."
 
@@ -5407,16 +5456,71 @@ msgstr "La publicación \"%s\" ya existe."
 msgid "Preparing prompt..."
 msgstr "Preparando prompt..."
 
-#: includes/services/class-cbia-image-repair.php:80
-#: includes/services/class-cbia-image-repair.php:97
+#: includes/services/class-cbia-external-article.php:27
+msgid "Read external article context"
+msgstr "Consultar el contexto de un artículo externo"
+
+#: includes/services/class-cbia-external-article.php:27
+msgid ""
+"Return editorial instructions and eligible taxonomies without an AI provider."
+msgstr ""
+"Devuelve las instrucciones editoriales y taxonomías disponibles sin usar un "
+"proveedor de IA."
+
+#: includes/services/class-cbia-external-article.php:28
+msgid "Validate an external article"
+msgstr "Validar un artículo externo"
+
+#: includes/services/class-cbia-external-article.php:28
+msgid ""
+"Preview author-supplied HTML and its editorial checks without saving or "
+"using an AI provider."
+msgstr ""
+"Previsualiza el HTML proporcionado y su revisión editorial sin guardarlo ni "
+"usar un proveedor de IA."
+
+#: includes/services/class-cbia-external-article.php:29
+msgid "Save an external article"
+msgstr "Guardar un artículo externo"
+
+#: includes/services/class-cbia-external-article.php:29
+msgid ""
+"Create or update a WordPress article using supplied content and existing "
+"media."
+msgstr ""
+"Crea o actualiza un artículo de WordPress con el contenido y los adjuntos "
+"existentes que se indiquen."
+
+#: includes/services/class-cbia-image-repair.php:112
+msgid "A readable local image is required."
+msgstr "Se necesita una imagen local legible."
+
+#: includes/services/class-cbia-image-repair.php:116
+#: includes/services/class-cbia-image-repair.php:149
+#: includes/services/class-cbia-image-repair.php:320
+msgid "The original file is not a supported image."
+msgstr "El archivo original no tiene un formato de imagen compatible."
+
+#: includes/services/class-cbia-image-repair.php:123
+#: includes/services/class-cbia-image-repair.php:184
+#: includes/services/class-cbia-image-repair.php:225
+#: includes/services/class-cbia-image-repair.php:242
 msgid "You cannot use that media item."
 msgstr "No tienes permisos para usar ese archivo multimedia."
 
-#: includes/services/class-cbia-image-repair.php:101
+#: includes/services/class-cbia-image-repair.php:131
+msgid "This attachment is already being optimized."
+msgstr "Este adjunto ya se está optimizando."
+
+#: includes/services/class-cbia-image-repair.php:170
+msgid "The optimized attachment could not be saved."
+msgstr "No se ha podido guardar el adjunto optimizado."
+
+#: includes/services/class-cbia-image-repair.php:246
 msgid "Choose a readable image from the local Media Library."
 msgstr "Elige una imagen legible de la biblioteca multimedia local."
 
-#: includes/services/class-cbia-image-repair.php:122
+#: includes/services/class-cbia-image-repair.php:296
 msgid ""
 "The original file is unavailable. Upload a backup or choose a replacement "
 "from the Media Library."
@@ -5424,24 +5528,20 @@ msgstr ""
 "El archivo original no está disponible. Sube una copia de seguridad o elige "
 "un sustituto de la biblioteca multimedia."
 
-#: includes/services/class-cbia-image-repair.php:130
+#: includes/services/class-cbia-image-repair.php:304
 msgid "Another request is recovering this image. Run the audit again."
 msgstr ""
 "Otra solicitud está recuperando esta imagen. Vuelve a ejecutar la auditoría."
 
-#: includes/services/class-cbia-image-repair.php:146
-msgid "The original file is not a supported image."
-msgstr "El archivo original no tiene un formato de imagen compatible."
-
-#: includes/services/class-cbia-image-repair.php:163
+#: includes/services/class-cbia-image-repair.php:337
 msgid "Content not found."
 msgstr "Contenido no encontrado."
 
-#: includes/services/class-cbia-image-repair.php:166
+#: includes/services/class-cbia-image-repair.php:340
 msgid "You cannot edit this content."
 msgstr "No tienes permisos para editar este contenido."
 
-#: includes/services/class-cbia-image-repair.php:172
+#: includes/services/class-cbia-image-repair.php:346
 msgid "This image reference changed. Run the audit again."
 msgstr ""
 "Esta referencia a una imagen ha cambiado. Vuelve a ejecutar la auditoría."

@@ -15,7 +15,7 @@ final class CBIA_Connectivity_Catalog {
 
     public static function extra_modes( string $name, ?array $input = null ): array {
         $publishing = in_array( $name, array( 'queue-start', 'queue-resume' ), true )
-            || ( in_array( $name, array( 'preview-create-post', 'post-update' ), true ) && ( null === $input || in_array( $input['post_status'] ?? '', array( 'publish', 'future' ), true ) ) );
+            || ( in_array( $name, array( 'preview-create-post', 'post-update', 'external-article-save' ), true ) && ( null === $input || in_array( $input['post_status'] ?? '', array( 'publish', 'future' ), true ) ) );
         $paid = in_array( $name, self::PAID, true )
             || ( 'editorial-job-control' === $name && ( null === $input || 'cancel' !== ( $input['action'] ?? '' ) ) )
             || ( 'schedule-set' === $name && ( null === $input || ! empty( $input['image_fill'] ) ) );
@@ -33,7 +33,7 @@ final class CBIA_Connectivity_Catalog {
             return false;
         }
         // Actions with safe variants remain discoverable. Check the chosen variant before running it.
-        if ( null === $input && in_array( $name, array( 'preview-create-post', 'post-update', 'editorial-job-control', 'schedule-set' ), true ) ) {
+        if ( null === $input && in_array( $name, array( 'preview-create-post', 'post-update', 'external-article-save', 'editorial-job-control', 'schedule-set' ), true ) ) {
             return true;
         }
         foreach ( self::extra_modes( $name, $input ) as $mode ) {

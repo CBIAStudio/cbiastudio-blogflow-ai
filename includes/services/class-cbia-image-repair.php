@@ -46,6 +46,32 @@ final class CBIA_Image_Repair {
         return array_values( array_unique( $ids ) );
     }
 
+    public static function validate_article( WP_Post $post, int $featured = 0 ): array {
+        $issues = array();
+        $ids = array();
+        $references = self::references( $post );
+        if ( $featured ) {
+            $references = array_filter( $references, static fn( $ref ) => $ref['key'] !== '_thumbnail_id' );
+            $references[] = self::reference( 'meta', 'featured', 0, $featured, array(), '_thumbnail_id' );
+        }
+        foreach ( $references as $ref ) {
+            $status = self::status( $ref );
+            if ( $status !== 'ok' && $status !== 'external_unverified' ) {
+                $issues[] = 'image_' . $status;
+            }
+            if ( $ref['id'] ) {
+                $ids[] = $ref['id'];
+            }
+            foreach ( $ref['urls'] as $url ) {
+                $id = self::resolve_attachment( $url );
+                if ( $id ) {
+                    $ids[] = $id;
+                }
+            }
+        }
+        return array( 'issues' => array_values( array_unique( $issues ) ), 'ids' => array_values( array_unique( $ids ) ) );
+    }
+
     public static function audit( int $post_id ) {
         $post = self::editable_post( $post_id );
         if ( is_wp_error( $post ) ) {
@@ -68,7 +94,126 @@ final class CBIA_Image_Repair {
                 );
             }
         }
-        return array( 'post_id' => $post_id, 'findings' => $findings, 'external_unverified' => $external );
+        $media = array();
+        foreach ( self::attachment_ids( $post ) as $id ) {
+            $item = self::optimization_info( $id );
+            if ( ! is_wp_error( $item ) ) {
+                $media[] = $item;
+            }
+        }
+        return array( 'post_id' => $post_id, 'findings' => $findings, 'external_unverified' => $external, 'local_media' => $media );
+    }
+
+    public static function optimization_info( int $id ) {
+        $url = wp_get_attachment_url( $id );
+        $path = self::local_relative_path( $url ?: '' );
+        $file = $path !== '' ? self::local_file( $path ) : false;
+        if ( ! $file || ! wp_attachment_is_image( $id ) || ! current_user_can( 'read_post', $id ) ) {
+            return new WP_Error( 'cbia_image_not_local', __( 'A readable local image is required.', 'cbiastudio-blogflow-ai' ), array( 'status' => 404 ) );
+        }
+        $size = wp_getimagesize( $file );
+        if ( ! $size ) {
+            return new WP_Error( 'cbia_image_invalid_original', __( 'The original file is not a supported image.', 'cbiastudio-blogflow-ai' ), array( 'status' => 400 ) );
+        }
+        return array( 'attachment_id' => $id, 'bytes' => (int) filesize( $file ), 'mime' => $size['mime'], 'width' => $size[0], 'height' => $size[1] );
+    }
+
+    public static function optimize( int $id, bool $dry_run ) {
+        if ( ! current_user_can( 'upload_files' ) || ! current_user_can( 'edit_post', $id ) ) {
+            return new WP_Error( 'cbia_image_forbidden', __( 'You cannot use that media item.', 'cbiastudio-blogflow-ai' ), array( 'status' => 403 ) );
+        }
+        $info = self::optimization_info( $id );
+        if ( is_wp_error( $info ) ) {
+            return $info;
+        }
+        $lock = 'cbia_media_optimize_' . $id;
+        if ( ! $dry_run && ! add_option( $lock, 1, '', false ) ) {
+            return new WP_Error( 'cbia_image_optimization_in_progress', __( 'This attachment is already being optimized.', 'cbiastudio-blogflow-ai' ), array( 'status' => 409 ) );
+        }
+        try {
+            return self::prepare_optimization( $info, $dry_run );
+        } finally {
+            if ( ! $dry_run ) {
+                delete_option( $lock );
+            }
+        }
+    }
+
+    private static function prepare_optimization( array $info, bool $dry_run ) {
+        $id = $info['attachment_id'];
+        $path = self::local_relative_path( wp_get_attachment_url( $id ) );
+        $file = self::local_file( $path );
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Source is a verified local upload, never a remote URL.
+        $bytes = $file && $info['bytes'] <= 24 * 1024 * 1024 ? file_get_contents( $file ) : false;
+        if ( ! is_string( $bytes ) ) {
+            return new WP_Error( 'cbia_image_invalid_original', __( 'The original file is not a supported image.', 'cbiastudio-blogflow-ai' ), array( 'status' => 400 ) );
+        }
+        $encoded = cbia_optimize_image_bytes( $bytes, 'internal' );
+        if ( is_wp_error( $encoded ) ) {
+            return $encoded;
+        }
+        $encoded_size = strlen( $encoded['bytes'] );
+        $result = $info + array( 'optimized_bytes' => $encoded_size, 'saved_bytes' => max( 0, strlen( $bytes ) - $encoded_size ), 'optimized_mime' => $encoded['mime'], 'dry_run' => $dry_run, 'optimized_id' => 0 );
+        if ( $dry_run || $result['saved_bytes'] === 0 ) {
+            return $result;
+        }
+        $hash = hash( 'sha256', $encoded['bytes'] );
+        $previous = (array) get_post_meta( $id, '_cbia_optimized_media', true );
+        $verified = ! empty( $previous['attachment_id'] ) && ( $previous['hash'] ?? '' ) === $hash
+            ? self::optimization_info( (int) $previous['attachment_id'] ) : null;
+        if ( is_array( $verified ) && $verified['bytes'] === $encoded_size ) {
+            $result['optimized_id'] = $verified['attachment_id'];
+            return $result;
+        }
+        list( $new_id ) = cbia_upload_image_to_media( $encoded['bytes'], get_the_title( $id ), 'optimized', get_post_meta( $id, '_wp_attachment_image_alt', true ), array( 'mime' => $encoded['mime'], 'target_bytes' => $encoded_size ) );
+        if ( ! $new_id ) {
+            return new WP_Error( 'cbia_image_optimization_failed', __( 'The optimized attachment could not be saved.', 'cbiastudio-blogflow-ai' ), array( 'status' => 500 ) );
+        }
+        update_post_meta( $id, '_cbia_optimized_media', array( 'attachment_id' => (int) $new_id, 'hash' => $hash ) );
+        CBIA_Media_Lifecycle::log( 'attachment_optimized', (int) $new_id, 'source_' . $id );
+        $result['optimized_id'] = (int) $new_id;
+        return $result;
+    }
+
+    public static function reconcile( int $post_id ) {
+        $post = self::editable_post( $post_id );
+        if ( is_wp_error( $post ) ) {
+            return $post;
+        }
+        if ( ! current_user_can( 'upload_files' ) ) {
+            return new WP_Error( 'cbia_image_forbidden', __( 'You cannot use that media item.', 'cbiastudio-blogflow-ai' ), array( 'status' => 403 ) );
+        }
+        $processor = new WP_HTML_Tag_Processor( $post->post_content );
+        $changes = array();
+        while ( $processor->next_tag( 'IMG' ) ) {
+            $old = absint( $processor->get_attribute( 'data-cbia-attach' ) );
+            $src = $processor->get_attribute( 'src' );
+            $current = $old && is_string( $src ) ? self::resolve_attachment( $src ) : 0;
+            if ( ! $current || $current === $old || is_wp_error( self::optimization_info( $current ) ) ) {
+                continue;
+            }
+            $processor->set_attribute( 'data-cbia-attach', (string) $current );
+            if ( $processor->get_attribute( 'data-attachment-id' ) !== null ) {
+                $processor->set_attribute( 'data-attachment-id', (string) $current );
+            }
+            $processor->remove_class( 'wp-image-' . $old );
+            $processor->add_class( 'wp-image-' . $current );
+            $changes[] = array( 'from_id' => $old, 'to_id' => $current );
+        }
+        if ( $changes ) {
+            if ( get_post_field( 'post_content', $post_id, 'raw' ) !== $post->post_content ) {
+                return self::stale();
+            }
+            $saved = wp_update_post( wp_slash( array( 'ID' => $post_id, 'post_content' => $processor->get_updated_html() ) ), true );
+            if ( is_wp_error( $saved ) ) {
+                return $saved;
+            }
+            foreach ( $changes as $change ) {
+                self::sync_descriptions( $post_id, array( 'location' => 'image', 'id' => $change['from_id'] ), $change['to_id'] );
+                CBIA_Media_Lifecycle::log( 'reference_reconciled', $change['to_id'], 'post_' . $post_id );
+            }
+        }
+        return array( 'post_id' => $post_id, 'changes' => $changes );
     }
 
     public static function repair( int $post_id, string $slot, int $replacement_id ) {
@@ -107,10 +252,39 @@ final class CBIA_Image_Repair {
                 return $result;
             }
             CBIA_Media_Lifecycle::promote( $replacement_id, $post_id );
+            self::sync_descriptions( $post_id, $reference, $replacement_id );
             CBIA_Media_Lifecycle::log( 'reference_repaired', $replacement_id, 'post_' . $post_id . '_' . $reference['location'] );
             return array( 'post_id' => $post_id, 'replacement_id' => $replacement_id, 'repaired' => true );
         }
         return self::stale();
+    }
+
+    private static function sync_descriptions( int $post_id, array $reference, int $replacement_id ): void {
+        if ( ! function_exists( 'cbia_get_post_image_descs' ) || in_array( $reference['location'], array( 'metadata', 'gallery' ), true ) ) {
+            return;
+        }
+        $original = $reference['id'];
+        if ( ! $original && ! empty( $reference['urls'][0] ) ) {
+            $original = self::resolve_attachment( $reference['urls'][0] );
+        }
+        $descs = cbia_get_post_image_descs( $post_id );
+        $changed = false;
+        if ( $reference['location'] === 'featured' && ! empty( $descs['featured'] ) && (int)$descs['featured']['attach_id'] === $original ) {
+            $descs['featured']['attach_id'] = $replacement_id;
+            $changed = true;
+        } elseif ( $original ) {
+            foreach ( $descs['internal'] as &$desc ) {
+                if ( (int)$desc['attach_id'] === $original ) {
+                    $desc['attach_id'] = $replacement_id;
+                    $changed = true;
+                    break;
+                }
+            }
+            unset( $desc );
+        }
+        if ( $changed ) {
+            cbia_set_post_image_descs( $post_id, $descs );
+        }
     }
 
     private static function restore_attachment( array $reference ) {
@@ -244,7 +418,7 @@ final class CBIA_Image_Repair {
             }
             ++$image;
             $urls = self::tag_urls( $tags );
-            $id = absint( $tags->get_attribute( 'data-attachment-id' ) );
+            $id = absint( $tags->get_attribute( 'data-cbia-attach' ) ) ?: absint( $tags->get_attribute( 'data-attachment-id' ) );
             if ( ! $id && preg_match( '~(?:^|\s)wp-image-(\d+)(?=\s|$)~', (string) $tags->get_attribute( 'class' ), $match ) ) {
                 $id = (int) $match[1];
             }
@@ -408,6 +582,9 @@ final class CBIA_Image_Repair {
                 }
                 if ( $tags->get_attribute( 'data-attachment-id' ) !== null ) {
                     $tags->set_attribute( 'data-attachment-id', (string) $id );
+                }
+                if ( $tags->get_attribute( 'data-cbia-attach' ) !== null ) {
+                    $tags->set_attribute( 'data-cbia-attach', (string) $id );
                 }
                 $classes = (string) $tags->get_attribute( 'class' );
                 $classes = preg_replace( '~(?:^|(?<=\s))wp-image-\d+(?=\s|$)~', 'wp-image-' . $id, $classes );

@@ -74,7 +74,7 @@ verify_case(contains_text($source['posts'], "array('content_filter', 'provider_e
 verify_case(contains_text($source['openai'], 'cbia_normalize_chat_completion_status') && contains_text($source['openai'], "return 'unknown'"), 'provider finish reasons are normalized safely');
 verify_case(contains_text($source['posts'], 'output_limit_reached'), 'output-limit expansion reason');
 verify_case(contains_text($source['posts'], '$force_completion') && contains_text($source['posts'], 'needs_manual_review_length'), 'token-limit response requires completion before publication');
-verify_case(contains_text($source['preview'], 'preview_length_insufficient'), 'Preview rejects unresolved truncation before images');
+verify_case(contains_text($source['preview'], 'cbia_editorial_review_required'), 'Preview blocks publication of unresolved truncation and preserves the draft');
 verify_case(contains_text($source['posts'], 'below_critical_minimum'), 'critically short response expansion reason');
 
 $base_settings = array('responses_max_output_tokens'=>6000);

@@ -241,23 +241,17 @@ if (!function_exists('cbia_pick_tags_from_content_allowed')) {
 
 		$hay = cbia_normalize_for_match($title . ' ' . wp_strip_all_tags((string)$content_html));
 		$matched = [];
-
+		$generic = array_merge(cbia_tag_stopwords(), array('general', 'blog', 'noticias', 'articulo', 'news', 'article'));
 		foreach ($allowed as $tag) {
 			$tn = cbia_normalize_for_match($tag);
-			if ($tn === '') continue;
-			// match simple por substring
-			if (mb_strpos($hay, $tn) !== false) {
-				$matched[] = $tag;
+			if ($tn === '' || isset($matched[$tn]) || in_array($tn, $generic, true)) continue;
+			if (preg_match('/(?<![\p{L}\p{N}])' . preg_quote($tn, '/') . '(?![\p{L}\p{N}])/u', $hay)) {
+				$matched[$tn] = $tag;
 			}
 			if (count($matched) >= $max) break;
 		}
 
-		// fallback si no matchea: primeras (pero mÃ¡ximo 7)
-		if (empty($matched)) {
-			$matched = array_slice($allowed, 0, $max);
-		}
-
-		return array_slice(array_values(array_unique($matched)), 0, $max);
+		return array_values($matched);
 	}
 }
 

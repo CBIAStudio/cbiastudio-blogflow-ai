@@ -10,6 +10,7 @@ final class CBIA_Image_Repair_Admin {
         $post_id = 0;
         $result = null;
         $repaired = false;
+        $optimization = null;
         if ( isset( $_POST['cbia_image_audit_nonce'] ) ) {
             check_admin_referer( 'cbia_image_audit', 'cbia_image_audit_nonce' );
             $post_id = isset( $_POST['cbia_image_post_id'] ) ? absint( $_POST['cbia_image_post_id'] ) : 0;
@@ -21,6 +22,10 @@ final class CBIA_Image_Repair_Admin {
             }
             if ( ! is_wp_error( $result ) ) {
                 $result = CBIA_Image_Repair::audit( $post_id );
+                $media_id = isset( $_POST['cbia_optimize_attachment'] ) ? absint( $_POST['cbia_optimize_attachment'] ) : 0;
+                if ( $media_id && ! is_wp_error( $result ) && in_array( $media_id, array_column( $result['local_media'], 'attachment_id' ), true ) ) {
+                    $optimization = CBIA_Image_Repair::optimize( $media_id, ! isset( $_POST['cbia_save_optimized_copy'] ) );
+                }
             }
         }
         $labels = array(
@@ -49,6 +54,39 @@ final class CBIA_Image_Repair_Admin {
             <?php if ( is_wp_error( $result ) ) : ?>
                 <p role="alert"><?php echo esc_html( $result->get_error_message() ); ?></p>
             <?php elseif ( is_array( $result ) ) : ?>
+                <?php if ( is_wp_error( $optimization ) ) : ?>
+                    <p role="alert"><?php echo esc_html( $optimization->get_error_message() ); ?></p>
+                <?php elseif ( is_array( $optimization ) ) : ?>
+                    <p role="status">
+                        <?php
+                        /* translators: %s: reduction in bytes. */
+                        echo esc_html( sprintf( __( 'Estimated reduction: %s.', 'cbiastudio-blogflow-ai' ), size_format( $optimization['saved_bytes'], 1 ) ) );
+                        if ( $optimization['optimized_id'] ) {
+                            /* translators: %d: new media attachment ID. */
+                            echo ' ' . esc_html( sprintf( __( 'Optimized copy: attachment %d.', 'cbiastudio-blogflow-ai' ), $optimization['optimized_id'] ) );
+                        }
+                        ?>
+                    </p>
+                <?php endif; ?>
+                <?php if ( ! empty( $result['local_media'] ) ) : ?>
+                    <h3><?php esc_html_e( 'Local image optimization', 'cbiastudio-blogflow-ai' ); ?></h3>
+                    <ul>
+                        <?php foreach ( $result['local_media'] as $media ) : ?>
+                            <li>
+                                <?php echo esc_html( sprintf( '#%d · %s · %d × %d · %s', $media['attachment_id'], $media['mime'], $media['width'], $media['height'], size_format( $media['bytes'], 1 ) ) ); ?>
+                                <?php if ( current_user_can( 'upload_files' ) && current_user_can( 'edit_post', $media['attachment_id'] ) ) : ?>
+                                    <form method="post">
+                                        <?php wp_nonce_field( 'cbia_image_audit', 'cbia_image_audit_nonce', false ); ?>
+                                        <input type="hidden" name="cbia_image_post_id" value="<?php echo esc_attr( $post_id ); ?>">
+                                        <input type="hidden" name="cbia_optimize_attachment" value="<?php echo esc_attr( $media['attachment_id'] ); ?>">
+                                        <button type="submit" class="button"><?php esc_html_e( 'Estimate savings', 'cbiastudio-blogflow-ai' ); ?></button>
+                                        <button type="submit" name="cbia_save_optimized_copy" value="1" class="button"><?php esc_html_e( 'Save optimized copy', 'cbiastudio-blogflow-ai' ); ?></button>
+                                    </form>
+                                <?php endif; ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
                 <?php if ( ! empty( $result['external_unverified'] ) ) : ?>
                     <p><?php esc_html_e( 'The audit did not check external image URLs.', 'cbiastudio-blogflow-ai' ); ?></p>
                 <?php endif; ?>

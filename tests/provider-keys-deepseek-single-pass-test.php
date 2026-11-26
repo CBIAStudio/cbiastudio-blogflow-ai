@@ -94,7 +94,7 @@ assert_case($local['cost_micro_usd'] === 0 && $local['cost_status'] === 'exact' 
 $timeout = cbia_costes_calculate_row(array('type' => 'image', 'status' => 'timeout', 'request_sent' => 1));
 assert_case($timeout['cost_micro_usd'] === null && $timeout['cost_status'] === 'unknown', 'sent timeout remains unknown');
 
-assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'openai', 'gpt-5-mini', '') === 4620, 'OpenAI budget remains 4620');
+assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'openai', 'gpt-5-mini', '') === 5544, 'OpenAI reasoning model reserves tokens for reasoning');
 assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'deepseek', 'deepseek-v4-flash', 'disabled') === 5200, 'DeepSeek medium no-FAQ budget is 5200');
 assert_case(cbia_estimate_output_tokens_for_length_target(1800, 2000, 'Spanish', false, false, 'deepseek', 'deepseek-flash', 'disabled') === 5200, 'canonical deepseek-flash keeps the 5200 medium budget');
 assert_case(cbia_estimate_output_tokens_for_length_target(950, 1100, 'Spanish', false, false, 'deepseek', 'deepseek-v4-flash', 'disabled') !== 5200, 'short length is not forced to 5200');

@@ -77,7 +77,7 @@ ok_case(source_has($posts, 'needs_manual_review_length'), 'extremely short artic
 ok_case(strpos(file_get_contents($posts), 'needs_manual_review_length') < strpos(file_get_contents($posts), '// 3) Procesar marcadores de imagen'), 'rejected article creates no images');
 ok_case(source_has($posts, "'context' => 'blog_text'"), 'Blog route');
 ok_case(source_has($blog, 'wp_schedule_single_event'), 'Cron route');
-ok_case(source_has($preview, 'preview_length_insufficient'), 'Preview route');
+ok_case(source_has($preview, 'cbia_editorial_review_required'), 'Preview route');
 ok_case(source_has($oldposts, 'cbia_openai_responses_call'), 'Oldposts route');
 ok_case(source_has($base, 'test_config'), 'Config test route');
 ok_case(is_file($root . '/includes/support/deepseek-v4.php'), 'DeepSeek intact');

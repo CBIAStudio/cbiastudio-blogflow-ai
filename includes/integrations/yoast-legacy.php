@@ -280,34 +280,11 @@ if (!function_exists('cbia_yoast_update_semaphore_scores')) {
 		$post_id = (int)$post_id;
 		if ($post_id <= 0) return array(false, null, null);
 
+		// Yoast computes its analysis in the editor. Reindexing refreshes the indexable only.
 		$linkdex = get_post_meta($post_id, '_yoast_wpseo_linkdex', true);
-		$readsc  = get_post_meta($post_id, '_yoast_wpseo_content_score', true);
-
-		if (!$force && $linkdex !== '' && $readsc !== '') {
-			return array(false, (int)$linkdex, (int)$readsc);
-		}
-
-		list($seo, $read) = cbia_yoast_compute_scores_heuristic($post_id);
-		if ($seo === null || $read === null) return array(false, null, null);
-
-		update_post_meta($post_id, '_yoast_wpseo_linkdex', (string)$seo);
-		update_post_meta($post_id, '_yoast_wpseo_content_score', (string)$read);
-
-		// Disparar guardado Yoast si existe
-		try {
-			if (class_exists('WPSEO_Meta') && method_exists('WPSEO_Meta', 'save_postdata')) {
-				WPSEO_Meta::save_postdata($post_id);
-			}
-		} catch (Throwable $e) {
-			cbia_yoast_log("WPSEO_Meta::save_postdata failed on {$post_id}: " . $e->getMessage());
-		}
-
-		// Forzar update + reindex best-effort
-		try { wp_update_post(array('ID' => $post_id)); } catch (Throwable $e2) {}
-		cbia_yoast_try_reindex_post($post_id);
-
-		clean_post_cache($post_id);
-		return array(true, $seo, $read);
+		$readsc = get_post_meta($post_id, '_yoast_wpseo_content_score', true);
+		if ($force) cbia_yoast_try_reindex_post($post_id);
+		return array(false, is_numeric($linkdex) ? (int)$linkdex : null, is_numeric($readsc) ? (int)$readsc : null);
 	}
 }
 
