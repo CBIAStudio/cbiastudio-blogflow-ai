@@ -24,7 +24,7 @@ final class CBIA_External_Article {
             'sources' => $ops::items( $ops::text( 700 ), 20 ),
         );
         return array(
-            'external-article-context' => $ops::tool( __( 'Read external article context', 'cbiastudio-blogflow-ai' ), __( 'Return editorial instructions and eligible taxonomies without an AI provider.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, array(), array(), array( self::class, 'context' ) ),
+            'external-article-context' => $ops::tool( __( 'Read external article context', 'cbiastudio-blogflow-ai' ), __( 'Return editorial instructions and eligible taxonomies without an AI provider.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, array( 'title' => $ops::text( 250 ) ), array(), array( self::class, 'context' ) ),
             'external-article-validate' => $ops::tool( __( 'Validate an external article', 'cbiastudio-blogflow-ai' ), __( 'Preview author-supplied HTML and its editorial checks without saving or using an AI provider.', 'cbiastudio-blogflow-ai' ), 'edit_posts', true, $article, array( 'title', 'content_html' ), array( self::class, 'preview' ) ),
             'external-article-save' => $ops::tool( __( 'Save an external article', 'cbiastudio-blogflow-ai' ), __( 'Create or update a WordPress article using supplied content and existing media.', 'cbiastudio-blogflow-ai' ), 'edit_posts', false, $article + array(
                 'post_status' => $ops::choice( array( 'draft', 'publish', 'future' ), 'draft' ),
@@ -36,8 +36,13 @@ final class CBIA_External_Article {
         );
     }
 
-    public static function context(): array {
+    public static function context( array $input = array() ): array {
         $settings = cbia_get_settings();
+        $title = isset( $input['title'] ) ? sanitize_text_field( $input['title'] ) : '';
+        $profile = (string)( $settings['blog_prompt_profile'] ?? 'seo_balanced' );
+        if ( $profile === 'auto_by_title' && $title !== '' ) {
+            $profile = cbia_detect_prompt_profile_from_title( $title );
+        }
         $lists = array();
         foreach ( array( 'category', 'post_tag' ) as $taxonomy ) {
             $terms = get_terms( array( 'taxonomy' => $taxonomy, 'number' => 100, 'hide_empty' => false ) );
@@ -45,7 +50,8 @@ final class CBIA_External_Article {
         }
         $context = array(
             'language' => (string)( $settings['post_language'] ?? '' ),
-            'prompt_profile' => (string)( $settings['blog_prompt_profile'] ?? '' ),
+            'prompt_profile' => $profile,
+            'content_instructions' => cbia_build_prompt_profile_block( $profile, $settings, (string)( $settings['post_language'] ?? '' ) ),
             'length' => cbia_get_length_policy( $settings['post_length_variant'] ?? 'medium', $settings ),
             'image_prompts' => array( 'featured' => cbia_get_image_prompt_template( 'featured' ), 'internal' => cbia_get_image_prompt_template( 'internal', 1 ) ),
             'categories' => $lists['category'],
@@ -53,7 +59,7 @@ final class CBIA_External_Article {
             'time_zone' => wp_timezone_string(),
         );
         if ( class_exists( 'CBIA_Editorial_Access' ) && class_exists( 'CBIA_Editorial_Memory' ) && CBIA_Editorial_Access::can( 'configure' ) ) {
-            $context['approved_editorial_memory'] = CBIA_Editorial_Memory::prompt_block( '', 1200 );
+            $context['approved_editorial_memory'] = CBIA_Editorial_Memory::prompt_block( $title, 1200 );
         }
         return $context;
     }

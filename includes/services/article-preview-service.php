@@ -433,7 +433,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             $this->emit($emit, 'word_count', array('count' => $this->word_count($final_html)));
             $this->emit($emit, 'cbia_content', array('html' => $display_html));
 
-            $quality = CBIA_Article_Quality::assess($final_html, $length_policy);
+            $quality = CBIA_Article_Quality::publish_report(cbia_sanitize_ai_post_content($final_html), $length_policy, (int)$featured_attach_id);
             if ($expansion_failed) {
                 $quality = CBIA_Article_Quality::note($quality, 'provider_repair_incomplete');
             }
@@ -627,7 +627,7 @@ if (!class_exists('CBIA_Article_Preview_Service')) {
             if (!in_array($post_status, array('publish', 'draft', 'future'), true)) {
                 $post_status = 'publish';
             }
-            $quality = CBIA_Article_Quality::assess($html, (array)($payload['length_policy'] ?? array()));
+            $quality = CBIA_Article_Quality::publish_report(cbia_sanitize_ai_post_content($html), (array)($payload['length_policy'] ?? array()), (int)$featured_attach_id);
             if ($html === (string)($payload['html'] ?? '') && isset($payload['quality']) && !$payload['quality']['valid']) {
                 foreach ((array)$payload['quality']['issues'] as $issue) {
                     $quality = CBIA_Article_Quality::note($quality, (string)$issue);

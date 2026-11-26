@@ -98,6 +98,31 @@ final class CBIA_Article_Quality {
         return '';
     }
 
+    public static function publish_report( string $html, array $policy, int $featured = 0, int $post_id = 0 ): array {
+        $report = self::assess( $html, $policy );
+        if ( class_exists( 'CBIA_Image_Repair' ) ) {
+            $post = new WP_Post( (object) array( 'ID' => $post_id, 'post_content' => $html, 'post_excerpt' => '' ) );
+            $media = CBIA_Image_Repair::validate_article( $post, $featured );
+            foreach ( $media['issues'] as $issue ) {
+                $report = self::note( $report, $issue );
+            }
+        }
+        return $report;
+    }
+
+    public static function retains_structure( string $previous, string $revised ): bool {
+        foreach ( array( 'table', 'ul', 'ol', 'strong', 'blockquote', 'figure' ) as $tag ) {
+            $pattern = '~<' . $tag . '\b~i';
+            if ( preg_match_all( $pattern, $previous ) > preg_match_all( $pattern, $revised ) ) {
+                return false;
+            }
+        }
+        $links = '~<a\b[^>]*\bhref=([\x27"])(.*?)\1~i';
+        preg_match_all( $links, $previous, $old );
+        preg_match_all( $links, $revised, $new );
+        return ! array_diff( $old[2], $new[2] );
+    }
+
     public static function note( array $report, string $issue ): array {
         $report['valid'] = false;
         $report['issues'][] = $issue;

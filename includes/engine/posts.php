@@ -416,7 +416,12 @@ if (!function_exists('cbia_expand_text_to_length_target')) {
 			}
 			$current = $candidate;
 		} else {
-			$current = cbia_fix_bracket_headings(cbia_strip_h1_to_h2(cbia_strip_document_wrappers((string)$expanded_html)));
+			$candidate = cbia_fix_bracket_headings(cbia_strip_h1_to_h2(cbia_strip_document_wrappers((string)$expanded_html)));
+			if (!CBIA_Article_Quality::retains_structure($current, $candidate)) {
+				$expansion_status = array('ok' => false, 'result' => 'structure_changed', 'type' => $type);
+				return $current;
+			}
+			$current = $candidate;
 		}
 		$expanded_words = cbia_count_visible_words($current);
 		$completion_status = sanitize_key((string)($expand_meta['completion_status'] ?? 'unknown'));
@@ -1213,7 +1218,7 @@ if (!function_exists('cbia_create_single_blog_post')) {
         $text_html = cbia_cleanup_post_html($text_html);
 
 		// Crear post en WP
-		$quality = CBIA_Article_Quality::assess($text_html, $length_policy);
+		$quality = CBIA_Article_Quality::publish_report(cbia_sanitize_ai_post_content($text_html), $length_policy, (int)$featured_attach_id);
 		if (!$no_images && !$featured_attach_id) {
 			$quality = CBIA_Article_Quality::note($quality, 'required_featured_image_missing');
 		}

@@ -24,6 +24,7 @@ quality_check( CBIA_Article_Quality::assess( $block )['valid'], 'Preserve comple
 quality_check( CBIA_Article_Quality::assess( '<p>Complete.</p>[IMAGE: Example.]', array(), false )['valid'], 'Permit image preparation markers in intermediate content.' );
 quality_check( ! CBIA_Article_Quality::assess( '<p>Complete.</p>[IMAGE_PENDING: Example.]' )['valid'], 'Block pending markers at publication.' );
 quality_check( CBIA_Article_Quality::continuation_prefix( $article . '<p>Unfinished tail and' ) === $article, 'Continuation preserves all complete sections and excludes only the partial tail.' );
+quality_check( ! CBIA_Article_Quality::retains_structure( $article, '<p>Replacement paragraph.</p>' ), 'Discard a corrective response that removes structured content.' );
 
 $html = '<p>Article remains intact.</p><!-- CBIA_SEO {"seo_title":"Independent title","focus_keyphrase":"search intent","meta_description":"A complete summary for the reader.","excerpt":"A summary."} -->';
 $seo = cbia_extract_editorial_seo( $html );
@@ -33,4 +34,4 @@ $description = cbia_generate_meta_description( 'How to grow basil', '<p>A generi
 quality_check( $description === 'Basil needs warm weather and a sunny location for continuous harvesting.', 'Use a complete description sentence without truncation.' );
 quality_check( cbia_generate_focus_keyphrase( 'How to grow basil', '<p>Grow basil in a sunny spot. Grow basil in containers.</p>' ) === 'grow basil', 'Prefer the specific focus over introductory title words.' );
 
-echo "editorial-quality: 14/14 OK\n";
+echo "editorial-quality: 15/15 OK\n";

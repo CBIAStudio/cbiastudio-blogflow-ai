@@ -328,7 +328,7 @@ final class CBIA_Connectivity_Operations {
             return CBIA_Connectivity::error( 'invalid_parameters', 400 );
         }
         if ( isset( $data['post_content'] ) || isset( $data['post_status'] ) ) {
-            $quality = CBIA_Article_Quality::assess( $data['post_content'] ?? $post->post_content );
+            $quality = CBIA_Article_Quality::publish_report( $data['post_content'] ?? $post->post_content, array(), 0, $post->ID );
             $status = $data['post_status'] ?? $post->post_status;
             if ( ! $quality['valid'] && in_array( $status, array( 'publish', 'future' ), true ) ) {
                 return CBIA_Connectivity::error( 'article_review_required', 409 );

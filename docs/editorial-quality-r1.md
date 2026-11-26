@@ -12,7 +12,7 @@ Opt in to a transport and grant each tool to the WordPress user in **AI Connecti
 
 | Operation | Input |
 | --- | --- |
-| `external-article-context` | No parameters. Returns editorial language, profile, length targets, image instructions, categories, tags and timezone. Approved Editorial memory requires the applicable Pro permissions. |
+| `external-article-context` | Optional title. Returns editorial language, resolved content instructions, profile, length targets, image instructions, categories, tags and timezone. Approved Editorial memory requires the applicable Pro permissions. |
 | `external-article-validate` | Required `title` and `content_html`. Optional `post_id`, `featured_attach_id`, `excerpt`, `seo_title`, `focus_keyphrase`, `meta_description`, `category_ids`, `primary_category_id`, `tag_ids` and `sources`. Returns sanitized HTML, diagnostics and the current revision for edits. |
 | `external-article-save` | Same content fields. Requires `confirmed: true` and an `idempotency_key`. Optional `post_status` defaults to `draft`. For updates send `post_id` and `expected_revision`. For scheduling send `future` and a local `post_date_local` in `YYYY-MM-DDTHH:MM`. A supplied `slug` applies only when creating the article. |
 
