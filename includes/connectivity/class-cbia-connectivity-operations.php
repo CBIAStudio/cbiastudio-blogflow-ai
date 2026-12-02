@@ -233,9 +233,9 @@ final class CBIA_Connectivity_Operations {
                     'meta_description' => cbia_generate_meta_description( $post->post_title, $post->post_content ),
                 );
             }, $read_post ),
-            'seo-reindex' => self::tool( __( 'Reindex post in Yoast', 'cbiastudio-blogflow-ai' ), __( 'Refresh Yoast’s index for one post.', 'cbiastudio-blogflow-ai' ), $admin, false, $post, array( 'post_id' ), static fn( $p ) => array(
+            'seo-reindex' => self::tool( __( 'Reindex post in Yoast', 'cbiastudio-blogflow-ai' ), __( 'Refresh Yoast’s index for one post and report whether Yoast’s SEO and readability analysis is pending in the editor.', 'cbiastudio-blogflow-ai' ), $admin, false, $post, array( 'post_id' ), static fn( $p ) => array(
                 'reindexed' => (bool) cbia_container()->get( 'yoast_service' )->reindex_post( $p['post_id'] ),
-            ), $edit_post ),
+            ) + ( function_exists( 'cbia_yoast_analysis_summary' ) ? array( 'yoast' => cbia_yoast_analysis_summary( $p['post_id'] ) ) : array() ), $edit_post ),
             'provider-status' => self::tool( __( 'Read provider status', 'cbiastudio-blogflow-ai' ), __( 'Read configuration status and model IDs for one provider.', 'cbiastudio-blogflow-ai' ), $admin, true, $provider, array( 'provider' ), array( self::class, 'provider_status' ) ),
             'provider-models' => self::tool( __( 'List provider models', 'cbiastudio-blogflow-ai' ), __( 'Read up to 100 model IDs per capability from the local catalog.', 'cbiastudio-blogflow-ai' ), $admin, true, $provider, array( 'provider' ), static fn( $p ) => array(
                 'text' => array_slice( array_values( cbia_providers_get_text_model_list( $p['provider'] ) ), 0, 100 ),

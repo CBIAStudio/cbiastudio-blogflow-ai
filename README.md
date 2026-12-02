@@ -1,4 +1,9 @@
-# CBIAStudio BlogFlow with AI (WordPress) v3.2.0
+# CBIAStudio BlogFlow with AI (WordPress) v3.2.1
+
+## What's New in 3.2.1
+
+- Reports "Yoast analysis pending" or "outdated" for posts created or edited outside the editor and links to the post editor, where Yoast calculates and saves the SEO and readability scores. BlogFlow never writes estimated scores.
+- The Yoast maintenance tool reviews specific post IDs without requiring or adding the CBIA mark. AI Connectivity responses include the Yoast analysis state.
 
 ## What's New in 3.2.0
 

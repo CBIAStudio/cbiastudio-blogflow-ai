@@ -1766,30 +1766,15 @@ if (!function_exists('cbia_oldposts_run_batch_v3')) {
                         cbia_oldposts_log_message(sprintf(__("[SKIP] Yoast unchanged on post %d.", 'cbiastudio-blogflow-ai'), $pid));
                     }
                 }
-                if (function_exists('cbia_yoast_update_semaphore_scores')) {
-                    list($did_scores, $seo_score, $read_score) = cbia_yoast_update_semaphore_scores($pid, true);
-                    if ($seo_score !== null && $read_score !== null) {
-                        $yoast_scores_done = true;
-                        $did_any = true;
-                        $did_skip_all = false;
-                        /* translators: 1: post ID, 2: SEO score, 3: readability score, 4: optional suffix when existing scores are reused. */
-                        cbia_oldposts_log_message(sprintf(__('[OK] Yoast traffic lights updated post %1$d | SEO=%2$d | READ=%3$d%4$s', 'cbiastudio-blogflow-ai'), $pid, (int)$seo_score, (int)$read_score, ($did_scores ? "" : " | using existing scores")));
-                    }
+                // Yoast's SEO/readability scores are only read here; Yoast writes them when the post is saved in the editor.
+                if (function_exists('cbia_yoast_analysis_state')) {
+                    $yoast_scores_done = true;
+                    cbia_oldposts_log_message(cbia_yoast_analysis_log_message($pid, cbia_yoast_analysis_state($pid)));
                 }
             }
 
             // 8) YOAST REINDEX best effort
             if (!empty($opts['do_yoast_reindex'])) {
-                if (!$yoast_scores_done && function_exists('cbia_yoast_update_semaphore_scores')) {
-                    list($did_scores, $seo_score, $read_score) = cbia_yoast_update_semaphore_scores($pid, true);
-                    if ($seo_score !== null && $read_score !== null) {
-                        $yoast_scores_done = true;
-                        $did_any = true;
-                        $did_skip_all = false;
-                        /* translators: 1: post ID, 2: SEO score, 3: readability score, 4: optional suffix when existing scores are reused. */
-                        cbia_oldposts_log_message(sprintf(__('[OK] Yoast traffic lights updated post %1$d | SEO=%2$d | READ=%3$d%4$s', 'cbiastudio-blogflow-ai'), $pid, (int)$seo_score, (int)$read_score, ($did_scores ? "" : " | using existing scores")));
-                    }
-                }
                 if (function_exists('cbia_yoast_try_reindex_post')) {
                     $r = cbia_yoast_try_reindex_post($pid);
                     if ($r) {
@@ -1804,6 +1789,10 @@ if (!function_exists('cbia_oldposts_run_batch_v3')) {
                 } else {
                     /* translators: %d is the post ID. */
                     cbia_oldposts_log_message(sprintf(__("[SKIP] Yoast reindex skipped post %d | reason=function_not_available", 'cbiastudio-blogflow-ai'), $pid));
+                }
+                if (!$yoast_scores_done && function_exists('cbia_yoast_analysis_state')) {
+                    $yoast_scores_done = true;
+                    cbia_oldposts_log_message(cbia_yoast_analysis_log_message($pid, cbia_yoast_analysis_state($pid)));
                 }
             }
 

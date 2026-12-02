@@ -6,14 +6,14 @@ if (!defined('ABSPATH')) { exit; }
 
 if (!current_user_can('manage_options')) return;
 
-$batch = 50; $offset = 0; $force = false; $only_cbia = true;
+$batch = 50; $offset = 0; $force = false; $only_cbia = true; $report = null; $post_ids = '';
 
 $service = isset($cbia_yoast_service) ? $cbia_yoast_service : null;
 
 if ($service && method_exists($service, 'handle_post')) {
-    list($batch, $offset, $force, $only_cbia) = $service->handle_post($batch, $offset, $force, $only_cbia);
+    list($batch, $offset, $force, $only_cbia, $report, $post_ids) = array_pad((array)$service->handle_post($batch, $offset, $force, $only_cbia), 6, null);
 } elseif (function_exists('cbia_yoast_handle_post')) {
-    list($batch, $offset, $force, $only_cbia) = cbia_yoast_handle_post($batch, $offset, $force, $only_cbia);
+    list($batch, $offset, $force, $only_cbia, $report, $post_ids) = array_pad((array)cbia_yoast_handle_post($batch, $offset, $force, $only_cbia), 6, null);
 }
 
 $log = $service && method_exists($service, 'get_log')
@@ -48,10 +48,11 @@ if (!$yoast_active) {
 </p>
 
 <p>
-<strong>Traffic light</strong> here means filling:
-<code>_yoast_wpseo_linkdex</code> (SEO) and <code>_yoast_wpseo_content_score</code> (Readability),
-so it no longer appears gray in the list.
+<strong>Yoast analysis</strong>: Yoast calculates <code>_yoast_wpseo_linkdex</code> (SEO) and <code>_yoast_wpseo_content_score</code> (Readability)
+in the post editor and saves them with the post. BlogFlow never writes estimates: posts created or edited outside the editor
+stay pending or outdated until they are opened and saved in the editor.
 </p>
+<?php if (function_exists('cbia_yoast_render_batch_report')) { echo wp_kses_post(cbia_yoast_render_batch_report($report)); } ?>
 
 <form method="post" action="">
 <?php wp_nonce_field('cbia_yoast_nonce_action', 'cbia_yoast_nonce'); ?>
@@ -72,7 +73,7 @@ so it no longer appears gray in the list.
 <td>
 <label style="display:inline-block;margin-right:18px;">
 <input type="checkbox" name="cbia_yoast_force" value="1" <?php checked($force); ?> />
-Force (rewrite metas/scores even if they already exist)
+Force (rewrite generated metas even if they already exist; Yoast scores are never written)
 </label>
 <label style="display:inline-block;margin-right:18px;">
 <input type="checkbox" name="cbia_yoast_include_unmarked" value="1" <?php checked(!$only_cbia); ?> />
@@ -80,12 +81,17 @@ Include non-CBIA posts (without <code>_cbia_created</code>)
 </label>
 </td>
 </tr>
+<tr>
+<th>Specific post IDs</th>
+<td><input type="text" name="cbia_yoast_post_ids" value="<?php echo esc_attr((string)$post_ids); ?>" placeholder="2083, 2302" class="regular-text" />
+<p class="description">Optional. Reviews only these posts (up to 50), even without <code>_cbia_created</code>, and does not mark them.</p></td>
+</tr>
 </table>
 
 <p>
 <button type="submit" class="button button-secondary" name="cbia_yoast_action" value="metas">Recalculate metas only</button>
-<button type="submit" class="button button-secondary" name="cbia_yoast_action" value="semaphore" style="margin-left:8px;">Update traffic light only</button>
-<button type="submit" class="button button-primary" name="cbia_yoast_action" value="both" style="margin-left:8px;">Metas + traffic light</button>
+<button type="submit" class="button button-secondary" name="cbia_yoast_action" value="semaphore" style="margin-left:8px;">Reindex and check Yoast analysis</button>
+<button type="submit" class="button button-primary" name="cbia_yoast_action" value="both" style="margin-left:8px;">Metas + Yoast analysis check</button>
 <button type="submit" class="button" name="cbia_yoast_action" value="clear_log" style="margin-left:8px;">Clear log</button>
 </p>
 

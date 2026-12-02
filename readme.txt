@@ -2,7 +2,7 @@
 Contributors: webgoh
 Requires at least: 6.9.2
 Tested up to: 7.2
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 Requires PHP: 8.2
 Network: true
 License: GPLv2 or later
@@ -147,6 +147,12 @@ When an authorized administrator runs the source checker through AI Connectivity
 * Privacy: https://www.anthropic.com/legal/privacy
 
 == Changelog ==
+
+= 3.2.1 =
+* Shows "Yoast analysis pending" or "outdated" for posts created or edited outside the editor, for example through MCP or the REST API, with a link to the post editor. Yoast calculates SEO and readability when the post is saved in the editor; BlogFlow never writes estimated scores.
+* The Yoast maintenance tool can review specific post IDs without requiring or adding the BlogFlow mark, and its result explains what was checked.
+* External article saves and Yoast reindexing through AI Connectivity report the Yoast analysis state.
+* Update older posts no longer reports Yoast traffic lights as updated when it only reads existing scores.
 
 = 3.2.0 =
 * Preserves complete HTML when an article exceeds its preferred length and retains material needing editorial review as a draft.

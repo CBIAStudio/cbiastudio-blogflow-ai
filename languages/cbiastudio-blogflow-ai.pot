@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: CBIAStudio BlogFlow with AI 3.2.0\n"
+"Project-Id-Version: CBIAStudio BlogFlow with AI 3.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/CBIAStudio/cbiastudio-blogflow-ai/"
 "issues\n"
-"POT-Creation-Date: 2026-11-26 15:36+0100\n"
+"POT-Creation-Date: 2026-12-02 12:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -217,7 +217,7 @@ msgstr ""
 #: includes/admin/editorial-upsell-admin.php:36
 #: includes/admin/editorial-upsell-admin.php:52
 #: includes/admin/oldposts-admin.php:38 includes/admin/oldposts-admin.php:54
-#: includes/admin/views/config.php:527 includes/admin/views/usage.php:281
+#: includes/admin/views/config.php:529 includes/admin/views/usage.php:281
 #: includes/core/hooks.php:3490
 msgid "Upgrade to Pro"
 msgstr ""
@@ -344,7 +344,7 @@ msgid ""
 "generated."
 msgstr ""
 
-#: includes/admin/views/blog.php:199 includes/engine/oldposts.php:2136
+#: includes/admin/views/blog.php:199 includes/engine/oldposts.php:2125
 #: includes/services/oldposts-service.php:318
 msgid "Stop enabled."
 msgstr ""
@@ -358,7 +358,7 @@ msgid "Checkpoint cleared and schedule reset."
 msgstr ""
 
 #: includes/admin/views/blog.php:205 includes/admin/views/costs.php:204
-#: includes/engine/oldposts.php:2142 includes/integrations/yoast-legacy.php:496
+#: includes/engine/oldposts.php:2131 includes/integrations/yoast-legacy.php:731
 #: includes/services/oldposts-service.php:324
 msgid "Log cleared."
 msgstr ""
@@ -619,7 +619,7 @@ msgstr ""
 msgid "Save prompt settings"
 msgstr ""
 
-#: includes/admin/views/blog.php:442 includes/admin/views/config.php:471
+#: includes/admin/views/blog.php:442 includes/admin/views/config.php:473
 msgid "Close"
 msgstr ""
 
@@ -982,634 +982,655 @@ msgid ""
 "are being used."
 msgstr ""
 
-#: includes/admin/views/config.php:118
+#: includes/admin/views/config.php:120
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/admin/views/config.php:121
+#: includes/admin/views/config.php:123
 msgid "API keys saved successfully."
 msgstr ""
 
-#: includes/admin/views/config.php:136 includes/admin/views/config.php:137
+#: includes/admin/views/config.php:138 includes/admin/views/config.php:139
 msgid "Text and images"
 msgstr ""
 
-#: includes/admin/views/config.php:138 includes/admin/views/config.php:139
-#: includes/admin/views/config.php:173 includes/admin/views/usage.php:193
+#: includes/admin/views/config.php:140 includes/admin/views/config.php:141
+#: includes/admin/views/config.php:175 includes/admin/views/usage.php:193
 #: includes/admin/views/usage.php:315 includes/admin/views/usage.php:359
 #: includes/admin/views/usage.php:366 includes/core/hooks.php:613
 #: includes/core/hooks.php:1031 includes/core/hooks.php:2039
 msgid "Text"
 msgstr ""
 
-#: includes/admin/views/config.php:142 includes/core/hooks.php:3960
+#: includes/admin/views/config.php:144 includes/core/hooks.php:3960
 msgid "Not configured"
 msgstr ""
 
-#: includes/admin/views/config.php:143 includes/core/hooks.php:3961
+#: includes/admin/views/config.php:145 includes/core/hooks.php:3961
 msgid "Connection not checked"
 msgstr ""
 
-#: includes/admin/views/config.php:144 includes/core/hooks.php:3962
+#: includes/admin/views/config.php:146 includes/core/hooks.php:3962
 msgid "Connection verified"
 msgstr ""
 
-#: includes/admin/views/config.php:145 includes/core/hooks.php:3963
+#: includes/admin/views/config.php:147 includes/core/hooks.php:3963
 msgid "Key rejected"
 msgstr ""
 
-#: includes/admin/views/config.php:146 includes/core/hooks.php:3964
+#: includes/admin/views/config.php:148 includes/core/hooks.php:3964
 msgid "Provider URL must be corrected"
 msgstr ""
 
-#: includes/admin/views/config.php:148
+#: includes/admin/views/config.php:150
 msgid "The connection request could not be completed."
 msgstr ""
 
-#: includes/admin/views/config.php:149
+#: includes/admin/views/config.php:151
 msgid "AI connections"
 msgstr ""
 
-#: includes/admin/views/config.php:150
+#: includes/admin/views/config.php:152
 msgid ""
 "Connect the API keys for the providers CBIA will use to generate text and "
 "images."
 msgstr ""
 
-#: includes/admin/views/config.php:163
+#: includes/admin/views/config.php:165
 msgid "In use for text and images"
 msgstr ""
 
-#: includes/admin/views/config.php:164
+#: includes/admin/views/config.php:166
 msgid "In use for text"
 msgstr ""
 
-#: includes/admin/views/config.php:165
+#: includes/admin/views/config.php:167
 msgid "In use for images"
 msgstr ""
 
-#: includes/admin/views/config.php:168 includes/core/hooks.php:3984
+#: includes/admin/views/config.php:170 includes/core/hooks.php:3984
 msgid "Enter a new key to replace the current one"
 msgstr ""
 
-#: includes/admin/views/config.php:168 includes/core/hooks.php:3984
+#: includes/admin/views/config.php:170 includes/core/hooks.php:3984
 #, php-format
 msgid "Enter your %s API key"
 msgstr ""
 
-#: includes/admin/views/config.php:169
+#: includes/admin/views/config.php:171
 #, php-format
 msgid ""
 "Do you want to disconnect %s? The saved key will be deleted, but all other "
 "settings will be preserved."
 msgstr ""
 
-#: includes/admin/views/config.php:178 includes/core/hooks.php:3981
+#: includes/admin/views/config.php:180 includes/core/hooks.php:3981
 msgid "Update key"
 msgstr ""
 
-#: includes/admin/views/config.php:178 includes/admin/views/config.php:184
+#: includes/admin/views/config.php:180 includes/admin/views/config.php:186
 #: includes/core/hooks.php:3981
 msgid "Connect"
 msgstr ""
 
-#: includes/admin/views/config.php:179
+#: includes/admin/views/config.php:181
 msgid "Details"
 msgstr ""
 
-#: includes/admin/views/config.php:182
+#: includes/admin/views/config.php:184
 #, php-format
 msgid "%s API key"
 msgstr ""
 
-#: includes/admin/views/config.php:184
+#: includes/admin/views/config.php:186
 msgid "Save new key"
 msgstr ""
 
-#: includes/admin/views/config.php:186 includes/core/hooks.php:3636
+#: includes/admin/views/config.php:188 includes/core/hooks.php:3636
 msgid "Test connection"
 msgstr ""
 
-#: includes/admin/views/config.php:187
+#: includes/admin/views/config.php:189
 msgid "Get API key"
 msgstr ""
 
-#: includes/admin/views/config.php:188 includes/core/hooks.php:3982
+#: includes/admin/views/config.php:190 includes/core/hooks.php:3982
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/views/config.php:190 includes/core/hooks.php:4616
+#: includes/admin/views/config.php:192 includes/core/hooks.php:4616
 msgid "Technical details"
 msgstr ""
 
-#: includes/admin/views/config.php:192 includes/core/hooks.php:3977
+#: includes/admin/views/config.php:194 includes/core/hooks.php:3977
 #, php-format
 msgid "Last successful check: %s"
 msgstr ""
 
-#: includes/admin/views/config.php:194 includes/core/hooks.php:3980
+#: includes/admin/views/config.php:196 includes/core/hooks.php:3980
 #, php-format
 msgid "Models returned by the provider: %d"
 msgstr ""
 
-#: includes/admin/views/config.php:207
+#: includes/admin/views/config.php:209
 msgid "Provider and model"
 msgstr ""
 
-#: includes/admin/views/config.php:208
+#: includes/admin/views/config.php:210
 msgid "Configure the AI engines used for text and images."
 msgstr ""
 
-#: includes/admin/views/config.php:219 includes/admin/views/config.php:227
-#: includes/admin/views/config.php:246 includes/admin/views/config.php:260
-#: includes/admin/views/config.php:283 includes/admin/views/config.php:297
+#: includes/admin/views/config.php:221 includes/admin/views/config.php:229
+#: includes/admin/views/config.php:248 includes/admin/views/config.php:262
+#: includes/admin/views/config.php:285 includes/admin/views/config.php:299
 msgid "connected"
 msgstr ""
 
-#: includes/admin/views/config.php:219 includes/admin/views/config.php:227
-#: includes/admin/views/config.php:246 includes/admin/views/config.php:260
-#: includes/admin/views/config.php:283 includes/admin/views/config.php:297
+#: includes/admin/views/config.php:221 includes/admin/views/config.php:229
+#: includes/admin/views/config.php:248 includes/admin/views/config.php:262
+#: includes/admin/views/config.php:285 includes/admin/views/config.php:299
 msgid "not configured"
 msgstr ""
 
-#: includes/admin/views/config.php:236
+#: includes/admin/views/config.php:238
 msgid "Provider (text)"
 msgstr ""
 
-#: includes/admin/views/config.php:273
+#: includes/admin/views/config.php:275
 msgid "Provider (image)"
 msgstr ""
 
-#: includes/admin/views/config.php:311 includes/admin/views/config.php:324
+#: includes/admin/views/config.php:313 includes/admin/views/config.php:326
 msgid "Recommended"
 msgstr ""
 
-#: includes/admin/views/config.php:312
+#: includes/admin/views/config.php:314
 msgid "Current"
 msgstr ""
 
-#: includes/admin/views/config.php:313
+#: includes/admin/views/config.php:315
 msgid "Economic"
 msgstr ""
 
-#: includes/admin/views/config.php:314
+#: includes/admin/views/config.php:316
 msgid "Maximum quality"
 msgstr ""
 
-#: includes/admin/views/config.php:315
+#: includes/admin/views/config.php:317
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/views/config.php:316
+#: includes/admin/views/config.php:318
 msgid "Compatibility"
 msgstr ""
 
-#: includes/admin/views/config.php:327 includes/domain/costs.php:423
+#: includes/admin/views/config.php:329 includes/domain/costs.php:423
 #, php-format
 msgid "retires %s"
 msgstr ""
 
-#: includes/admin/views/config.php:346
+#: includes/admin/views/config.php:348
 #, php-format
 msgid ""
 "The saved model %1$s has been retired by the provider. %2$s will be used "
 "until you select and save another model."
 msgstr ""
 
-#: includes/admin/views/config.php:356
+#: includes/admin/views/config.php:358
 msgid "Model (text)"
 msgstr ""
 
-#: includes/admin/views/config.php:372
+#: includes/admin/views/config.php:374
 msgid "Model (image)"
 msgstr ""
 
-#: includes/admin/views/config.php:375 includes/admin/views/oldposts.php:442
+#: includes/admin/views/config.php:377 includes/admin/views/oldposts.php:442
 #: includes/admin/views/oldposts.php:595 includes/admin/views/oldposts.php:598
 msgid "Not available"
 msgstr ""
 
-#: includes/admin/views/config.php:389 includes/admin/views/usage.php:170
+#: includes/admin/views/config.php:391 includes/admin/views/usage.php:170
 #: includes/admin/views/usage.php:320
 msgid "Automatic"
 msgstr ""
 
-#: includes/admin/views/config.php:389 includes/admin/views/usage.php:171
+#: includes/admin/views/config.php:391 includes/admin/views/usage.php:171
 #: includes/admin/views/usage.php:320
 msgid "Low"
 msgstr ""
 
-#: includes/admin/views/config.php:389 includes/admin/views/usage.php:172
+#: includes/admin/views/config.php:391 includes/admin/views/usage.php:172
 #: includes/admin/views/usage.php:320 includes/core/hooks.php:3476
 msgid "Medium"
 msgstr ""
 
-#: includes/admin/views/config.php:389 includes/admin/views/config.php:413
+#: includes/admin/views/config.php:391 includes/admin/views/config.php:415
 #: includes/admin/views/usage.php:173 includes/admin/views/usage.php:320
 msgid "High"
 msgstr ""
 
-#: includes/admin/views/config.php:390 includes/support/image-pricing.php:29
+#: includes/admin/views/config.php:392 includes/support/image-pricing.php:29
 msgid "Use default quality"
 msgstr ""
 
-#: includes/admin/views/config.php:392
+#: includes/admin/views/config.php:394
 msgid "Default image quality"
 msgstr ""
 
-#: includes/admin/views/config.php:392
+#: includes/admin/views/config.php:394
 msgid "This quality is used by default for images without a specific setting."
 msgstr ""
 
-#: includes/admin/views/config.php:393
+#: includes/admin/views/config.php:395
 msgid "Featured image quality"
 msgstr ""
 
-#: includes/admin/views/config.php:393
+#: includes/admin/views/config.php:395
 msgid "Allows a different quality for the article featured image."
 msgstr ""
 
-#: includes/admin/views/config.php:394
+#: includes/admin/views/config.php:396
 msgid "Content image quality"
 msgstr ""
 
-#: includes/admin/views/config.php:394
+#: includes/admin/views/config.php:396
 msgid "Applied to images inserted inside the article content."
 msgstr ""
 
-#: includes/admin/views/config.php:402 includes/admin/views/usage.php:145
+#: includes/admin/views/config.php:404 includes/admin/views/usage.php:145
 msgid "Reasoning mode"
 msgstr ""
 
-#: includes/admin/views/config.php:404
+#: includes/admin/views/config.php:406
 msgid "Disabled — recommended for articles"
 msgstr ""
 
-#: includes/admin/views/config.php:405
+#: includes/admin/views/config.php:407
 msgid "Enabled — advanced reasoning"
 msgstr ""
 
-#: includes/admin/views/config.php:406
+#: includes/admin/views/config.php:408
 msgid ""
 "When enabled, reasoning tokens consume part of the output-token budget and "
 "can leave less room for visible article text."
 msgstr ""
 
-#: includes/admin/views/config.php:408
+#: includes/admin/views/config.php:410
 msgid ""
 "Thinking is enabled for a medium or long article with a low output-token "
 "limit. Increase the limit or disable thinking to reduce truncation and "
 "expansion."
 msgstr ""
 
-#: includes/admin/views/config.php:411 includes/admin/views/usage.php:146
+#: includes/admin/views/config.php:413 includes/admin/views/usage.php:146
 msgid "Reasoning effort"
 msgstr ""
 
-#: includes/admin/views/config.php:414
+#: includes/admin/views/config.php:416
 msgid "Maximum"
 msgstr ""
 
-#: includes/admin/views/config.php:417
+#: includes/admin/views/config.php:419
 msgid "Indicative pricing"
 msgstr ""
 
-#: includes/admin/views/config.php:418
+#: includes/admin/views/config.php:420
 msgid ""
 "Flash: cache hit $0.0028, cache miss $0.14, output $0.28 per 1M tokens. Pro: "
 "cache hit $0.003625, cache miss $0.435, output $0.87 per 1M tokens. Verified "
 "July 14, 2026."
 msgstr ""
 
-#: includes/admin/views/config.php:421
+#: includes/admin/views/config.php:423
 msgid ""
 "You can use different providers for text and image generation. DeepSeek is "
 "available only for text."
 msgstr ""
 
-#: includes/admin/views/config.php:427
+#: includes/admin/views/config.php:429
 msgid "Preferences"
 msgstr ""
 
-#: includes/admin/views/config.php:430
+#: includes/admin/views/config.php:432
 msgid "Temperature"
 msgstr ""
 
-#: includes/admin/views/config.php:432
+#: includes/admin/views/config.php:434
 msgid "Recommended range: 0.0 to 1.0 (max 2.0)."
 msgstr ""
 
-#: includes/admin/views/config.php:435
+#: includes/admin/views/config.php:437
 msgid "Max output tokens"
 msgstr ""
 
-#: includes/admin/views/config.php:437
+#: includes/admin/views/config.php:439
 msgid ""
 "Increase this value if the generated text is cut off. Recommended: 6000-8000."
 msgstr ""
 
-#: includes/admin/views/config.php:440
+#: includes/admin/views/config.php:442
 msgid "Post length"
 msgstr ""
 
-#: includes/admin/views/config.php:442
+#: includes/admin/views/config.php:444
 msgid "Short (~1000 words)"
 msgstr ""
 
-#: includes/admin/views/config.php:443
+#: includes/admin/views/config.php:445
 msgid "Medium (~1800-2000 words)"
 msgstr ""
 
-#: includes/admin/views/config.php:444
+#: includes/admin/views/config.php:446
 msgid "Long (~2000-2200 words)"
 msgstr ""
 
-#: includes/admin/views/config.php:456
+#: includes/admin/views/config.php:458
 msgid "Featured image prompt"
 msgstr ""
 
-#: includes/admin/views/config.php:457
+#: includes/admin/views/config.php:459
 msgid ""
 "The base prompt is already optimized. It is automatically combined with "
 "[IMAGE: ...] and the post title. You only need to edit it if you want to "
 "change the style."
 msgstr ""
 
-#: includes/admin/views/config.php:458
+#: includes/admin/views/config.php:460
 msgid "Available placeholders: {title}, {desc}, {format}."
 msgstr ""
 
-#: includes/admin/views/config.php:462
+#: includes/admin/views/config.php:464
 msgid "Edit featured prompt"
 msgstr ""
 
-#: includes/admin/views/config.php:464
+#: includes/admin/views/config.php:466
 msgid "The post title is inserted automatically into {title}."
 msgstr ""
 
-#: includes/admin/views/config.php:470
+#: includes/admin/views/config.php:472
 msgid "Edit prompt"
 msgstr ""
 
-#: includes/admin/views/config.php:475
+#: includes/admin/views/config.php:477
 msgid "Save base prompt"
 msgstr ""
 
-#: includes/admin/views/config.php:484 includes/admin/views/usage.php:168
+#: includes/admin/views/config.php:486 includes/admin/views/usage.php:168
 #: includes/admin/views/usage.php:320 includes/admin/views/usage.php:360
 msgid "Image quality"
 msgstr ""
 
-#: includes/admin/views/config.php:495
+#: includes/admin/views/config.php:497
 msgid "Internal images (Pro)"
 msgstr ""
 
-#: includes/admin/views/config.php:497 includes/admin/views/config.php:514
+#: includes/admin/views/config.php:499 includes/admin/views/config.php:516
 msgid "0 internal images (featured only)"
 msgstr ""
 
-#: includes/admin/views/config.php:498
+#: includes/admin/views/config.php:500
 msgid "1 internal image"
 msgstr ""
 
-#: includes/admin/views/config.php:499
+#: includes/admin/views/config.php:501
 msgid "2 internal images"
 msgstr ""
 
-#: includes/admin/views/config.php:500
+#: includes/admin/views/config.php:502
 msgid "3 internal images"
 msgstr ""
 
-#: includes/admin/views/config.php:511
+#: includes/admin/views/config.php:513
 msgid ""
 "The featured image is always generated. This selector controls only internal "
 "images."
 msgstr ""
 
-#: includes/admin/views/config.php:518
+#: includes/admin/views/config.php:520
 msgid "Estimated image output cost:"
 msgstr ""
 
-#: includes/admin/views/config.php:520
+#: includes/admin/views/config.php:522
 msgid ""
 "Indicative estimate based on OpenAI output prices verified on July 10, 2026. "
 "Actual cost may also include prompt tokens and, for edits, input images. "
 "OpenAI may change its prices."
 msgstr ""
 
-#: includes/admin/views/config.php:524
+#: includes/admin/views/config.php:526
 msgid "Pro feature:"
 msgstr ""
 
-#: includes/admin/views/config.php:524
+#: includes/admin/views/config.php:526
 msgid "internal images are available in Pro only."
 msgstr ""
 
-#: includes/admin/views/config.php:525
+#: includes/admin/views/config.php:527
 msgid ""
 "This module generates and styles internal article images (up to 3 slots) "
 "with independent prompts and formats."
 msgstr ""
 
-#: includes/admin/views/config.php:542
+#: includes/admin/views/config.php:544
 #, php-format
 msgid "Internal image %d format"
 msgstr ""
 
-#: includes/admin/views/config.php:551
+#: includes/admin/views/config.php:553
 #, php-format
 msgid "Edit internal prompt %d"
 msgstr ""
 
-#: includes/admin/views/config.php:554
+#: includes/admin/views/config.php:556
 #, php-format
 msgid ""
 "This format applies only to internal image %d. The base prompt is already "
 "optimized."
 msgstr ""
 
-#: includes/admin/views/config.php:558
+#: includes/admin/views/config.php:560
 msgid "Internal banner CSS"
 msgstr ""
 
-#: includes/admin/views/config.php:560
+#: includes/admin/views/config.php:562
 msgid ""
 "Applied to img.cbia-banner. You can adjust it for your theme without "
 "touching plugin code."
 msgstr ""
 
-#: includes/admin/views/config.php:563
+#: includes/admin/views/config.php:565
 msgid "Internal image slots (Pro)"
 msgstr ""
 
-#: includes/admin/views/config.php:564
+#: includes/admin/views/config.php:566
 msgid ""
 "Slot formats, per-slot prompts and internal image CSS are available in Pro "
 "only."
 msgstr ""
 
-#: includes/admin/views/config.php:565
+#: includes/admin/views/config.php:567
 msgid ""
 "Activate CBIAStudio BlogFlow Pro to configure internal image 1/2/3 and their "
 "prompt templates."
 msgstr ""
 
-#: includes/admin/views/config.php:569
+#: includes/admin/views/config.php:571
 msgid "If an image model fails"
 msgstr ""
 
-#: includes/admin/views/config.php:572
+#: includes/admin/views/config.php:574
 msgid "Continue with the next model"
 msgstr ""
 
-#: includes/admin/views/config.php:573
+#: includes/admin/views/config.php:575
 msgid "Stop post creation"
 msgstr ""
 
-#: includes/admin/views/config.php:575
+#: includes/admin/views/config.php:577
 msgid "By default, the next model is tried if there is an error."
 msgstr ""
 
-#: includes/admin/views/config.php:582
+#: includes/admin/views/config.php:584
 msgid "Integrations"
 msgstr ""
 
-#: includes/admin/views/config.php:586 includes/admin/views/config.php:588
-#: includes/admin/views/config.php:690 includes/admin/views/config.php:692
+#: includes/admin/views/config.php:588 includes/admin/views/config.php:590
+#: includes/admin/views/config.php:692 includes/admin/views/config.php:694
 msgid "Yoast SEO:"
 msgstr ""
 
-#: includes/admin/views/config.php:586
+#: includes/admin/views/config.php:588
 msgid ""
 "not detected. If you install it, the plugin can automatically update the "
 "meta description, keyphrase and SEO/readability scores when each post is "
 "created."
 msgstr ""
 
-#: includes/admin/views/config.php:588
+#: includes/admin/views/config.php:590
 msgid ""
 "detected. The meta description, keyphrase and SEO/readability scores are "
 "updated automatically when each post is created."
 msgstr ""
 
-#: includes/admin/views/config.php:593
+#: includes/admin/views/config.php:595
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin/views/config.php:609
+#: includes/admin/views/config.php:611
 msgid "Price varies: OpenAI will select the quality automatically."
 msgstr ""
 
-#: includes/admin/views/config.php:610
+#: includes/admin/views/config.php:612
 msgid "Price is not available for this custom size."
 msgstr ""
 
-#: includes/admin/views/config.php:611
+#: includes/admin/views/config.php:613
 #, php-format
 msgid "%s per article"
 msgstr ""
 
-#: includes/admin/views/config.php:612
+#: includes/admin/views/config.php:614
 #, php-format
 msgid "Featured: %1$s (%2$s). Content: %3$d × %4$s (%5$s)."
 msgstr ""
 
-#: includes/admin/views/config.php:682
+#: includes/admin/views/config.php:684
 msgid "Support and advanced tools"
 msgstr ""
 
-#: includes/admin/views/config.php:683
+#: includes/admin/views/config.php:685
 msgid ""
 "Maintenance and support tools. They no longer need their own tabs because "
 "the normal plugin flow covers most daily work."
 msgstr ""
 
-#: includes/admin/views/config.php:687
+#: includes/admin/views/config.php:689
 msgid "Yoast legacy"
 msgstr ""
 
-#: includes/admin/views/config.php:687
+#: includes/admin/views/config.php:689
 msgid "Occasional maintenance"
 msgstr ""
 
-#: includes/admin/views/config.php:690
+#: includes/admin/views/config.php:692
 msgid ""
 "not detected. These actions only make sense if Yoast is installed and active."
 msgstr ""
 
-#: includes/admin/views/config.php:692
+#: includes/admin/views/config.php:694
 msgid ""
 "detected. Use these actions only for legacy maintenance, one-off "
 "recalculations or old content migrations."
 msgstr ""
 
-#: includes/admin/views/config.php:697
+#: includes/admin/views/config.php:696
+msgid ""
+"Yoast calculates the SEO and readability scores in the post editor and saves "
+"them with the post. BlogFlow never writes estimated scores: posts created or "
+"edited through MCP, the API or other connectors show «Yoast analysis "
+"pending» or «outdated» until they are opened and saved in the editor."
+msgstr ""
+
+#: includes/admin/views/config.php:703
 msgid "Batch"
 msgstr ""
 
-#: includes/admin/views/config.php:698
+#: includes/admin/views/config.php:704
 msgid "Offset"
 msgstr ""
 
-#: includes/admin/views/config.php:701
-msgid "Force (overwrite metas/scores even if they already exist)"
-msgstr ""
-
-#: includes/admin/views/config.php:702
-msgid "Include non-CBIA posts"
-msgstr ""
-
-#: includes/admin/views/config.php:705
-msgid "Recalculate metas"
-msgstr ""
-
-#: includes/admin/views/config.php:706
-msgid "Refresh traffic lights"
-msgstr ""
-
 #: includes/admin/views/config.php:707
-msgid "Metas + traffic lights"
+msgid ""
+"Force (overwrite the generated meta description and focus keyphrase even if "
+"they exist; Yoast scores are never written)"
 msgstr ""
 
 #: includes/admin/views/config.php:708
-msgid "Clear Yoast log"
+msgid "Include non-CBIA posts"
 msgstr ""
 
-#: includes/admin/views/config.php:711 includes/admin/views/config.php:720
-msgid "Mark older posts as CBIA"
+#: includes/admin/views/config.php:710
+msgid "Specific post IDs (optional)"
+msgstr ""
+
+#: includes/admin/views/config.php:711
+msgid ""
+"Reviews only these posts (up to 50), even without the CBIA mark, and does "
+"not mark them. Leave it empty to use the batch, the offset and the filter "
+"above."
 msgstr ""
 
 #: includes/admin/views/config.php:713
-msgid "From (optional)"
+msgid "Recalculate metas"
 msgstr ""
 
 #: includes/admin/views/config.php:714
-msgid "To (optional)"
+msgid "Reindex and check Yoast analysis"
 msgstr ""
 
-#: includes/admin/views/config.php:717
-msgid "Mark only if CBIA signals are detected"
+#: includes/admin/views/config.php:715
+msgid "Metas + Yoast analysis check"
+msgstr ""
+
+#: includes/admin/views/config.php:716
+msgid "Clear Yoast log"
+msgstr ""
+
+#: includes/admin/views/config.php:719 includes/admin/views/config.php:728
+msgid "Mark older posts as CBIA"
+msgstr ""
+
+#: includes/admin/views/config.php:721
+msgid "From (optional)"
 msgstr ""
 
 #: includes/admin/views/config.php:722
+msgid "To (optional)"
+msgstr ""
+
+#: includes/admin/views/config.php:725
+msgid "Mark only if CBIA signals are detected"
+msgstr ""
+
+#: includes/admin/views/config.php:730
 msgid "CBIA signals: FAQ/JSON-LD, pending markers or content markers."
 msgstr ""
 
-#: includes/admin/views/config.php:729
+#: includes/admin/views/config.php:737
 msgid "Environment diagnostics"
 msgstr ""
 
-#: includes/admin/views/config.php:729
+#: includes/admin/views/config.php:737
 msgid "Support"
 msgstr ""
 
-#: includes/admin/views/config.php:731
+#: includes/admin/views/config.php:739
 msgid ""
 "Quick environment summary for support and debugging. It no longer needs its "
 "own tab."
 msgstr ""
 
-#: includes/admin/views/config.php:740 includes/admin/views/diagnostics.php:51
+#: includes/admin/views/config.php:748 includes/admin/views/diagnostics.php:51
 msgid "Latest log lines"
 msgstr ""
 
@@ -3145,7 +3166,7 @@ msgstr ""
 msgid "Apply recalculation"
 msgstr ""
 
-#: includes/admin/yoast-admin.php:38 includes/integrations/yoast-legacy.php:528
+#: includes/admin/yoast-admin.php:38 includes/integrations/yoast-legacy.php:764
 msgid "Could not load Yoast."
 msgstr ""
 
@@ -3855,7 +3876,9 @@ msgid "Reindex post in Yoast"
 msgstr ""
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:236
-msgid "Refresh Yoast’s index for one post."
+msgid ""
+"Refresh Yoast’s index for one post and report whether Yoast’s SEO and "
+"readability analysis is pending in the editor."
 msgstr ""
 
 #: includes/connectivity/class-cbia-connectivity-operations.php:239
@@ -4427,7 +4450,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2141
+#: includes/domain/costs.php:1581 includes/engine/oldposts.php:2130
 #: includes/services/oldposts-service.php:323
 msgid "Log cleared manually."
 msgstr ""
@@ -4873,62 +4896,57 @@ msgstr ""
 msgid "[SKIP] Yoast unchanged on post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1776 includes/engine/oldposts.php:1790
-#, php-format
-msgid "[OK] Yoast traffic lights updated post %1$d | SEO=%2$d | READ=%3$d%4$s"
-msgstr ""
-
-#: includes/engine/oldposts.php:1799
+#: includes/engine/oldposts.php:1784
 #, php-format
 msgid "[OK] Yoast reindex applied post %d."
 msgstr ""
 
-#: includes/engine/oldposts.php:1802
+#: includes/engine/oldposts.php:1787
 #, php-format
 msgid "[SKIP] Yoast reindex skipped post %d | reason=callback_false"
 msgstr ""
 
-#: includes/engine/oldposts.php:1806
+#: includes/engine/oldposts.php:1791
 #, php-format
 msgid "[SKIP] Yoast reindex skipped post %d | reason=function_not_available"
 msgstr ""
 
-#: includes/engine/oldposts.php:1816
+#: includes/engine/oldposts.php:1805
 #, php-format
 msgid ""
 "RESULT post %1$d: PARTIAL FAILURE (some changes were applied, but some "
 "actions failed).%2$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1819
+#: includes/engine/oldposts.php:1808
 #, php-format
 msgid "RESULT post %1$d: FULL FAILURE (no main action was completed).%2$s"
 msgstr ""
 
-#: includes/engine/oldposts.php:1824
+#: includes/engine/oldposts.php:1813
 #, php-format
 msgid "RESULT post %d: SKIP (nothing to do / already done)."
 msgstr ""
 
-#: includes/engine/oldposts.php:1828
+#: includes/engine/oldposts.php:1817
 #, php-format
 msgid "RESULT post %d: OK (changes applied)."
 msgstr ""
 
-#: includes/engine/oldposts.php:1835
+#: includes/engine/oldposts.php:1824
 #, php-format
 msgid "END v3 | processed=%1$d | ok=%2$d | skipped=%3$d | fail=%4$d"
 msgstr ""
 
-#: includes/engine/oldposts.php:2009 includes/services/oldposts-service.php:205
+#: includes/engine/oldposts.php:1998 includes/services/oldposts-service.php:205
 msgid "Filter applied to the visual selector."
 msgstr ""
 
-#: includes/engine/oldposts.php:2082 includes/services/oldposts-service.php:270
+#: includes/engine/oldposts.php:2071 includes/services/oldposts-service.php:270
 msgid "Batch executed. Check the log."
 msgstr ""
 
-#: includes/engine/oldposts.php:2131 includes/services/oldposts-service.php:312
+#: includes/engine/oldposts.php:2120 includes/services/oldposts-service.php:312
 msgid "Quick action executed. Check the log."
 msgstr ""
 
@@ -5054,6 +5072,105 @@ msgstr ""
 
 #: includes/engine/openai.php:1531
 msgid "DeepSeek returned an empty content response."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:228
+msgid "Yoast analysis pending"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:230
+msgid "Yoast analysis outdated"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:232
+msgid "Analyzed by Yoast"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:234
+msgid "Yoast analysis disabled"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:236
+msgid "Yoast is not active"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:251
+#, php-format
+msgid "[OK] Yoast analysis kept on post %1$d | SEO=%2$s | READ=%3$s"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:254
+#, php-format
+msgid ""
+"[PENDING] Yoast analysis pending on post %1$d: open it in the editor and "
+"save it so Yoast calculates SEO and readability. %2$s"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:257
+#, php-format
+msgid ""
+"[PENDING] Yoast analysis outdated on post %1$d: the content or SEO fields "
+"changed after Yoast analyzed it. Open it in the editor and save it. %2$s"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:260
+#, php-format
+msgid ""
+"[SKIP] Yoast SEO and readability analyses are disabled; post %d has no Yoast "
+"scores."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:263
+#, php-format
+msgid "[SKIP] Yoast is not active; post %d has no Yoast analysis."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:633
+#, php-format
+msgid "Posts reviewed: %d."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:636
+#, php-format
+msgid "Meta description or focus keyphrase completed: %d."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:640
+#, php-format
+msgid "Yoast index refreshed: %d."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:642
+#, php-format
+msgid ""
+"Analyzed by Yoast: %1$d. Analysis pending: %2$d. Analysis outdated: %3$d."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:644
+msgid "Last Yoast run"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:646
+msgid ""
+"BlogFlow does not write SEO or readability scores. Yoast calculates them in "
+"the post editor and saves them with the post: open each post, wait for the "
+"Yoast analysis and save it."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:648
+msgid ""
+"Some posts cannot be analyzed because Yoast is inactive or its SEO and "
+"readability analyses are disabled."
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:658
+msgid "Open in editor"
+msgstr ""
+
+#: includes/integrations/yoast-legacy.php:666
+#, php-format
+msgid ""
+"These IDs were not reviewed because they are not posts or do not exist: %s."
 msgstr ""
 
 #: includes/services/article-preview-service.php:25

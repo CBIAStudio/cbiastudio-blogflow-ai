@@ -259,7 +259,12 @@ final class CBIA_External_Article {
         if ( function_exists( 'cbia_yoast_try_reindex_post' ) ) {
             cbia_yoast_try_reindex_post( (int)$saved );
         }
-        return array( 'post_id' => (int)$saved, 'post_status' => get_post_status( $saved ), 'quality' => $preview['quality'], 'revision' => self::revision( get_post( $saved ) ), 'linked_to_plan' => $linked_to_plan );
+        $result = array( 'post_id' => (int)$saved, 'post_status' => get_post_status( $saved ), 'quality' => $preview['quality'], 'revision' => self::revision( get_post( $saved ) ), 'linked_to_plan' => $linked_to_plan );
+        if ( function_exists( 'cbia_yoast_is_active' ) && cbia_yoast_is_active() ) {
+            // Yoast scores SEO and readability when the post is saved in the editor; report that state instead of estimating it.
+            $result['yoast'] = cbia_yoast_analysis_summary( (int)$saved );
+        }
+        return $result;
     }
 
     private static function revision( ?WP_Post $post ): string {

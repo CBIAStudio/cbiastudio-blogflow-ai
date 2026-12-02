@@ -83,11 +83,13 @@ $yoast_batch = 50;
 $yoast_offset = 0;
 $yoast_force = false;
 $yoast_only_cbia = true;
+$yoast_report = null;
+$yoast_post_ids = '';
 $yoast_service = function_exists('cbia_container') ? cbia_container()->get('yoast_service') : null;
 if ($yoast_service && method_exists($yoast_service, 'handle_post')) {
-    list($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia) = $yoast_service->handle_post($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia);
+    list($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia, $yoast_report, $yoast_post_ids) = array_pad((array)$yoast_service->handle_post($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia), 6, null);
 } elseif (function_exists('cbia_yoast_handle_post')) {
-    list($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia) = cbia_yoast_handle_post($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia);
+    list($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia, $yoast_report, $yoast_post_ids) = array_pad((array)cbia_yoast_handle_post($yoast_batch, $yoast_offset, $yoast_force, $yoast_only_cbia), 6, null);
 }
 $yoast_log = $yoast_service && method_exists($yoast_service, 'get_log')
     ? (string)$yoast_service->get_log()
@@ -683,7 +685,7 @@ echo '<div class="cbia-section-title">' . esc_html__('Support and advanced tools
 echo '<p class="description">' . esc_html__('Maintenance and support tools. They no longer need their own tabs because the normal plugin flow covers most daily work.', 'cbiastudio-blogflow-ai') . '</p>';
 echo '</div>';
 
-echo '<details class="cbia-advanced-card">';
+echo '<details class="cbia-advanced-card" id="cbia-yoast-legacy"' . (!empty($yoast_report) ? ' open' : '') . '>';
 echo '<summary><span class="cbia-advanced-card-title">' . esc_html__('Yoast legacy', 'cbiastudio-blogflow-ai') . '</span><span class="cbia-advanced-card-kicker">' . esc_html__('Occasional maintenance', 'cbiastudio-blogflow-ai') . '</span></summary>';
 echo '<div class="cbia-advanced-card-body">';
 if (!$yoast_active) {
@@ -691,20 +693,26 @@ if (!$yoast_active) {
 } else {
     echo '<p class="description" style="margin-top:0;"><strong>' . esc_html__('Yoast SEO:', 'cbiastudio-blogflow-ai') . '</strong> ' . esc_html__('detected. Use these actions only for legacy maintenance, one-off recalculations or old content migrations.', 'cbiastudio-blogflow-ai') . '</p>';
 }
-echo '<form method="post" class="cbia-advanced-form">';
+echo '<p class="description">' . esc_html__('Yoast calculates the SEO and readability scores in the post editor and saves them with the post. BlogFlow never writes estimated scores: posts created or edited through MCP, the API or other connectors show «Yoast analysis pending» or «outdated» until they are opened and saved in the editor.', 'cbiastudio-blogflow-ai') . '</p>';
+if (function_exists('cbia_yoast_render_batch_report')) {
+    echo wp_kses_post(cbia_yoast_render_batch_report($yoast_report));
+}
+echo '<form method="post" action="#cbia-yoast-legacy" class="cbia-advanced-form">';
 wp_nonce_field('cbia_yoast_nonce_action', 'cbia_yoast_nonce');
 echo '<div class="cbia-advanced-grid">';
 echo '<p><label><strong>' . esc_html__('Batch', 'cbiastudio-blogflow-ai') . '</strong></label><br/><input type="number" name="cbia_yoast_batch" min="1" max="500" value="' . esc_attr((string)$yoast_batch) . '" style="width:110px;" /></p>';
 echo '<p><label><strong>' . esc_html__('Offset', 'cbiastudio-blogflow-ai') . '</strong></label><br/><input type="number" name="cbia_yoast_offset" min="0" value="' . esc_attr((string)$yoast_offset) . '" style="width:110px;" /></p>';
 echo '</div>';
 echo '<p class="cbia-advanced-checks">';
-echo '<label><input type="checkbox" name="cbia_yoast_force" value="1" ' . checked($yoast_force, true, false) . ' /> ' . esc_html__('Force (overwrite metas/scores even if they already exist)', 'cbiastudio-blogflow-ai') . '</label>';
+echo '<label><input type="checkbox" name="cbia_yoast_force" value="1" ' . checked($yoast_force, true, false) . ' /> ' . esc_html__('Force (overwrite the generated meta description and focus keyphrase even if they exist; Yoast scores are never written)', 'cbiastudio-blogflow-ai') . '</label>';
 echo '<label><input type="checkbox" name="cbia_yoast_include_unmarked" value="1" ' . checked(!$yoast_only_cbia, true, false) . ' /> ' . esc_html__('Include non-CBIA posts', 'cbiastudio-blogflow-ai') . '</label>';
 echo '</p>';
+echo '<p><label for="cbia-yoast-post-ids"><strong>' . esc_html__('Specific post IDs (optional)', 'cbiastudio-blogflow-ai') . '</strong></label><br/><input type="text" id="cbia-yoast-post-ids" name="cbia_yoast_post_ids" value="' . esc_attr((string)$yoast_post_ids) . '" placeholder="2083, 2302" class="regular-text" /></p>';
+echo '<p class="description">' . esc_html__('Reviews only these posts (up to 50), even without the CBIA mark, and does not mark them. Leave it empty to use the batch, the offset and the filter above.', 'cbiastudio-blogflow-ai') . '</p>';
 echo '<div class="cbia-advanced-actions">';
 echo '<button type="submit" class="button button-secondary" name="cbia_yoast_action" value="metas">' . esc_html__('Recalculate metas', 'cbiastudio-blogflow-ai') . '</button>';
-echo '<button type="submit" class="button button-secondary" name="cbia_yoast_action" value="semaphore">' . esc_html__('Refresh traffic lights', 'cbiastudio-blogflow-ai') . '</button>';
-echo '<button type="submit" class="button button-primary" name="cbia_yoast_action" value="both">' . esc_html__('Metas + traffic lights', 'cbiastudio-blogflow-ai') . '</button>';
+echo '<button type="submit" class="button button-secondary" name="cbia_yoast_action" value="semaphore">' . esc_html__('Reindex and check Yoast analysis', 'cbiastudio-blogflow-ai') . '</button>';
+echo '<button type="submit" class="button button-primary" name="cbia_yoast_action" value="both">' . esc_html__('Metas + Yoast analysis check', 'cbiastudio-blogflow-ai') . '</button>';
 echo '<button type="submit" class="button" name="cbia_yoast_action" value="clear_log">' . esc_html__('Clear Yoast log', 'cbiastudio-blogflow-ai') . '</button>';
 echo '</div>';
 echo '<hr/>';

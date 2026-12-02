@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CBIAStudio BlogFlow with AI
  * Description: Base edition of CBIAStudio BlogFlow with AI for WordPress.
- * Version: 3.2.0
+ * Version: 3.2.1
  * Text Domain: cbiastudio-blogflow-ai
  * Domain Path: /languages
  *
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/includes/services/class-cbia-media-lifecycle.php';
 CBIA_Media_Lifecycle::register();
 
-if (!defined('CBIA_BASE_VERSION')) define('CBIA_BASE_VERSION', '3.2.0');
+if (!defined('CBIA_BASE_VERSION')) define('CBIA_BASE_VERSION', '3.2.1');
 if (!defined('CBIA_BASE_PLUGIN_FILE')) define('CBIA_BASE_PLUGIN_FILE', __FILE__);
 if (!defined('CBIA_BASE_PLUGIN_DIR')) define('CBIA_BASE_PLUGIN_DIR', plugin_dir_path(__FILE__));
 if (!defined('CBIA_BASE_PLUGIN_URL')) define('CBIA_BASE_PLUGIN_URL', plugin_dir_url(__FILE__));

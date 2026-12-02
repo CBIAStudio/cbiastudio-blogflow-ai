@@ -6,20 +6,19 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * CBIA - YOAST (v9+ combinado)
  *
  * Incluye:
- * - Hook cbia_after_post_created: recalcula metas + actualiza semÃ¡foro + reindex best-effort
- * - Mantenimiento desde pestaÃ±a Yoast (batch/offset):
+ * - Hook cbia_after_post_created: completa metas vacías, reindexa el indexable e informa del análisis de Yoast
+ * - Mantenimiento desde la pestaña Yoast (lote/offset o IDs explícitos):
  *   (1) Recalcular metas
- *   (2) Actualizar semÃ¡foro (scores SEO/Legibilidad)
+ *   (2) Reindexar y comprobar el análisis de Yoast (SEO/Legibilidad)
  *   (3) Ambos
  * - Marcar posts antiguos como CBIA (_cbia_created=1) con filtros opcionales
  * - Log propio (no confundir con cbia_activity_log)
  *
  * Nota:
- * - El â€œsemÃ¡foroâ€ aquÃ­ se rellena guardando:
- *   _yoast_wpseo_linkdex (SEO score)
- *   _yoast_wpseo_content_score (Legibilidad)
- *   con una heurÃ­stica razonable para que deje de verse en gris.
- * - Si existe Yoast, se dispara save_postdata / reindex best-effort.
+ * - Yoast calcula _yoast_wpseo_linkdex (SEO) y _yoast_wpseo_content_score (Legibilidad) en el editor
+ *   y los guarda al guardar la entrada. BlogFlow nunca escribe estimaciones en esos campos: una entrada
+ *   creada o editada fuera del editor (MCP, REST, conectores) queda «Análisis pendiente en Yoast» o
+ *   «desactualizado» hasta que se abre y se guarda en el editor.
  */
 
 /* =========================================================
@@ -96,7 +95,7 @@ if (!function_exists('cbia_yoast_generate_meta_description')) {
 		$base = cbia_yoast_first_paragraph_text((string)$content);
 		$t = trim(wp_strip_all_tags((string)$title));
 		if ($t !== '') {
-			$pattern = '/^' . preg_quote($t, '/') . '\s*[:\-â€“â€”]?\s*/iu';
+			$pattern = '/^' . preg_quote($t, '/') . '\s*[:\-–—]?\s*/iu';
 			$base = preg_replace($pattern, '', $base);
 		}
 		$desc = trim(mb_substr((string)$base, 0, 155));
@@ -161,7 +160,172 @@ if (!function_exists('cbia_yoast_try_reindex_post')) {
 }
 
 /* =========================================================
-   ============== SEMÃFORO: heurÃ­stica scores ===============
+   ====== ANÁLISIS DE YOAST: estado (solo lectura) ==========
+   ========================================================= */
+
+if (!function_exists('cbia_yoast_is_active')) {
+	function cbia_yoast_is_active() {
+		return defined('WPSEO_VERSION') || class_exists('WPSEO_Options');
+	}
+}
+
+if (!function_exists('cbia_yoast_outdated_meta_key')) {
+	function cbia_yoast_outdated_meta_key() { return '_cbia_yoast_outdated'; }
+}
+
+if (!function_exists('cbia_yoast_analysis_state')) {
+	/**
+	 * Lee el análisis que Yoast guardó en el editor. Nunca escribe puntuaciones.
+	 * status: unavailable (Yoast inactivo) | disabled (análisis desactivados en Yoast) | pending (sin analizar)
+	 *         | outdated (contenido o metas SEO cambiados fuera del editor) | analyzed
+	 */
+	function cbia_yoast_analysis_state($post_id) {
+		$post_id = (int)$post_id;
+		$state = array('status' => 'unavailable', 'seo_score' => null, 'readability_score' => null, 'focus_keyphrase' => false, 'edit_url' => '');
+		if ($post_id <= 0 || !get_post($post_id)) return $state;
+		$edit_url = get_edit_post_link($post_id, 'raw');
+		$state['edit_url'] = is_string($edit_url) ? $edit_url : '';
+		$state['focus_keyphrase'] = trim((string)get_post_meta($post_id, '_yoast_wpseo_focuskw', true)) !== '';
+		if (!cbia_yoast_is_active()) return $state;
+
+		$present = false;
+		foreach (array('seo_score' => '_yoast_wpseo_linkdex', 'readability_score' => '_yoast_wpseo_content_score') as $field => $meta_key) {
+			if (!metadata_exists('post', $post_id, $meta_key)) continue;
+			$present = true;
+			$raw = get_post_meta($post_id, $meta_key, true);
+			if (is_numeric($raw)) $state[$field] = max(0, min(100, (int)$raw));
+		}
+		if ($present) {
+			$state['status'] = get_post_meta($post_id, cbia_yoast_outdated_meta_key(), true) !== '' ? 'outdated' : 'analyzed';
+		} elseif (class_exists('WPSEO_Options') && method_exists('WPSEO_Options', 'get')
+			&& !WPSEO_Options::get('keyword_analysis_active', true) && !WPSEO_Options::get('content_analysis_active', true)) {
+			$state['status'] = 'disabled';
+		} else {
+			$state['status'] = 'pending';
+		}
+		return $state;
+	}
+}
+
+if (!function_exists('cbia_yoast_analysis_summary')) {
+	/** Resumen para conectores (MCP/REST): estado, puntuaciones guardadas por Yoast y enlace al editor. */
+	function cbia_yoast_analysis_summary($post_id) {
+		$state = cbia_yoast_analysis_state($post_id);
+		return array(
+			'analysis' => $state['status'],
+			'seo_score' => $state['seo_score'],
+			'readability_score' => $state['readability_score'],
+			'requires_editor_save' => in_array($state['status'], array('pending', 'outdated'), true),
+			'edit_url' => $state['edit_url'],
+		);
+	}
+}
+
+if (!function_exists('cbia_yoast_analysis_label')) {
+	function cbia_yoast_analysis_label($status) {
+		switch ((string)$status) {
+			case 'pending':
+				return __('Yoast analysis pending', 'cbiastudio-blogflow-ai');
+			case 'outdated':
+				return __('Yoast analysis outdated', 'cbiastudio-blogflow-ai');
+			case 'analyzed':
+				return __('Analyzed by Yoast', 'cbiastudio-blogflow-ai');
+			case 'disabled':
+				return __('Yoast analysis disabled', 'cbiastudio-blogflow-ai');
+			default:
+				return __('Yoast is not active', 'cbiastudio-blogflow-ai');
+		}
+	}
+}
+
+if (!function_exists('cbia_yoast_analysis_log_message')) {
+	/** Línea de registro que describe el análisis de Yoast sin modificarlo. */
+	function cbia_yoast_analysis_log_message($post_id, array $state) {
+		$post_id = (int)$post_id;
+		$edit_url = (string)($state['edit_url'] ?? '');
+		switch ((string)($state['status'] ?? '')) {
+			case 'analyzed':
+				$seo = isset($state['seo_score']) ? (string)$state['seo_score'] : '-';
+				$read = isset($state['readability_score']) ? (string)$state['readability_score'] : '-';
+				/* translators: 1: post ID, 2: SEO score saved by Yoast or a dash, 3: readability score saved by Yoast or a dash. */
+				return sprintf(__('[OK] Yoast analysis kept on post %1$d | SEO=%2$s | READ=%3$s', 'cbiastudio-blogflow-ai'), $post_id, $seo, $read);
+			case 'pending':
+				/* translators: 1: post ID, 2: post editor URL. */
+				return sprintf(__('[PENDING] Yoast analysis pending on post %1$d: open it in the editor and save it so Yoast calculates SEO and readability. %2$s', 'cbiastudio-blogflow-ai'), $post_id, $edit_url);
+			case 'outdated':
+				/* translators: 1: post ID, 2: post editor URL. */
+				return sprintf(__('[PENDING] Yoast analysis outdated on post %1$d: the content or SEO fields changed after Yoast analyzed it. Open it in the editor and save it. %2$s', 'cbiastudio-blogflow-ai'), $post_id, $edit_url);
+			case 'disabled':
+				/* translators: %d is the post ID. */
+				return sprintf(__('[SKIP] Yoast SEO and readability analyses are disabled; post %d has no Yoast scores.', 'cbiastudio-blogflow-ai'), $post_id);
+			default:
+				/* translators: %d is the post ID. */
+				return sprintf(__('[SKIP] Yoast is not active; post %d has no Yoast analysis.', 'cbiastudio-blogflow-ai'), $post_id);
+		}
+	}
+}
+
+/* =========================================================
+   ===== ANÁLISIS DE YOAST: desactualizado fuera del editor ==
+   ========================================================= */
+
+if (!function_exists('cbia_yoast_mark_outdated')) {
+	/** Las puntuaciones guardadas ya no corresponden al contenido. Solo afecta a entradas que Yoast analizó. */
+	function cbia_yoast_mark_outdated($post_id) {
+		$post_id = (int)$post_id;
+		if ($post_id <= 0 || !cbia_yoast_is_active()) return;
+		if (!metadata_exists('post', $post_id, '_yoast_wpseo_linkdex') && !metadata_exists('post', $post_id, '_yoast_wpseo_content_score')) return;
+		update_post_meta($post_id, cbia_yoast_outdated_meta_key(), current_time('mysql', true));
+	}
+}
+
+if (!function_exists('cbia_yoast_on_post_updated')) {
+	function cbia_yoast_on_post_updated($post_id, $post_after, $post_before) {
+		if (!is_object($post_after) || !is_object($post_before) || wp_is_post_revision((int)$post_id)) return;
+		foreach (array('post_title', 'post_content', 'post_name') as $field) {
+			if ((string)($post_after->$field ?? '') !== (string)($post_before->$field ?? '')) {
+				cbia_yoast_mark_outdated($post_id);
+				return;
+			}
+		}
+	}
+}
+
+if (!function_exists('cbia_yoast_on_seo_meta_changed')) {
+	function cbia_yoast_on_seo_meta_changed($meta_id, $post_id, $meta_key) {
+		if (in_array((string)$meta_key, array('_yoast_wpseo_focuskw', '_yoast_wpseo_metadesc', '_yoast_wpseo_title'), true)) {
+			cbia_yoast_mark_outdated($post_id);
+		}
+	}
+}
+
+if (!function_exists('cbia_yoast_saving_post')) {
+	/** Entrada que Yoast guarda desde el editor: wpseo_save_compare_data la recibe y wpseo_saved_postdata no. */
+	function cbia_yoast_saving_post($post = null, $reset = false) {
+		static $post_id = 0;
+		if (is_object($post) && isset($post->ID)) $post_id = (int)$post->ID;
+		$current = $post_id;
+		if ($reset) $post_id = 0;
+		return $current;
+	}
+}
+
+if (!function_exists('cbia_yoast_on_saved_postdata')) {
+	/** Yoast acaba de guardar el análisis del editor: vuelve a valer lo que calculó Yoast. */
+	function cbia_yoast_on_saved_postdata() {
+		$post_id = cbia_yoast_saving_post(null, true);
+		if ($post_id > 0) delete_post_meta($post_id, cbia_yoast_outdated_meta_key());
+	}
+}
+
+add_action('post_updated', 'cbia_yoast_on_post_updated', 10, 3);
+add_action('added_post_meta', 'cbia_yoast_on_seo_meta_changed', 10, 3);
+add_action('updated_post_meta', 'cbia_yoast_on_seo_meta_changed', 10, 3);
+add_action('wpseo_save_compare_data', 'cbia_yoast_saving_post', 10, 1);
+add_action('wpseo_saved_postdata', 'cbia_yoast_on_saved_postdata', 10, 0);
+
+/* =========================================================
+   ===== Heurística legada: nunca se escribe en Yoast =======
    ========================================================= */
 
 if (!function_exists('cbia_yoast_compute_scores_heuristic')) {
@@ -229,11 +393,10 @@ if (!function_exists('cbia_yoast_compute_scores_heuristic')) {
 
 if (!function_exists('cbia_yoast_update_semaphore_scores')) {
 	/**
-	 * Guarda:
-	 * - _yoast_wpseo_linkdex
-	 * - _yoast_wpseo_content_score
+	 * Compatibilidad: devuelve las puntuaciones que guardó Yoast y nunca las escribe.
+	 * Con $force solo reindexa el indexable. Para saber si faltan, usa cbia_yoast_analysis_state().
 	 *
-	 * Retorna: [did(bool), seo(int|null), read(int|null)]
+	 * Retorna: [did(bool, siempre false), seo(int|null), read(int|null)]
 	 */
 	function cbia_yoast_update_semaphore_scores($post_id, $force = false) {
 		$post_id = (int)$post_id;
@@ -288,8 +451,20 @@ if (!function_exists('cbia_yoast_recalc_metas')) {
    =================== QUERY POSTS (batch) ==================
    ========================================================= */
 
+if (!function_exists('cbia_yoast_parse_post_ids')) {
+	/** IDs escritos a mano (coma, espacio o punto y coma), sin repetidos y con un máximo por revisión. */
+	function cbia_yoast_parse_post_ids($raw, $max = 50) {
+		$ids = array();
+		foreach ((array)preg_split('/[\s,;]+/', (string)$raw) as $part) {
+			$id = absint($part);
+			if ($id > 0) $ids[$id] = $id;
+		}
+		return array_slice(array_values($ids), 0, max(1, (int)$max));
+	}
+}
+
 if (!function_exists('cbia_yoast_query_posts')) {
-	function cbia_yoast_query_posts($batch, $only_cbia = true, $offset = 0) {
+	function cbia_yoast_query_posts($batch, $only_cbia = true, $offset = 0, $post_ids = array()) {
 		$batch  = max(1, min(500, (int)$batch));
 		$offset = max(0, (int)$offset);
 
@@ -304,7 +479,14 @@ if (!function_exists('cbia_yoast_query_posts')) {
 			'offset'         => $offset,
 		);
 
-		if ($only_cbia) {
+		$post_ids = array_values(array_filter(array_map('absint', (array)$post_ids)));
+		if (!empty($post_ids)) {
+			// Revisión explícita: solo estas entradas, con o sin _cbia_created, y sin marcarlas.
+			$args['post__in'] = $post_ids;
+			$args['orderby'] = 'post__in';
+			$args['posts_per_page'] = count($post_ids);
+			unset($args['offset']);
+		} elseif ($only_cbia) {
 			$args['meta_query'] = array(
 				array('key' => '_cbia_created', 'value' => '1', 'compare' => '=')
 			);
@@ -393,50 +575,97 @@ if (!function_exists('cbia_yoast_mark_legacy_cbia')) {
 
 if (!function_exists('cbia_yoast_run_batch')) {
 	/**
-	 * Retorna [processed, metas_changed, scores_changed, reindex_ok]
+	 * Retorna [processed, metas_changed, scores_changed (siempre 0), reindex_ok, report]
+	 * El análisis de SEO/Legibilidad solo se comprueba: Yoast lo calcula al guardar en el editor.
 	 */
-	function cbia_yoast_run_batch($action, $batch = 50, $force = false, $only_cbia = true, $offset = 0) {
-		$ids = cbia_yoast_query_posts($batch, $only_cbia, $offset);
+	function cbia_yoast_run_batch($action, $batch = 50, $force = false, $only_cbia = true, $offset = 0, $post_ids = array()) {
+		$post_ids = array_values(array_filter(array_map('absint', (array)$post_ids)));
+		$ids = cbia_yoast_query_posts($batch, $only_cbia, $offset, $post_ids);
+		$check = ($action === 'semaphore' || $action === 'both');
+		$report = array(
+			'action' => (string)$action, 'explicit' => !empty($post_ids), 'processed' => 0, 'metas_changed' => 0, 'reindex_ok' => 0,
+			'analyzed' => 0, 'pending' => 0, 'outdated' => 0, 'disabled' => 0, 'unavailable' => 0, 'items' => array(),
+			'not_found' => array_values(array_diff($post_ids, array_map('intval', $ids))),
+		);
 
 		if (empty($ids)) {
-			cbia_yoast_log("No posts to process (action={$action}, only_cbia=" . ($only_cbia ? 'yes' : 'no') . ", offset={$offset}).");
-			return array(0, 0, 0, 0);
+			cbia_yoast_log("No posts to process (action={$action}, only_cbia=" . ($only_cbia ? 'yes' : 'no') . ", offset={$offset}, ids=" . (empty($post_ids) ? '(batch)' : implode(',', $post_ids)) . ").");
+			return array(0, 0, 0, 0, $report);
 		}
 
-		$processed = 0; $metas_changed = 0; $scores_changed = 0; $reindex_ok = 0;
-
 		foreach ($ids as $post_id) {
-			$processed++;
+			$report['processed']++;
 			$post_id = (int)$post_id;
 			$title = get_the_title($post_id);
 
 			if ($action === 'metas' || $action === 'both') {
 				cbia_yoast_log("METAS: post {$post_id} '{$title}' (force=" . ($force ? 'yes' : 'no') . ")");
 				$did = cbia_yoast_recalc_metas($post_id, $force);
-				if ($did) $metas_changed++;
+				if ($did) $report['metas_changed']++;
 			}
 
-			if ($action === 'semaphore' || $action === 'both') {
-				cbia_yoast_log("TRAFFIC LIGHT: post {$post_id} '{$title}' (force=" . ($force ? 'yes' : 'no') . ")");
-				list($did_scores, $seo, $read) = cbia_yoast_update_semaphore_scores($post_id, $force);
-				if ($did_scores) {
-					$scores_changed++;
-					cbia_yoast_log("TRAFFIC LIGHT: scores saved => SEO={$seo} | LEG={$read}");
-				} else {
-					cbia_yoast_log("TRAFFIC LIGHT: scores already present (or could not be calculated).");
+			if ($check) {
+				if (cbia_yoast_try_reindex_post($post_id)) $report['reindex_ok']++;
+				$state = cbia_yoast_analysis_state($post_id);
+				$report[$state['status']]++;
+				cbia_yoast_log("YOAST ANALYSIS: post {$post_id} '{$title}' status={$state['status']} seo=" . ($state['seo_score'] ?? '-') . ' readability=' . ($state['readability_score'] ?? '-') . ' (scores are never written by BlogFlow)');
+				if (in_array($state['status'], array('pending', 'outdated'), true) && count($report['items']) < 50) {
+					$report['items'][] = array('id' => $post_id, 'title' => (string)$title, 'status' => $state['status'], 'edit_url' => $state['edit_url']);
 				}
-			}
-
-			if ($action === 'semaphore' || $action === 'both') {
-				$re = cbia_yoast_try_reindex_post($post_id);
-				if ($re) $reindex_ok++;
 			}
 
 			update_post_meta($post_id, '_cbia_yoast_refreshed', current_time('mysql'));
 		}
 
-		cbia_yoast_log("END BATCH: action={$action} processed={$processed} metas_changed={$metas_changed} scores_changed={$scores_changed} reindex_ok={$reindex_ok}");
-		return array($processed, $metas_changed, $scores_changed, $reindex_ok);
+		cbia_yoast_log("END BATCH: action={$action} processed={$report['processed']} metas_changed={$report['metas_changed']} reindex_ok={$report['reindex_ok']}"
+			. ($check ? " analyzed={$report['analyzed']} pending={$report['pending']} outdated={$report['outdated']}" : ''));
+		return array($report['processed'], $report['metas_changed'], 0, $report['reindex_ok'], $report);
+	}
+}
+
+if (!function_exists('cbia_yoast_render_batch_report')) {
+	/** Resumen del último lote para la tarjeta Yoast: qué se hizo y qué entradas necesitan el editor. */
+	function cbia_yoast_render_batch_report($report) {
+		if (!is_array($report) || empty($report['action'])) return '';
+		$check = in_array($report['action'], array('semaphore', 'both'), true);
+		$lines = array();
+		/* translators: %d is the number of posts reviewed. */
+		$lines[] = sprintf(__('Posts reviewed: %d.', 'cbiastudio-blogflow-ai'), (int)$report['processed']);
+		if ($report['action'] === 'metas' || $report['action'] === 'both') {
+			/* translators: %d is the number of posts whose empty meta description or focus keyphrase was filled. */
+			$lines[] = sprintf(__('Meta description or focus keyphrase completed: %d.', 'cbiastudio-blogflow-ai'), (int)$report['metas_changed']);
+		}
+		if ($check) {
+			/* translators: %d is the number of posts whose Yoast index was refreshed. */
+			$lines[] = sprintf(__('Yoast index refreshed: %d.', 'cbiastudio-blogflow-ai'), (int)$report['reindex_ok']);
+			/* translators: 1: posts analyzed by Yoast, 2: posts with the Yoast analysis pending, 3: posts with an outdated Yoast analysis. */
+			$lines[] = sprintf(__('Analyzed by Yoast: %1$d. Analysis pending: %2$d. Analysis outdated: %3$d.', 'cbiastudio-blogflow-ai'), (int)$report['analyzed'], (int)$report['pending'], (int)$report['outdated']);
+		}
+		$html = '<div class="notice notice-info inline cbia-yoast-report"><p><strong>' . esc_html__('Last Yoast run', 'cbiastudio-blogflow-ai') . '</strong> ' . esc_html(implode(' ', $lines)) . '</p>';
+		if ($check) {
+			$html .= '<p>' . esc_html__('BlogFlow does not write SEO or readability scores. Yoast calculates them in the post editor and saves them with the post: open each post, wait for the Yoast analysis and save it.', 'cbiastudio-blogflow-ai') . '</p>';
+			if (!empty($report['disabled']) || !empty($report['unavailable'])) {
+				$html .= '<p>' . esc_html__('Some posts cannot be analyzed because Yoast is inactive or its SEO and readability analyses are disabled.', 'cbiastudio-blogflow-ai') . '</p>';
+			}
+		}
+		if (!empty($report['items'])) {
+			$html .= '<ul class="cbia-yoast-report-list">';
+			foreach ($report['items'] as $item) {
+				$label = cbia_yoast_analysis_label($item['status']);
+				$name = $item['title'] !== '' ? $item['title'] : '#' . (int)$item['id'];
+				$html .= '<li><strong>' . esc_html($label) . '</strong> · ' . esc_html($name) . ' (#' . (int)$item['id'] . ')';
+				if ($item['edit_url'] !== '') {
+					$html .= ' · <a href="' . esc_url($item['edit_url']) . '" target="_blank" rel="noopener">' . esc_html__('Open in editor', 'cbiastudio-blogflow-ai') . '</a>';
+				}
+				$html .= '</li>';
+			}
+			$html .= '</ul>';
+		}
+		if (!empty($report['not_found'])) {
+			/* translators: %s is a comma-separated list of post IDs. */
+			$html .= '<p>' . esc_html(sprintf(__('These IDs were not reviewed because they are not posts or do not exist: %s.', 'cbiastudio-blogflow-ai'), implode(', ', array_map('intval', $report['not_found'])))) . '</p>';
+		}
+		return $html . '</div>';
 	}
 }
 
@@ -449,17 +678,16 @@ if (!function_exists('cbia_yoast_on_post_created')) {
 		$post_id = (int)$post_id;
 		if ($post_id <= 0) return;
 
-		// Esto es lo que te faltaba: al crear, actualizar semÃ¡foro inmediato
-		cbia_yoast_log("HOOK: post created {$post_id}. Recalculating metas + traffic light...");
+		// Al crear: completar metas vacías, reindexar e informar del estado del análisis de Yoast.
+		cbia_yoast_log("HOOK: post created {$post_id}. Filling empty metas and refreshing the Yoast index...");
 
 		$did_metas = cbia_yoast_recalc_metas($post_id, false);
-		list($did_scores, $seo, $read) = cbia_yoast_update_semaphore_scores($post_id, true); // true para que lo rellene siempre al crear
-
 		$re = cbia_yoast_try_reindex_post($post_id);
+		$state = cbia_yoast_analysis_state($post_id);
 
 		cbia_yoast_log("HOOK: post {$post_id} metas=" . ($did_metas ? 'updated' : 'ok') .
-			" | traffic_light=" . ($did_scores ? "OK (SEO={$seo}, LEG={$read})" : 'no changes') .
-			" | reindex=" . ($re ? 'ok' : 'best-effort'));
+			" | reindex=" . ($re ? 'ok' : 'skipped') .
+			" | yoast_analysis=" . $state['status'] . ($state['status'] === 'pending' ? ' (Yoast scores it when the post is saved in the editor)' : ''));
 	}
 }
 
@@ -470,9 +698,14 @@ add_action('cbia_after_post_created', 'cbia_yoast_on_post_created', 20, 5);
    ========================================================= */
 
 if (!function_exists('cbia_yoast_handle_post')) {
+    /**
+     * Retorna [batch, offset, force, only_cbia, report|null, post_ids(string)].
+     */
     function cbia_yoast_handle_post($batch, $offset, $force, $only_cbia) {
+        $report = null;
+        $post_ids_text = '';
         if (!is_admin() || !current_user_can('manage_options')) {
-            return array($batch, $offset, $force, $only_cbia);
+            return array($batch, $offset, $force, $only_cbia, $report, $post_ids_text);
         }
 
         $request_method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper(sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_METHOD']))) : '';
@@ -490,12 +723,15 @@ if (!function_exists('cbia_yoast_handle_post')) {
 
                 $force = !empty($post_unslashed['cbia_yoast_force']) ? true : false;
                 $only_cbia = empty($post_unslashed['cbia_yoast_include_unmarked']) ? true : false;
+                $post_ids = isset($post_unslashed['cbia_yoast_post_ids']) ? cbia_yoast_parse_post_ids(sanitize_text_field((string)$post_unslashed['cbia_yoast_post_ids'])) : array();
+                $post_ids_text = implode(', ', $post_ids);
 
                 if ($action === 'clear_log') {
                     cbia_yoast_log_clear();
                     cbia_yoast_log(__('Log cleared.', 'cbiastudio-blogflow-ai'));
                 } elseif ($action === 'metas' || $action === 'semaphore' || $action === 'both') {
-                    cbia_yoast_run_batch($action, $batch, $force, $only_cbia, $offset);
+                    $result = cbia_yoast_run_batch($action, $batch, $force, $only_cbia, $offset, $post_ids);
+                    $report = isset($result[4]) && is_array($result[4]) ? $result[4] : null;
                 } elseif ($action === 'mark_legacy') {
                     $from = isset($post_unslashed['cbia_yoast_date_from']) ? sanitize_text_field((string)$post_unslashed['cbia_yoast_date_from']) : '';
                     $to   = isset($post_unslashed['cbia_yoast_date_to'])   ? sanitize_text_field((string)$post_unslashed['cbia_yoast_date_to'])   : '';
@@ -511,7 +747,7 @@ if (!function_exists('cbia_yoast_handle_post')) {
             }
         }
 
-        return array($batch, $offset, $force, $only_cbia);
+        return array($batch, $offset, $force, $only_cbia, $report, $post_ids_text);
     }
 }
 
@@ -533,7 +769,7 @@ if (!function_exists('cbia_render_tab_yoast')) {
    ================== AJAX opcional (si quieres) ============
    ========================================================= */
 
-// Si en algÃºn punto quieres refresco tipo "log en vivo" por JS, puedes usar este endpoint:
+// Si en algún punto quieres refresco tipo "log en vivo" por JS, puedes usar este endpoint:
 add_action('wp_ajax_cbia_get_yoast_log', function () {
 	if (!current_user_can('manage_options')) wp_send_json_error('forbidden', 403);
 	check_ajax_referer('cbia_ajax_nonce');
